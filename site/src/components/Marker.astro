@@ -1,0 +1,8 @@
+---
+import { SHOW_MARKERS } from '../config';
+const { type = 'PROOF NEEDED', block = false } = Astro.props;
+const note = await Astro.slots.render('default');
+---
+{SHOW_MARKERS && (
+  <span class:list={['marker', { 'marker-block': block }]}>{type}{note && <>: <Fragment set:html={note} /></>}</span>
+)}

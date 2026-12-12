@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  name: string;
+  alt: string;
+  caption?: string;
+  eager?: boolean;
+  class?: string;
+}
+const { name, alt, caption, eager = false, class: cls } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.png', { eager: true });
+const wide = cls === 'wide';
+const file = files[`../assets/photos/${name}.png`];
+if (!file) throw new Error(`Missing photo: ${name}`);
+---
+<figure class:list={['photo', cls]}>
+  <Image
+    src={file.default}
+    alt={alt}
+    widths={wide ? [600, 1200, 1800] : [400, 800, 1200]}
+    sizes={wide ? '(max-width: 1200px) 100vw, 1160px' : '(max-width: 760px) 100vw, 600px'}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+  />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

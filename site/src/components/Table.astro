@@ -1,0 +1,24 @@
+---
+/** First column is the row header. Empty cells render a PROOF NEEDED marker. */
+import Marker from './Marker.astro';
+import { SHOW_MARKERS } from '../config';
+const { head, rows, caption } = Astro.props as { head: string[]; rows: string[][]; caption: string };
+// A table still waiting for data is left out when the tags are off.
+const hidden = !SHOW_MARKERS && rows.some((r) => r.includes(''));
+---
+{!hidden && <div class="table-scroll" tabindex="0" role="region" aria-label={caption}>
+  <table>
+    <caption class="sr-only">{caption}</caption>
+    <thead>
+      <tr>{head.map((h) => (h ? <th scope="col">{h}</th> : <td></td>))}</tr>
+    </thead>
+    <tbody>
+      {rows.map(([first, ...rest]) => (
+        <tr>
+          <th scope="row">{first}</th>
+          {rest.map((cell) => <td>{cell || <Marker />}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>}

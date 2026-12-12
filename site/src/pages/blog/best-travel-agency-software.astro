@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Photo from '../../components/Photo.astro';
+import Table from '../../components/Table.astro';
+import Band from '../../components/Band.astro';
+
+// Draft layout only. The article is not written, so this page stays noindex
+// and carries no BlogPosting or FAQPage schema yet.
+const path = '/blog/best-travel-agency-software';
+const title = 'Best Travel Agency Software (2026): SaaS vs. Custom AI';
+const description = 'Travel agency software compared: SaaS tools vs. custom AI agents that source flights, filter fares and size groups to save 10+ hours/week. See the table.';
+
+const sections = [
+  ['what', 'What is the best travel agency software?'],
+  ['tested', 'How we tested'],
+  ['versus', 'Custom AI agent vs. off-the-shelf software'],
+  ['faq', 'FAQ'],
+];
+---
+<Base title={title} description={description} path={path} noindex crumbs={[{ name: 'Blog', path: '/blog' }, { name: 'Best Travel Agency Software', path }]}>
+  <Hero h1="Best Travel Agency Software in 2026: SaaS Tools vs. Custom AI Agents" crumb="Blog" cta={false} compact />
+
+  <div class="section">
+    <div class="wrap">
+      <Photo class="wide" name="agent-desk" alt="Travel agent using booking software at an agency desk" eager />
+    </div>
+    <div class="wrap article-grid" style="margin-top:40px">
+      <nav class="toc" aria-label="Table of contents">
+        <ul>{sections.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+      </nav>
+      <article class="article">
+        <h2 id="what">What is the best travel agency software?</h2>
+        <p class="todo">To be written: direct answer, 40-50 words.</p>
+        <h2 id="tested">How we tested</h2>
+        <p class="todo">To be written: method and test dates.</p>
+        <h2 id="versus">Custom AI agent vs. off-the-shelf software</h2>
+        <Table
+          caption="Custom AI agent compared with off-the-shelf travel software"
+          head={['', 'Custom AI agent', 'Off-the-shelf software']}
+          rows={[
+            ['Fit to your workflow', 'Built around your process', 'You adapt to the product'],
+            ['Setup time', '2-4 weeks from approved spec', 'Days to configure'],
+            ['Cost model', 'Profit share; money back if no payback in 3 months', 'Subscription per seat or booking'],
+            ['Ownership', 'You own the code and configuration', 'Rented access'],
+            ['Flight, price and group handling', 'Your exact rules', 'Built-in features'],
+            ['Hours saved per week', 'Scoped per build; target 10+', 'Depends on adoption'],
+          ]}
+        />
+        <h2 id="faq">FAQ</h2>
+        <p class="todo">To be written: 4-5 questions with direct answers.</p>
+        <p><a href="/solutions/travel-booking-automation">Custom AI travel booking software</a>, <a href="/services/ai-agent-development">custom AI agent development for travel agencies</a>, or <a href="/tools/travel-booking-roi-calculator">calculate your time savings</a>.</p>
+      </article>
+    </div>
+  </div>
+
+  <Band title="Find your first 10 hours." />
+</Base>

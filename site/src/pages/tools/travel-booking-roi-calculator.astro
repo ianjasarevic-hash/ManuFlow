@@ -1,0 +1,93 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Marker from '../../components/Marker.astro';
+import Band from '../../components/Band.astro';
+import { CTA } from '../../config';
+
+const path = '/tools/travel-booking-roi-calculator';
+const title = 'Travel Booking Automation ROI Calculator | Manuflow';
+const description = 'Calculate how many hours custom AI agents could save your travel agency. Enter bookings and minutes per booking to see if you save 10+ hours/week. Try it.';
+const base = Astro.site!.origin;
+const schema = [{ '@type': 'WebApplication', name: 'Travel Booking Automation ROI Calculator', url: base + path, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' }, provider: { '@id': `${base}/#organization` } }];
+---
+<Base title={title} description={description} path={path} schema={schema} crumbs={[{ name: 'ROI Calculator', path }]}>
+  <Hero h1="Travel Booking Automation ROI Calculator" crumb="ROI Calculator" cta={false} compact>
+    <p>Enter your weekly request volume and how long each request takes. See the hours and value AI agents could give back to your team.</p>
+  </Hero>
+
+  <section class="section soft">
+    <div class="wrap">
+      <h2>How much time can AI booking automation save?</h2>
+      <p class="answer">AI booking automation saves time in proportion to your request volume and the minutes each request takes today. An agency handling 40 requests a week that saves 15 minutes on each gets back 10 hours a week. Enter your own numbers below to see your result.</p>
+      <div class="calc">
+        <form id="calc">
+          <h3>Your numbers</h3>
+          <label>Requests per week <input name="requests" type="number" min="0" value="40" inputmode="numeric" /></label>
+          <label>Minutes per request today <input name="today" type="number" min="0" value="25" inputmode="numeric" /></label>
+          <label>Minutes per request with an agent <input name="agent" type="number" min="0" value="10" inputmode="numeric" /></label>
+          <label>Your hourly earnings (€) <input name="earn" type="number" min="0" placeholder="Enter amount" inputmode="decimal" /></label>
+          <Marker>source of default values</Marker>
+        </form>
+        <div class="results" aria-live="polite">
+          <h3>Your result</h3>
+          <dl>
+            <dt>Hours saved per week</dt><dd id="week">10.0</dd>
+            <dt>Hours saved per month</dt><dd id="month">43.3</dd>
+            <dt>Value per month</dt><dd id="value" class="small">Add your hourly earnings</dd>
+          </dl>
+          <p>If an agent hasn't paid for itself within 3 months, you get all your money back and keep the agent.</p>
+          <a class="btn" href="/book-audit">{CTA}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <h2>How the calculation works</h2>
+      <div>
+        <div class="formula">
+          <p>Hours saved per week = requests per week × (minutes today - minutes with an agent) ÷ 60</p>
+          <p>Hours saved per month = hours per week × 52 ÷ 12</p>
+          <p>Value per month = hours saved per month × your hourly earnings</p>
+        </div>
+        <p>Want a second opinion? <a href="/book-audit">Get your numbers checked in a free consultation</a>, or see how <a href="/solutions/travel-booking-automation">travel booking automation</a> and the <a href="/services/ai-agent-development">custom AI agents that deliver these savings</a> work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap two">
+      <h2>Methodology</h2>
+      <div>
+        <p>The calculator uses only the numbers you enter. The example values show the math used across this site: 40 requests a week with 15 minutes saved on each. Results are estimates. In a real project, the way hours saved are measured is written into your contract.</p>
+        <Marker>source of default values</Marker>
+      </div>
+    </div>
+  </section>
+
+  <Band title="Want your numbers checked?" />
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#calc')!;
+  const out = (id: string) => document.getElementById(id)!;
+  const update = () => {
+    const n = (name: string) => Math.max(0, Number((form.elements.namedItem(name) as HTMLInputElement).value) || 0);
+    const week = (n('requests') * Math.max(0, n('today') - n('agent'))) / 60;
+    const month = (week * 52) / 12;
+    out('week').textContent = week.toFixed(1);
+    out('month').textContent = month.toFixed(1);
+    out('value').textContent = n('earn')
+      ? new Intl.NumberFormat('en', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(month * n('earn'))
+      : 'Add your hourly earnings';
+  };
+  form.addEventListener('input', () => {
+    update();
+    if (!document.documentElement.classList.contains('motion')) return;
+    ['week', 'month', 'value'].forEach((id) => out(id).animate([{ opacity: 0.25, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], 280));
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  update();
+</script>

@@ -1,0 +1,17 @@
+---
+import Marker from './Marker.astro';
+import type { QA } from '../lib/faq';
+const { items } = Astro.props as { items: QA[] };
+---
+<div class="faq">
+  {items.map(({ q, a, marker, link }) => (
+    <details>
+      <summary><h3>{q}</h3></summary>
+      <p>
+        {a}
+        {marker && <Marker>{marker}</Marker>}
+        {link && <><br /><a href={link[1]}>{link[0]}</a></>}
+      </p>
+    </details>
+  ))}
+</div>

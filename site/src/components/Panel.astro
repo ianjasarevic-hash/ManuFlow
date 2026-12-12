@@ -1,0 +1,23 @@
+---
+const { request = '4 people, Ljubljana to Lisbon, 2 rooms', meta = '4 people · 2 rooms' } = Astro.props;
+const options = [
+  ['Option A', '08:35 - 11:50'],
+  ['Option B', '13:20 - 16:40'],
+  ['Option C', '18:05 - 21:25'],
+];
+---
+<figure class="panel" aria-label="Illustration: a client request turned into three flight options waiting for approval">
+  <figcaption>Illustration</figcaption>
+  <p class="panel-request">{request}</p>
+  <p class="panel-arrow" aria-hidden="true">↓</p>
+  <ul>
+    {options.map(([name, time]) => (
+      <li>
+        <strong>{name}</strong>
+        <span>Ljubljana → Lisbon<small>{meta}</small></span>
+        <span class="panel-time">{time}</span>
+      </li>
+    ))}
+  </ul>
+  <p class="panel-approve">Approve draft</p>
+</figure>

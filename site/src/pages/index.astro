@@ -1,0 +1,183 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Panel from '../components/Panel.astro';
+import Path from '../components/Path.astro';
+import Photo from '../components/Photo.astro';
+import Table from '../components/Table.astro';
+import Faq from '../components/Faq.astro';
+import Marker from '../components/Marker.astro';
+import PostLink from '../components/PostLink.astro';
+import Band from '../components/Band.astro';
+import { SHOW_MARKERS } from '../config';
+import { faqSchema, type QA } from '../lib/faq';
+
+const title = 'AI Automation Agency for Travel Agencies | Manuflow';
+const description = 'AI automation agency for travel: Manuflow builds custom AI agents that source flights, filter fares and size groups so you save 10+ hours/week. Ask us how.';
+const base = Astro.site!.origin;
+
+const faq: QA[] = [
+  { q: 'What is an AI automation agency?', a: 'An AI automation agency is a company that designs and builds AI agents to take over repetitive business tasks. Manuflow is an AI automation agency that works only with travel agencies, automating flight sourcing, price filtering, group sizing and booking prep for each agency\'s own workflow.' },
+  { q: 'How much time can AI agents save a travel agency?', a: 'The time AI agents save a travel agency depends on request volume and the tasks automated. Manuflow targets 10+ hours a week, for example 40 requests × 15 minutes saved.', marker: 'measured client result', link: ['Run your own numbers in the travel booking ROI calculator', '/tools/travel-booking-roi-calculator'] },
+  { q: 'Do I need to replace my current booking system?', a: 'Replacing your current booking system is not the plan. Manuflow agents are built to work alongside the booking tools, inbox and systems your team already uses, taking over the repetitive steps between them. Which connections each agent uses depends on your business, so the consultation maps your setup first.' },
+  { q: 'How is Manuflow different from travel agency software?', a: 'Manuflow differs from travel agency software because each AI agent is custom-built for one agency\'s workflow instead of sold as a general product. Agencies get automation for their own sourcing, pricing, group and booking steps, without changing how their team works, and keep the agent they own.' },
+  { q: 'How do I get started with Manuflow?', a: 'Getting started with Manuflow begins with a free consultation. Send us your work email and the task that takes the most time, and we set up a 30-minute call to map how your agency handles requests and estimate the hours agents could save.', link: ['Request a free consultation', '/book-audit'] },
+];
+
+const schema = [
+  { '@type': 'WebPage', url: `${base}/`, name: title, isPartOf: { '@id': `${base}/#website` }, about: { '@id': `${base}/#organization` } },
+  faqSchema(faq),
+];
+---
+<Base title={title} description={description} path="/" schema={schema}>
+  <Hero h1="AI Automation Agency for Travel Agencies" display="More travel. Less admin.">
+    <p>Manuflow builds custom AI agents that take flight sourcing, price filtering, group sizing and booking prep off your advisors' desks. The goal: give every agency at least 10 hours a week back.</p>
+    <a slot="secondary" href="/tools/travel-booking-roi-calculator">Try the travel booking ROI calculator</a>
+    <Panel slot="side" />
+  </Hero>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>The 4 workflows Manuflow automates</h2>
+      <ul class="cards two-up">
+        <li class="card"><div class="card-body">
+          <h3>Flight and destination sourcing</h3>
+          <p>A client emails "somewhere warm in March, under €900 each." An agent turns that into searches across your flight sources and destinations, then returns a shortlist instead of 40 open tabs.</p>
+        </div></li>
+        <li class="card"><div class="card-body">
+          <h3>Price-range filtering</h3>
+          <p>The agent applies the client's budget and your rules (airlines to avoid, maximum layovers, baggage) before anyone looks at a result. Advisors review five good options, not fifty raw ones.</p>
+        </div></li>
+        <li class="card"><div class="card-body">
+          <h3>Group and passenger sizing</h3>
+          <p>Passenger counts, child fares and split groups are handled up front, so an option that can't seat the whole party never reaches the shortlist. See how <a href="/solutions/travel-booking-automation#group-bookings">group and multi-passenger booking automation</a> works.</p>
+        </div></li>
+        <li class="card"><div class="card-body">
+          <h3>Booking workflow automation</h3>
+          <p>Once the client picks, the agent prepares the booking, fills in passenger details and routes it for approval. The full flow is on the <a href="/solutions/travel-booking-automation">travel booking automation for agencies</a> page.</p>
+        </div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap center">
+      <h2>From client email to booking draft</h2>
+      <Path label="Booking draft steps" items={[['Request'], ['Search'], ['Filter'], ['Draft'], ['Your approval']]} />
+    </div>
+  </section>
+
+  <div class="wrap mosaic">
+    <Photo name="wing" alt="Airliner wing above a sea of clouds in morning light" caption="Flights" />
+    <Photo name="tour-group" alt="Tour group with suitcases checking in at an airport" caption="Groups" />
+    <Photo name="booking-confirm" alt="Travel agent confirming a booking on a laptop" caption="Bookings" />
+  </div>
+
+  <section class="section soft">
+    <div class="wrap">
+      <p class="statement">10+ hours a week, the target for every build.</p>
+      <h2>Where do the 10+ hours a week come from?</h2>
+      <p class="answer">The 10+ hours a week come from small, repeated tasks multiplied by volume. Example math: an agency handling 40 quote requests a week that saves 15 minutes on each one gets back 600 minutes, which is 10 hours, every week. <Marker>real volume and minutes saved</Marker></p>
+      <Table
+        caption="Minutes saved per workflow at 40 requests a week"
+        head={['Workflow', 'Minutes per request today', 'Minutes with an agent', 'Saved per week (at 40 requests)']}
+        rows={[
+          ['Flight and destination sourcing', '', '', ''],
+          ['Price-range filtering', '', '', ''],
+          ['Group and passenger sizing', '', '', ''],
+          ['Booking prep', '', '', ''],
+          ['Total', ' ', ' ', 'Target: 600+ minutes (10+ hours)'],
+        ]}
+      />
+      <p>Your numbers will differ. The <a href="/tools/travel-booking-roi-calculator">travel booking ROI calculator</a> runs the same math on your own volume.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>How a Manuflow project works</h2>
+      <Path items={[
+        ['Consultation', 'A free 30-minute call to map your booking workflow and find the tasks worth automating.'],
+        ['Spec', 'A short written plan: what each agent does, which tools it connects to, and the hours it should save.'],
+        ['Build', 'We build and test the agents on your real request types.'],
+        ['Handover', 'Your team learns the agents, and minor changes are included for the first 30 days.'],
+      ]} />
+      <div class="guarantee">
+        <h3>No payback, no cost.</h3>
+        <p>Manuflow is paid through a profit share, not by the hour. If your agent hasn't paid for itself within 3 months, measured against what your agency earns per hour, you get all your money back and keep the agent. Full terms are in your contract.</p>
+      </div>
+      <p>Details on each step are on the <a href="/services/ai-agent-development">custom AI agent development</a> page.</p>
+      <Marker type="ASSET NEEDED" block>end-to-end workflow diagram</Marker>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap">
+      <h2>Custom AI agents vs. off-the-shelf travel software</h2>
+      <Table
+        caption="Custom AI agent compared with off-the-shelf travel software"
+        head={['', 'Custom AI agent (Manuflow)', 'Off-the-shelf travel software']}
+        rows={[
+          ['Fit to your workflow', 'Built around how your agency already works', 'You adapt your process to the tool'],
+          ['Setup', 'Scoped in a consultation, then built for you', 'Sign up, then configure yourself'],
+          ['Cost and risk', 'Profit share; all money back if the agent hasn\'t paid for itself in 3 months', 'Monthly fee whether it helps or not'],
+          ['Ownership', 'You own the agent, and keep it even if the guarantee refunds you', 'You rent access per seat or per month'],
+          ['Hours saved', 'Targets the tasks that cost you the most time', 'Depends on which features you use'],
+        ]}
+      />
+      <p>Off-the-shelf tools are a good fit for some agencies. Our <PostLink slug="best-travel-agency-software">best travel agency software compared</PostLink> guide covers when to buy and when to build.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <h2>Who Manuflow works with</h2>
+      <div>
+        <p>Manuflow works with independent and mid-size travel agencies anywhere in the world, from Slovenia and Croatia to the rest of Europe and beyond, that quote by hand and feel it every week. Typical clients:</p>
+        <ul class="checks">
+          <li><strong>Leisure agencies</strong> handling custom trips, where every quote starts from a vague client email.</li>
+          <li><strong>Group specialists</strong> booking schools, teams, choirs and associations with mixed passenger types.</li>
+          <li><strong>Small corporate travel desks</strong> that follow strict budgets and approval rules.</li>
+        </ul>
+        <p>Your tools, suppliers and markets shape each build, wherever your agency is based.</p>
+        <p>If your advisors spend more time searching and sorting than selling, the consultation will show where that time goes.</p>
+      </div>
+    </div>
+  </section>
+
+  {SHOW_MARKERS && (
+  <section class="section soft">
+    <div class="wrap two">
+      <div>
+        <h2>Results</h2>
+        <Marker type="ASSET NEEDED" block>one client result: agency type, workflow, before and after time</Marker>
+        <Marker>client hours saved per week, measured over 4+ weeks</Marker>
+      </div>
+      <div>
+        <h2>Who builds your agents</h2>
+        <Marker type="ASSET NEEDED" block>founder photo and 2-3 sentence bio</Marker>
+        <p><a href="/about">About Manuflow</a></p>
+      </div>
+    </div>
+  </section>
+  )}
+
+  <section class="section">
+    <div class="wrap two">
+      <h2>What does an AI automation agency do for travel agencies?</h2>
+      <div>
+        <p class="answer">An AI automation agency for travel agencies builds <strong>software agents</strong> that handle repetitive desk work: <strong>searching flights</strong>, <strong>filtering options by budget</strong>, <strong>matching group sizes</strong> and <strong>preparing bookings</strong>. Manuflow builds each agent around <strong>one agency's own workflow</strong>, with a target of <strong>10+ hours saved weekly</strong>. <Marker>client hours/week</Marker></p>
+        <p>Most agencies don't need another platform with another login. They need the work that eats the afternoon to get done: copying a client's dates into three search tools, sorting fares by hand, checking whether 18 people fit on one flight. Manuflow is a small, travel-focused AI automation agency. We build the agents, connect them to the tools you already use, and hand them over.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap">
+      <h2>FAQ</h2>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <Band />
+</Base>

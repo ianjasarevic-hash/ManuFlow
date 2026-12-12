@@ -1,0 +1,7 @@
+---
+/** Renders a link only once the post is live, so we never ship a 404 or a stub. */
+import { POSTS } from '../config';
+const { slug } = Astro.props;
+const live = POSTS.find((p) => p.slug === slug)?.live;
+---
+{live ? <a href={`/blog/${slug}`}><slot /></a> : <slot />}

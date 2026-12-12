@@ -1,0 +1,25 @@
+---
+import { CTA } from '../config';
+interface Props {
+  h1: string;
+  /** large line under a small H1 */
+  display?: string;
+  crumb?: string;
+  cta?: boolean;
+  compact?: boolean;
+}
+const { h1, display, crumb, cta = true, compact = false } = Astro.props;
+const split = Astro.slots.has('side');
+---
+<section class:list={['hero', { compact }]}>
+  <div class:list={['wrap', { split }]}>
+    <div class="hero-copy">
+      {crumb && <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>{crumb}</span></nav>}
+      <h1 class={display ? 'kicker' : undefined}>{h1}</h1>
+      {display && <p class="display">{display}</p>}
+      <slot />
+      {cta && <p class="actions"><a class="btn" href="/book-audit">{CTA}</a><slot name="secondary" /></p>}
+    </div>
+    {split && <div class="hero-side"><slot name="side" /></div>}
+  </div>
+</section>

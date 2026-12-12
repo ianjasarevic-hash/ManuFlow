@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Photo from '../../components/Photo.astro';
+import Band from '../../components/Band.astro';
+import { POSTS } from '../../config';
+
+const path = '/blog';
+const title = 'Travel Automation Blog: AI Agents for Agencies | Manuflow';
+const description = 'Guides on travel agency software, booking automation and custom AI agents that help travel agencies save 10+ hours/week. Read them or request a consultation.';
+const base = Astro.site!.origin;
+const schema = [{ '@type': 'CollectionPage', url: base + path, name: title, isPartOf: { '@id': `${base}/#website` } }];
+---
+<Base title={title} description={description} path={path} schema={schema} crumbs={[{ name: 'Blog', path }]}>
+  <Hero h1="Manuflow Blog" crumb="Blog" compact>
+    <p>Guides on travel agency software, booking automation and custom AI agents for travel agencies.</p>
+  </Hero>
+
+  {(['Comparisons', 'Guides'] as const).map((category) => (
+    <section class="section">
+      <div class="wrap">
+        <h2>{category}</h2>
+        <ul class="posts">
+          {POSTS.filter((p) => p.category === category).map((p) => (
+            <li>
+              {p.live || p.draft ? (
+                <a href={`/blog/${p.slug}`}><Photo name={p.image} alt={p.title} caption={p.title} />{!p.live && <span class="soon">Draft, not published yet</span>}</a>
+              ) : (
+                <><Photo name={p.image} alt={p.title} caption={p.title} /><span class="soon">Coming soon</span></>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <Band />
+</Base>

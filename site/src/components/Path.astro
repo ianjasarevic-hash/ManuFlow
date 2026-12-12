@@ -1,0 +1,12 @@
+---
+/** Flight-path timeline. Items are [title, text?]. */
+const { items, label } = Astro.props as { items: [string, string?][]; label?: string };
+---
+<ol class="path" aria-label={label} style={`--n:${items.length}`}>
+  {items.map(([title, text], i) => (
+    <li style={`--i:${i}`}>
+      <strong>{title}</strong>
+      {text && <p>{text}</p>}
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Photo from '../components/Photo.astro';
+import Form from '../components/Form.astro';
+import Marker from '../components/Marker.astro';
+import { SHOW_MARKERS } from '../config';
+
+const path = '/book-audit';
+const title = 'Free Travel Workflow Consultation | Manuflow';
+const description = 'Request a free consultation. Tell us which task takes your team the most time and we will show where custom AI agents can save your agency 10+ hours/week.';
+const base = Astro.site!.origin;
+const schema = [{ '@type': 'ContactPage', url: base + path, name: title, isPartOf: { '@id': `${base}/#website` }, about: { '@id': `${base}/#organization` } }];
+---
+<Base title={title} description={description} path={path} schema={schema} crumbs={[{ name: 'Free Consultation', path }]} minimalNav>
+  <Hero h1="Request a Free Travel Workflow Consultation" cta={false}>
+    <p>In 30 minutes, we'll find which parts of your booking workflow custom AI agents could take over, and roughly how many hours a week that frees up. Our target is 10+. No pitch deck, no obligation. <Marker>measured client result</Marker></p>
+    <p>Send your work email and the task that takes your team the most time. We reply by email to set up the call.</p>
+    <div slot="side" class="form-card"><Form idPrefix="contact" /></div>
+  </Hero>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>What we cover in 30 minutes</h2>
+      <ul class="cards">
+        <li class="card"><div class="card-body"><h3>Your booking workflow, step by step</h3><p>How a request arrives, who searches, how options get to the client, and how the booking gets made.</p></div></li>
+        <li class="card"><div class="card-body"><h3>The tasks to automate first</h3><p>Usually flight and destination sourcing, price-range filtering, group and passenger sizing, or booking prep: whichever costs your team the most time.</p></div></li>
+        <li class="card"><div class="card-body"><h3>Your hours at stake</h3><p>A rough estimate of weekly hours saved, based on your request volume.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap two">
+      <div>
+        <h2>Who the consultation is for</h2>
+        <Photo name="team" alt="Small travel agency team working at their desks" />
+        <ul class="checks">
+          <li>Travel agency owners and managers who quote and book by hand today.</li>
+          <li>Agencies handling group bookings, mixed passenger types or strict client budgets.</li>
+          <li>Teams curious about AI agents but unsure where to start.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>What you get after the call</h2>
+        <Photo name="checklist" alt="Hands holding a one page plan with check boxes" />
+        <p>A short written summary within 5 business days: your workflow map, the 1-3 agents we'd build first, and the estimated hours each would save. It's yours to keep, whether or not you work with us.</p>
+        <p>If you do go ahead, the 3-month payback guarantee applies: if your agent hasn't paid for itself within 3 months, you get all your money back and keep the agent.</p>
+        <Marker type="ASSET NEEDED" block>sample consultation summary, redacted</Marker>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <Photo class="wide" name="video-call" alt="Two people on a friendly video consultation" />
+      <h2>Where your 10+ hours come from</h2>
+      <p class="formula">Hours saved = requests per week × minutes saved per request</p>
+      <p>Example: 40 requests × 15 minutes = 600 minutes, or 10 hours a week. <Marker>replace example with measured client data</Marker></p>
+      <p>Want a number before the call? <a href="/tools/travel-booking-roi-calculator">Estimate your savings first</a>.</p>
+      {SHOW_MARKERS && <h2>What agencies say</h2>}
+      <Marker type="ASSET NEEDED" block>one client testimonial: name, agency, result</Marker>
+      <p>New here? See <a href="/">how Manuflow works</a> or how our <a href="/solutions/travel-booking-automation">travel booking automation</a> handles sourcing, pricing and group bookings.</p>
+    </div>
+  </section>
+</Base>

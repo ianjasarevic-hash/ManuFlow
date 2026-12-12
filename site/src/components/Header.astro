@@ -1,0 +1,30 @@
+---
+import { CTA } from '../config';
+const { path, minimal = false } = Astro.props;
+const links = [
+  ['/solutions/travel-booking-automation', 'Workflows'],
+  ['/services/ai-agent-development', 'Our approach'],
+  ['/blog', 'Blog'],
+  ['/book-audit', 'Contact'],
+];
+const current = (href: string) => (path === href || (href === '/blog' && path.startsWith('/blog/')) ? 'page' : undefined);
+---
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/logo.svg" alt="Manuflow" width="158" height="36" /></a>
+    {!minimal && (
+      <nav class="nav-desktop" aria-label="Main">
+        {links.map(([href, label]) => <a href={href} aria-current={current(href)}>{label}</a>)}
+      </nav>
+      <a class="btn nav-cta" href="/book-audit">{CTA}</a>
+      <details class="nav-mobile">
+        <summary>Menu</summary>
+        <nav aria-label="Main">
+          {links.map(([href, label]) => <a href={href} aria-current={current(href)}>{label}</a>)}
+          <a class="btn" href="/book-audit">{CTA}</a>
+        </nav>
+      </details>
+    )}
+    {minimal && <a class="home-link" href="/">Home</a>}
+  </div>
+</header>

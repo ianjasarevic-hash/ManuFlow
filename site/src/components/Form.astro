@@ -1,0 +1,24 @@
+---
+import { CTA, FORM_ENDPOINT } from '../config';
+const { idPrefix = 'cta' } = Astro.props;
+---
+<form class="lead" method="post" action={FORM_ENDPOINT || undefined} data-connected={FORM_ENDPOINT ? 'yes' : 'no'}>
+  <label for={`${idPrefix}-email`}>Work email
+    <input id={`${idPrefix}-email`} type="email" name="email" autocomplete="email" required />
+  </label>
+  <label for={`${idPrefix}-task`}>What takes the most time?
+    <textarea id={`${idPrefix}-task`} name="task" rows="1" required></textarea>
+  </label>
+  <button class="btn" type="submit">{CTA}</button>
+  <p class="form-note">We reply by email to set up the call. No mailing list.</p>
+  <p class="form-status" role="status"></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.lead[data-connected="no"]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.querySelector('.form-status')!.textContent = 'This form is not connected yet, so nothing was sent.';
+    });
+  });
+</script>

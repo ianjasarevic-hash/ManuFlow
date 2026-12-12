@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Photo from '../components/Photo.astro';
+import Marker from '../components/Marker.astro';
+import Band from '../components/Band.astro';
+import { SHOW_MARKERS } from '../config';
+
+const path = '/about';
+const title = 'About Manuflow: AI Agents Built for Travel Agencies';
+const description = 'About Manuflow: we build custom AI agents that take flight sourcing, price filtering and booking off travel advisors to save 10+ hours/week. Say hello.';
+const base = Astro.site!.origin;
+const schema = [{ '@type': 'AboutPage', url: base + path, name: title, isPartOf: { '@id': `${base}/#website` } }];
+---
+<Base title={title} description={description} path={path} schema={schema} crumbs={[{ name: 'About', path }]}>
+  <Hero h1="About Manuflow" crumb="About">
+    <p>We build custom AI agents for travel agencies, so the people on your team spend their time selling instead of searching.</p>
+    <Photo slot="side" name="coast" alt="Old walled town on a sunny Adriatic coast" eager />
+  </Hero>
+
+  <section class="section">
+    <div class="wrap two">
+      <h2>Who we are</h2>
+      <p>Manuflow is a small AI automation agency based in Slovenia. We build custom AI agents that source flights, filter fares by budget, size groups and prepare bookings for travel agencies anywhere in the world, from Slovenia and Croatia to the rest of Europe and beyond.</p>
+      <h2>Why we only build for travel agencies</h2>
+      <p>Travel agency work repeats in a way few desk jobs do: the same searches, the same price checks and the same passenger counts, request after request. Working in one industry means we spend your consultation on your agency, not on learning how travel works.</p>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap">
+      <h2>How we work</h2>
+      <ul class="cards">
+        <li class="card"><div class="card-body"><h3>Profit share, not hourly fees</h3><p>We are paid through a profit share agreed in your contract.</p></div></li>
+        <li class="card"><div class="card-body"><h3>3-month payback guarantee</h3><p>If the agent hasn't paid for itself within 3 months, you get all your money back and keep the agent.</p></div></li>
+        <li class="card"><div class="card-body"><h3>You own what we build</h3><p>The code and configuration are yours, even if the guarantee refunds you.</p></div></li>
+        <li class="card"><div class="card-body"><h3>Weekly demos</h3><p>Builds take 2-4 weeks, with a working demo every week.</p></div></li>
+      </ul>
+      <p>See <a href="/services/ai-agent-development">how we build custom AI agents</a>, step by step.</p>
+    </div>
+  </section>
+
+  {SHOW_MARKERS && (
+  <section class="section" id="founder">
+    <div class="wrap two">
+      <h2>Founder</h2>
+      <div>
+        <Marker type="ASSET NEEDED" block>founder photo, name, role, LinkedIn and 2-3 sentence bio</Marker>
+      </div>
+    </div>
+  </section>
+  )}
+
+  <Band title="Say hello.">
+    <p>Tell us about one task your advisors repeat, or <a style="color:#fff" href="/book-audit">request a free consultation</a> to map it together.</p>
+  </Band>
+</Base>
