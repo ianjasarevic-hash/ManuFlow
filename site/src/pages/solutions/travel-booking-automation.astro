@@ -15,7 +15,7 @@ import { faqSchema, type QA } from '../../lib/faq';
 const path = '/solutions/travel-booking-automation';
 const title = 'Travel Booking Software, Custom-Built as AI Agents';
 const description = 'Travel agent booking software built as custom AI agents: source flights, filter by price, size groups and book, so advisors save 10+ hours/week. Ask us how.';
-const base = Astro.site!.origin;
+const base = Astro.site!.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const faq: QA[] = [
   { q: 'What is the best booking software for travel agents?', a: 'The best booking software for travel agents is the one that fits how the agency already sells. Off-the-shelf platforms suit standard workflows. Agencies with their own suppliers, pricing rules or group business often get more from custom AI agents built around their process, like Manuflow\'s.' },

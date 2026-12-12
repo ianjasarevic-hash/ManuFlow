@@ -9,7 +9,7 @@ import { SHOW_MARKERS } from '../config';
 const path = '/about';
 const title = 'About Manuflow: AI Agents Built for Travel Agencies';
 const description = 'About Manuflow: we build custom AI agents that take flight sourcing, price filtering and booking off travel advisors to save 10+ hours/week. Say hello.';
-const base = Astro.site!.origin;
+const base = Astro.site!.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
 const schema = [{ '@type': 'AboutPage', url: base + path, name: title, isPartOf: { '@id': `${base}/#website` } }];
 ---
 <Base title={title} description={description} path={path} schema={schema} crumbs={[{ name: 'About', path }]}>

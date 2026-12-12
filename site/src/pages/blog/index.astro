@@ -8,7 +8,7 @@ import { POSTS } from '../../config';
 const path = '/blog';
 const title = 'Travel Automation Blog: AI Agents for Agencies | Manuflow';
 const description = 'Guides on travel agency software, booking automation and custom AI agents that help travel agencies save 10+ hours/week. Read them or request a consultation.';
-const base = Astro.site!.origin;
+const base = Astro.site!.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
 const schema = [{ '@type': 'CollectionPage', url: base + path, name: title, isPartOf: { '@id': `${base}/#website` } }];
 ---
 <Base title={title} description={description} path={path} schema={schema} crumbs={[{ name: 'Blog', path }]}>

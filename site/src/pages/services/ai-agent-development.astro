@@ -15,7 +15,7 @@ import { faqSchema, type QA } from '../../lib/faq';
 const path = '/services/ai-agent-development';
 const title = 'AI Agent Development Agency for Travel | Manuflow';
 const description = 'Custom AI agents, not off-the-shelf SaaS. Manuflow builds agents around your booking workflow so your team can save 10+ hours/week. Request a free consultation.';
-const base = Astro.site!.origin;
+const base = Astro.site!.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const faq: QA[] = [
   { q: 'What does an AI agent development agency do?', a: 'An AI agent development agency designs, builds and maintains AI agents for a business. Manuflow is an AI agent development agency for travel agencies: we map your workflow, write a spec, build agents for sourcing, pricing, group sizing and booking, then train your team to use them.' },

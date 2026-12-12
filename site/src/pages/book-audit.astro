@@ -9,7 +9,7 @@ import { SHOW_MARKERS } from '../config';
 const path = '/book-audit';
 const title = 'Free Travel Workflow Consultation | Manuflow';
 const description = 'Request a free consultation. Tell us which task takes your team the most time and we will show where custom AI agents can save your agency 10+ hours/week.';
-const base = Astro.site!.origin;
+const base = Astro.site!.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
 const schema = [{ '@type': 'ContactPage', url: base + path, name: title, isPartOf: { '@id': `${base}/#website` }, about: { '@id': `${base}/#organization` } }];
 ---
 <Base title={title} description={description} path={path} schema={schema} crumbs={[{ name: 'Free Consultation', path }]} minimalNav>

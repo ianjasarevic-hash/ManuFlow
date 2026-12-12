@@ -8,7 +8,7 @@ import { CTA } from '../../config';
 const path = '/tools/travel-booking-roi-calculator';
 const title = 'Travel Booking Automation ROI Calculator | Manuflow';
 const description = 'Calculate how many hours custom AI agents could save your travel agency. Enter bookings and minutes per booking to see if you save 10+ hours/week. Try it.';
-const base = Astro.site!.origin;
+const base = Astro.site!.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
 const schema = [{ '@type': 'WebApplication', name: 'Travel Booking Automation ROI Calculator', url: base + path, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' }, provider: { '@id': `${base}/#organization` } }];
 ---
 <Base title={title} description={description} path={path} schema={schema} crumbs={[{ name: 'ROI Calculator', path }]}>

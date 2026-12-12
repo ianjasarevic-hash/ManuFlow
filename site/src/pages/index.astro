@@ -14,7 +14,7 @@ import { faqSchema, type QA } from '../lib/faq';
 
 const title = 'AI Automation Agency for Travel Agencies | Manuflow';
 const description = 'AI automation agency for travel: Manuflow builds custom AI agents that source flights, filter fares and size groups so you save 10+ hours/week. Ask us how.';
-const base = Astro.site!.origin;
+const base = Astro.site!.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const faq: QA[] = [
   { q: 'What is an AI automation agency?', a: 'An AI automation agency is a company that designs and builds AI agents to take over repetitive business tasks. Manuflow is an AI automation agency that works only with travel agencies, automating flight sourcing, price filtering, group sizing and booking prep for each agency\'s own workflow.' },

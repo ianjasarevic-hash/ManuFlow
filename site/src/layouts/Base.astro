@@ -19,7 +19,7 @@ interface Props {
 }
 
 const { title, description, path, schema = [], crumbs = [], noindex = false, minimalNav = false } = Astro.props;
-const base = Astro.site!.origin;
+const base = Astro.site!.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = base + path;
 const org = `${base}/#organization`;
 const founder = `${base}/about#founder`;
