@@ -24,9 +24,9 @@ const schema = [{ '@type': 'CollectionPage', url: base + path, name: title, isPa
           {POSTS.filter((p) => p.category === category).map((p) => (
             <li>
               {p.live || p.draft ? (
-                <a href={`/blog/${p.slug}`}><Photo name={p.image} alt={p.title} caption={p.title} />{!p.live && <span class="soon">Draft, not published yet</span>}</a>
+                <a href={`/blog/${p.slug}`}><Photo name={p.image} alt={p.alt} caption={p.title} />{!p.live && <span class="soon">Draft, not published yet</span>}</a>
               ) : (
-                <><Photo name={p.image} alt={p.title} caption={p.title} /><span class="soon">Coming soon</span></>
+                <><Photo name={p.image} alt={p.alt} caption={p.title} /><span class="soon">Coming soon</span></>
               )}
             </li>
           ))}
