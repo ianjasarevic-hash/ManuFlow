@@ -11,7 +11,7 @@ const current = (href: string) => (path === href || (href === '/blog' && path.st
 ---
 <header class="header">
   <div class="wrap">
-    <a class="logo" href="/"><img src="/logo.svg" alt="Manuflow" width="158" height="36" /></a>
+    <a class="logo" href="/"><img src="/logo-dark.svg" alt="Manuflow" width="140" height="32" /></a>
     {!minimal && (
       <nav class="nav-desktop" aria-label="Main">
         {links.map(([href, label]) => <a href={href} aria-current={current(href)}>{label}</a>)}

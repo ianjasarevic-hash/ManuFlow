@@ -2,6 +2,7 @@
 import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/global.css';
 import '../styles/motion.css';
+import '../styles/theme.css';
 import Header from '../components/Header.astro';
 import { CONTACT, LAUNCHED } from '../config';
 import { entityGraph } from '../lib/entity';
@@ -57,7 +58,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Manuflow: AI agents for travel agencies" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0e2c86" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="application/ld+json" is:inline set:html={jsonLd} />
   </head>
@@ -69,7 +70,8 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     </main>
     <footer class="footer">
       <div class="wrap">
-        <p>Manuflow, {CONTACT.locality ? `${CONTACT.locality}, ` : ''}{CONTACT.country}{CONTACT.email && <> · <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></>}</p>
+        <a class="logo" href="/"><img src="/logo-dark.svg" alt="Manuflow" width="140" height="32" loading="lazy" /></a>
+        <p>Manuflow,{CONTACT.locality ? `${CONTACT.locality}, ` : ''}{CONTACT.country}{CONTACT.email && <> · <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></>}</p>
         <nav aria-label="Footer">
           <a href="/solutions/travel-booking-automation">Workflows</a>
           <a href="/services/ai-agent-development">Our approach</a>

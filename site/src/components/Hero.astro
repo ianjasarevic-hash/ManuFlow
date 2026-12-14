@@ -7,19 +7,25 @@ interface Props {
   crumb?: string;
   cta?: boolean;
   compact?: boolean;
+  /** centred hero; the side slot moves below the copy */
+  center?: boolean;
 }
-const { h1, display, crumb, cta = true, compact = false } = Astro.props;
-const split = Astro.slots.has('side');
+const { h1, display, crumb, cta = true, compact = false, center = false } = Astro.props;
+const split = Astro.slots.has('side') && !center;
+// Colour the last sentence of the display line. The text itself is unchanged.
+const cut = display ? display.lastIndexOf('. ', display.length - 2) : -1;
+const lead = cut > 0 ? display!.slice(0, cut + 1) + ' ' : display;
+const tail = cut > 0 ? display!.slice(cut + 2) : '';
 ---
-<section class:list={['hero', { compact }]}>
+<section class:list={['hero', { compact, 'hero-center': center }]}>
   <div class:list={['wrap', { split }]}>
     <div class="hero-copy">
       {crumb && <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>{crumb}</span></nav>}
       <h1 class={display ? 'kicker' : undefined}>{h1}</h1>
-      {display && <p class="display">{display}</p>}
+      {display && <p class="display">{lead}{tail && <span class="accent">{tail}</span>}</p>}
       <slot />
       {cta && <p class="actions"><a class="btn" href="/book-audit">{CTA}</a><slot name="secondary" /></p>}
     </div>
-    {split && <div class="hero-side"><slot name="side" /></div>}
+    {Astro.slots.has('side') && <div class="hero-side"><slot name="side" /></div>}
   </div>
 </section>

@@ -37,6 +37,14 @@ export const CONTACT = {
 /** Company profiles (LinkedIn page, etc.) for Organization sameAs. */
 export const SAME_AS: string[] = [];
 
+/**
+ * Client reviews shown in the home page review strip. The strip stays hidden until at least one is added.
+ * Only add real reviews from real clients, with their permission. Never invent or reword them.
+ * rating: 1-5. source: where the review was given (e.g. 'Google'), optional.
+ */
+export interface Review { name: string; role: string; company: string; text: string; rating?: number; source?: string }
+export const REVIEWS: Review[] = [];
+
 export interface Post {
   slug: string;
   category: 'Comparisons' | 'Guides';

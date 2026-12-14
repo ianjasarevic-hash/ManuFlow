@@ -10,6 +10,8 @@ import Faq from '../components/Faq.astro';
 import Marker from '../components/Marker.astro';
 import PostLink from '../components/PostLink.astro';
 import Band from '../components/Band.astro';
+import Icon from '../components/Icon.astro';
+import Reviews from '../components/Reviews.astro';
 import { FOUNDER, SHOW_MARKERS } from '../config';
 import { faqSchema, type QA } from '../lib/faq';
 
@@ -31,29 +33,35 @@ const schema = [
 ];
 ---
 <Base title={title} description={description} path="/" schema={schema}>
-  <Hero h1="AI Automation Agency for Travel Agencies" display="More travel. Less admin.">
+  <Hero h1="AI Automation Agency for Travel Agencies" display="More travel. Less admin." center>
     <p>Manuflow builds custom AI agents that take flight sourcing, price filtering, group sizing and booking prep off your advisors' desks. The goal: give every agency at least 10 hours a week back.</p>
     <a slot="secondary" href="/tools/travel-booking-roi-calculator">Try the travel booking ROI calculator</a>
     <Panel slot="side" />
   </Hero>
 
+  <Reviews />
+
   <section class="section">
     <div class="wrap">
       <h2>The 4 workflows Manuflow automates</h2>
-      <ul class="cards two-up">
+      <ul class="cards two-up services">
         <li class="card"><div class="card-body">
+          <span class="icon-tile"><Icon name="plane" /></span>
           <h3>Flight and destination sourcing</h3>
           <p>A client emails "somewhere warm in March, under €900 each." An agent turns that into searches across your flight sources and destinations, then returns a shortlist instead of 40 open tabs.</p>
         </div></li>
         <li class="card"><div class="card-body">
+          <span class="icon-tile"><Icon name="filter" /></span>
           <h3>Price-range filtering</h3>
           <p>The agent applies the client's budget and your rules (airlines to avoid, maximum layovers, baggage) before anyone looks at a result. Advisors review five good options, not fifty raw ones.</p>
         </div></li>
         <li class="card"><div class="card-body">
+          <span class="icon-tile"><Icon name="users" /></span>
           <h3>Group and passenger sizing</h3>
           <p>Passenger counts, child fares and split groups are handled up front, so an option that can't seat the whole party never reaches the shortlist. See how <a href="/solutions/travel-booking-automation#group-bookings">group and multi-passenger booking automation</a> works.</p>
         </div></li>
         <li class="card"><div class="card-body">
+          <span class="icon-tile"><Icon name="check" /></span>
           <h3>Booking workflow automation</h3>
           <p>Once the client picks, the agent prepares the booking, fills in passenger details and routes it for approval. The full flow is on the <a href="/solutions/travel-booking-automation">travel booking automation for agencies</a> page.</p>
         </div></li>

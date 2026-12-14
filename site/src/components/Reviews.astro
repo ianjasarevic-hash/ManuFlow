@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+import Marker from './Marker.astro';
+import { REVIEWS, SHOW_MARKERS } from '../config';
+// Duplicate the list so the strip can loop; the copy is hidden from screen readers.
+const loop = REVIEWS.length >= 3;
+---
+{REVIEWS.length > 0 && (
+  <section class="reviews" aria-label="Client reviews">
+    <div class:list={['reviews-track', { loop }]}>
+      {[0, ...(loop ? [1] : [])].map((copy) => (
+        <ul class="reviews-list" aria-hidden={copy ? 'true' : undefined}>
+          {REVIEWS.map((r) => (
+            <li class="review">
+              <figure>
+                {r.rating && (
+                  <p class="review-stars" aria-label={`${r.rating} out of 5`}>
+                    {Array.from({ length: 5 }, (_, i) => <span class:list={{ off: i >= r.rating! }}><Icon name="star" size={16} /></span>)}
+                  </p>
+                )}
+                <blockquote><p>{r.text}</p></blockquote>
+                <figcaption>
+                  <span class="review-avatar" aria-hidden="true">{r.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
+                  <span><strong>{r.name}</strong><small>{r.role}, {r.company}{r.source && ` · ${r.source}`}</small></span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </section>
+)}
+{REVIEWS.length === 0 && SHOW_MARKERS && (
+  <div class="wrap"><Marker type="PROOF NEEDED" block>client reviews (name, role, agency, quote, rating)</Marker></div>
+)}
