@@ -12,18 +12,33 @@ export const FORM_ENDPOINT = process.env.FORM_ENDPOINT || '';
 
 export const CTA = 'Request a free consultation';
 
+export interface Person {
+  /** anchor and schema id on /about, e.g. 'founder' gives /about#founder */
+  id: string;
+  name: string;
+  role: string;
+  /** a file in /public, e.g. '/max.jpg' (square, at least 320px) */
+  photo: string;
+  /** LinkedIn or other profile URL */
+  profile: string;
+  /** 2-3 sentences in the person's own words */
+  bio: string;
+}
+
+/** Founders, shown on the home page and /about and added to the schema. Entries without a name are skipped. */
+export const FOUNDERS: Person[] = [
+  { id: 'founder', name: 'Max Žnidaršič', role: 'Founder', photo: '', profile: '', bio: '' },
+  { id: 'co-founder', name: 'Ian Jasarević', role: 'Co-founder', photo: '', profile: '', bio: '' },
+].filter((p) => p.name);
+
+/** First founder; kept for existing checks. */
+export const FOUNDER = FOUNDERS[0] ?? { id: 'founder', name: '', role: 'Founder', photo: '', profile: '', bio: '' };
+
 /**
- * Founder details. Everything stays hidden (and out of the schema) until `name` is filled in.
- * photo: a file in /public, e.g. '/founder.jpg'. profile: LinkedIn or other profile URL.
+ * Blog author: the `id` of a founder above (e.g. 'founder'), or '' to credit "the Manuflow team".
+ * Only set this to the person who actually wrote the posts.
  */
-export const FOUNDER = {
-  name: '',
-  role: 'Founder',
-  photo: '',
-  profile: '',
-  /** 2-3 sentences in the founder's own words */
-  bio: '',
-};
+export const BLOG_AUTHOR = '';
 
 /** Public contact details. Empty values are left out of the page and the schema. */
 export const CONTACT = {

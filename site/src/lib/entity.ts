@@ -1,9 +1,11 @@
-import { CONTACT, FOUNDER, SAME_AS } from '../config';
+import { BLOG_AUTHOR, CONTACT, FOUNDERS, SAME_AS } from '../config';
 
-/** Organization (+ founder Person once named) for the site-wide JSON-LD graph. */
+const personId = (base: string, id: string) => `${base}/about#${id}`;
+
+/** Organization (+ a Person for each named founder) for the site-wide JSON-LD graph. */
 export const entityGraph = (base: string) => {
   const org = `${base}/#organization`;
-  const person = `${base}/about#founder`;
+  const founders = FOUNDERS.map((p) => ({ '@id': personId(base, p.id) }));
   const graph: object[] = [{
     '@type': 'Organization',
     '@id': org,
@@ -14,22 +16,25 @@ export const entityGraph = (base: string) => {
     address: { '@type': 'PostalAddress', addressCountry: CONTACT.countryCode, ...(CONTACT.locality && { addressLocality: CONTACT.locality }) },
     ...(CONTACT.email && { email: CONTACT.email }),
     ...(SAME_AS.length && { sameAs: SAME_AS }),
-    ...(FOUNDER.name && { founder: { '@id': person } }),
+    ...(founders.length && { founder: founders.length === 1 ? founders[0] : founders }),
   }];
-  if (FOUNDER.name) {
+  for (const p of FOUNDERS) {
     graph.push({
       '@type': 'Person',
-      '@id': person,
-      name: FOUNDER.name,
-      jobTitle: FOUNDER.role,
-      url: `${base}/about`,
+      '@id': personId(base, p.id),
+      name: p.name,
+      jobTitle: p.role,
+      url: `${base}/about#${p.id}`,
       worksFor: { '@id': org },
-      ...(FOUNDER.photo && { image: base + FOUNDER.photo }),
-      ...(FOUNDER.profile && { sameAs: [FOUNDER.profile] }),
+      ...(p.photo && { image: base + p.photo }),
+      ...(p.profile && { sameAs: [p.profile] }),
     });
   }
   return graph;
 };
 
-/** Article author: the founder once named, otherwise the company. */
-export const authorRef = (base: string) => (FOUNDER.name ? { '@id': `${base}/about#founder` } : { '@id': `${base}/#organization` });
+/** Blog author set in BLOG_AUTHOR, if any. */
+export const blogAuthor = FOUNDERS.find((p) => p.id === BLOG_AUTHOR);
+
+/** Article author: BLOG_AUTHOR once set, otherwise the company. */
+export const authorRef = (base: string) => (blogAuthor ? { '@id': personId(base, blogAuthor.id) } : { '@id': `${base}/#organization` });

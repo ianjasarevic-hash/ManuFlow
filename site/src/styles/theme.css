@@ -211,3 +211,7 @@ body { background: var(--page); }
 .prose h2:first-child { margin-top: 0; }
 .prose h3 { margin-top: 1.2em; }
 .prose ul { color: var(--muted); display: grid; gap: 10px; }
+
+.founders { display: grid; gap: 28px; }
+.founders.compact { gap: 16px; }
+.founder[id] { scroll-margin-top: 110px; }

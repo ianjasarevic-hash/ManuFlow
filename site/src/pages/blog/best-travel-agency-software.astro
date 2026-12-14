@@ -5,8 +5,8 @@ import Photo from '../../components/Photo.astro';
 import Faq from '../../components/Faq.astro';
 import Marker from '../../components/Marker.astro';
 import Band from '../../components/Band.astro';
-import { FOUNDER, POSTS } from '../../config';
-import { authorRef } from '../../lib/entity';
+import { POSTS } from '../../config';
+import { authorRef, blogAuthor } from '../../lib/entity';
 import { faqSchema, type QA } from '../../lib/faq';
 
 const slug = 'best-travel-agency-software';
@@ -72,10 +72,10 @@ const schema = [
       </nav>
       <article class="article">
         <p class="byline">
-          By {FOUNDER.name ? <a href="/about#founder">{FOUNDER.name}</a> : <a href="/about">the Manuflow team</a>}
+          By {blogAuthor ? <a href={`/about#${blogAuthor.id}`}>{blogAuthor.name}</a> : <a href="/about">the Manuflow team</a>}
           {' '}· Published <time datetime={post.published}>{fmt(post.published!)}</time>
           {post.updated !== post.published && <> · Updated <time datetime={post.updated}>{fmt(post.updated!)}</time></>}
-          {!FOUNDER.name && <Marker type="CONFIRM">author name</Marker>}
+          {!blogAuthor && <Marker type="CONFIRM">author name</Marker>}
         </p>
 
         <h2 id="what">What is the best travel agency software?</h2>

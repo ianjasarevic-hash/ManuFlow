@@ -14,7 +14,7 @@ const description = 'About Manuflow: we build custom AI agents that take flight 
 const base = Astro.site!.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
 const schema = [{
   '@type': 'AboutPage', url: base + path, name: title, isPartOf: { '@id': `${base}/#website` },
-  about: { '@id': `${base}/#organization` }, ...(FOUNDER.name && { mainEntity: { '@id': `${base}/about#founder` } }),
+  about: { '@id': `${base}/#organization` }, ...(FOUNDER.name && { mainEntity: { '@id': `${base}/about#${FOUNDER.id}` } }),
 }];
 ---
 <Base title={title} description={description} path={path} schema={schema} crumbs={[{ name: 'About', path }]}>
@@ -34,7 +34,7 @@ const schema = [{
   </section>
 
   {(FOUNDER.name || SHOW_MARKERS) && (
-  <section class="section soft" id="founder">
+  <section class="section soft" id="founders">
     <div class="wrap two">
       <h2>Who runs Manuflow</h2>
       <div>
