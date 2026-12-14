@@ -189,3 +189,8 @@ body { background: var(--page); }
 .ls-note { margin: 24px 0 0; font-size: .85rem; color: var(--muted); }
 .lead-steps.is-done .ls-note { display: none; }
 .contact-steps { padding-top: 16px; }
+
+.hero-center .hero-side:has(.lead-steps) { max-width: 760px; margin-top: 48px; text-align: left; }
+.hero-side .lead-steps { box-shadow: var(--shadow-md), 0 0 0 8px rgb(255 255 255 / .7); }
+.hero .lead-steps p.ls-note { color: var(--muted); }
+.hero .lead-steps .ls-say { font-size: 1.08rem; }

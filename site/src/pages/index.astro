@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import Panel from '../components/Panel.astro';
+import LeadSteps from '../components/LeadSteps.astro';
 import Path from '../components/Path.astro';
 import Photo from '../components/Photo.astro';
 import Table from '../components/Table.astro';
@@ -36,7 +36,7 @@ const schema = [
   <Hero h1="AI Automation Agency for Travel Agencies" display="More travel. Less admin." center>
     <p>Manuflow builds custom AI agents that take flight sourcing, price filtering, group sizing and booking prep off your advisors' desks. The goal: give every agency at least 10 hours a week back.</p>
     <a slot="secondary" href="/tools/travel-booking-roi-calculator">Try the travel booking ROI calculator</a>
-    <Panel slot="side" />
+    <div slot="side" id="enquiry"><LeadSteps /></div>
   </Hero>
 
   <Reviews />
