@@ -24,7 +24,7 @@ const tail = cut > 0 ? display!.slice(cut + 2) : '';
       <h1 class={display ? 'kicker' : undefined}>{h1}</h1>
       {display && <p class="display">{lead}{tail && <span class="accent">{tail}</span>}</p>}
       <slot />
-      {cta && <p class="actions"><a class="btn" href="/book-audit">{CTA}</a><slot name="secondary" /></p>}
+      {cta && <p class="actions"><a class="btn" href="/#enquiry">{CTA}</a><slot name="secondary" /></p>}
     </div>
     {Astro.slots.has('side') && <div class="hero-side"><slot name="side" /></div>}
   </div>

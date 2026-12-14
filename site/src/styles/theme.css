@@ -215,3 +215,7 @@ body { background: var(--page); }
 .founders { display: grid; gap: 28px; }
 .founders.compact { gap: 16px; }
 .founder[id] { scroll-margin-top: 110px; }
+
+/* skip-the-questions link under the enquiry box */
+.ls-skip { display: block; text-align: center; margin-top: 20px; }
+.lead-steps.is-done .ls-skip { display: none; }

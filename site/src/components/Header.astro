@@ -6,7 +6,7 @@ const links = [
   ['/services/ai-agent-development', 'Our approach'],
   ['/blog', 'Blog'],
   ['/about', 'About'],
-  ['/book-audit', 'Contact'],
+  ['/#enquiry', 'Contact'],
 ];
 const current = (href: string) => (path === href || (href === '/blog' && path.startsWith('/blog/')) ? 'page' : undefined);
 ---
@@ -17,12 +17,12 @@ const current = (href: string) => (path === href || (href === '/blog' && path.st
       <nav class="nav-desktop" aria-label="Main">
         {links.map(([href, label]) => <a href={href} aria-current={current(href)}>{label}</a>)}
       </nav>
-      <a class="btn nav-cta" href="/book-audit">{CTA}</a>
+      <a class="btn nav-cta" href="/#enquiry">{CTA}</a>
       <details class="nav-mobile">
         <summary>Menu</summary>
         <nav aria-label="Main">
           {links.map(([href, label]) => <a href={href} aria-current={current(href)}>{label}</a>)}
-          <a class="btn" href="/book-audit">{CTA}</a>
+          <a class="btn" href="/#enquiry">{CTA}</a>
         </nav>
       </details>
     )}

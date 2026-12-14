@@ -22,7 +22,7 @@ const updated = new Date(PRIVACY.updated).toLocaleDateString('en-GB', { day: 'nu
       <p>{who} ("Manuflow", "we") is based in {place} and is the controller of the personal data described here. {!PRIVACY.legalName && <Marker type="CONFIRM">registered company name and address</Marker>}</p>
       <p>Questions about this policy or your data: {CONTACT.email
         ? <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-        : <>use the <a href="/book-audit">contact form</a>. <Marker type="CONFIRM">privacy contact email</Marker></>}</p>
+        : <>use the <a href="/#enquiry">contact form</a>. <Marker type="CONFIRM">privacy contact email</Marker></>}</p>
 
       <h2>What we collect</h2>
       <h3>Enquiry box on the home page</h3>
