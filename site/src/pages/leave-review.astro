@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { FORM_ENDPOINT } from '../config';
+
+const path = '/leave-review';
+const title = 'Leave a Review for Manuflow';
+const description = 'Worked with Manuflow? Tell other travel agencies what it was like. Your review helps us improve and helps other agencies decide. Leave a review today.';
+---
+<Base title={title} description={description} path={path} noindex>
+  <Hero h1="Leave a review" cta={false} compact>
+    <p>Worked with Manuflow? Tell other travel agencies what it was like. We read every review, and we only publish it on the site with your permission.</p>
+  </Hero>
+
+  <section class="section">
+    <div class="wrap">
+      <form class="review-form" method="post" action={FORM_ENDPOINT || undefined} data-connected={FORM_ENDPOINT ? 'yes' : 'no'}>
+        <input type="hidden" name="form" value="review" />
+        <div class="row">
+          <label for="rv-name">Your name<input id="rv-name" name="name" autocomplete="name" required /></label>
+          <label for="rv-role">Your role<input id="rv-role" name="role" autocomplete="organization-title" placeholder="e.g. Owner" required /></label>
+        </div>
+        <div class="row">
+          <label for="rv-company">Agency<input id="rv-company" name="company" autocomplete="organization" required /></label>
+          <label for="rv-email">Email (not published)<input id="rv-email" type="email" name="email" autocomplete="email" required /></label>
+        </div>
+        <fieldset class="rating">
+          <legend>Rating</legend>
+          {[5, 4, 3, 2, 1].map((n) => (
+            <input type="radio" id={`rv-r${n}`} name="rating" value={n} required checked={n === 5} />
+            <label for={`rv-r${n}`} title={`${n} out of 5`}><span class="sr-only">{n} out of 5</span></label>
+          ))}
+        </fieldset>
+        <label for="rv-text">Your review<textarea id="rv-text" name="review" rows="5" required></textarea></label>
+        <label class="consent" for="rv-consent"><input type="checkbox" id="rv-consent" name="publish_consent" value="yes" /> Manuflow may publish this review on its website with my name, role and agency.</label>
+        <button class="btn" type="submit">Send review</button>
+        <p class="form-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.review-form[data-connected="no"]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.querySelector('.form-status')!.textContent = 'This form is not connected yet, so nothing was sent.';
+    });
+  });
+</script>

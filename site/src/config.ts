@@ -45,6 +45,12 @@ export const SAME_AS: string[] = [];
 export interface Review { name: string; role: string; company: string; text: string; rating?: number; source?: string }
 export const REVIEWS: Review[] = [];
 
+/**
+ * Where "Leave a review" sends clients. Empty = the site's own /leave-review form (sent to FORM_ENDPOINT).
+ * Set it to your Google review link once the Google Business Profile exists.
+ */
+export const REVIEW_URL = '';
+
 export interface Post {
   slug: string;
   category: 'Comparisons' | 'Guides';

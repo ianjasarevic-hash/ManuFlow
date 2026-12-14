@@ -4,6 +4,7 @@ import '../styles/global.css';
 import '../styles/motion.css';
 import '../styles/theme.css';
 import Header from '../components/Header.astro';
+import ReviewButton from '../components/ReviewButton.astro';
 import { CONTACT, LAUNCHED } from '../config';
 import { entityGraph } from '../lib/entity';
 
@@ -79,6 +80,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
           <a href="/blog">Blog</a>
           <a href="/about">About</a>
           <a href="/book-audit">Contact</a>
+          <ReviewButton />
         </nav>
       </div>
     </footer>
