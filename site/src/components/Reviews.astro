@@ -5,6 +5,7 @@ import ReviewButton from './ReviewButton.astro';
 import { REVIEWS, SHOW_MARKERS } from '../config';
 // Duplicate the list so the strip can loop; the copy is hidden from screen readers.
 const loop = REVIEWS.length >= 3;
+const { cta = true } = Astro.props;
 ---
 {REVIEWS.length > 0 && (
   <section class="reviews" aria-label="Client reviews">
@@ -32,7 +33,7 @@ const loop = REVIEWS.length >= 3;
     </div>
   </section>
 )}
-<p class="review-cta"><ReviewButton /></p>
+{cta && <p class="review-cta"><ReviewButton /></p>}
 {REVIEWS.length === 0 && SHOW_MARKERS && (
   <div class="wrap"><Marker type="PROOF NEEDED" block>client reviews (name, role, agency, quote, rating)</Marker></div>
 )}

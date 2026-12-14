@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Photo from '../components/Photo.astro';
-import Form from '../components/Form.astro';
+import LeadSteps from '../components/LeadSteps.astro';
+import Reviews from '../components/Reviews.astro';
 import Marker from '../components/Marker.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 import { SHOW_MARKERS } from '../config';
@@ -17,8 +18,15 @@ const schema = [{ '@type': 'ContactPage', url: base + path, name: title, isPartO
   <Hero h1="Request a Free Travel Workflow Consultation" cta={false}>
     <p>In 30 minutes, we'll find which parts of your booking workflow custom AI agents could take over, and roughly how many hours a week that frees up. Our target is 10+. No pitch deck, no obligation. <Marker>measured client result</Marker></p>
     <p>Send your work email and the task that takes your team the most time. We reply by email to set up the call.</p>
-    <div slot="side" class="form-card"><Form idPrefix="contact" /></div>
   </Hero>
+
+  <Reviews cta={false} />
+
+  <section class="section contact-steps" id="enquiry">
+    <div class="wrap">
+      <LeadSteps />
+    </div>
+  </section>
 
   <section class="section">
     <div class="wrap">

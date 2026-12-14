@@ -154,3 +154,38 @@ body { background: var(--page); }
 .rating:hover input:checked ~ label:not(:hover, :hover ~ label) { background: var(--line); }
 .rating input:focus-visible + label { outline: 3px solid #ffb020; outline-offset: 2px; }
 @media (max-width: 640px) { .review-form .row { grid-template-columns: 1fr; } }
+
+/* ---- three-step enquiry box (contact page) ---- */
+.lead-steps { max-width: 760px; margin-inline: auto; background: #fff; border: 1px solid var(--line); border-radius: 28px; padding: clamp(24px, 5vw, 48px); box-shadow: var(--shadow-md); }
+.lead-steps form { display: grid; gap: 28px; }
+.ls-progress { display: none; list-style: none; padding: 0; margin: 0 0 28px; gap: 8px; }
+.lead-steps.js .ls-progress { display: flex; }
+.ls-progress li { flex: 1; height: 6px; border-radius: 99px; background: var(--line); transition: background .3s; }
+.ls-progress li.on { background: var(--accent); }
+.ls-step { border: 0; padding: 0; margin: 0; min-width: 0; }
+.ls-q { font-size: clamp(1.35rem, 2.6vw, 1.75rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: var(--ink); padding: 0; margin-bottom: 20px; }
+.ls-options { display: grid; gap: 10px; }
+.ls-option { position: relative; display: block; cursor: pointer; }
+.ls-option input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.ls-option span { display: block; padding: 15px 18px 15px 50px; border: 1px solid var(--line); border-radius: 14px; font-weight: 600; background: #fff; transition: border-color .15s, background .15s; position: relative; }
+.ls-option span::before { content: ''; position: absolute; left: 18px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #b9c8f0; background: #fff; transition: border .15s; }
+.ls-option:hover span { border-color: #b9c8f0; background: #fafcff; }
+.ls-option input:checked + span { border-color: var(--accent); background: var(--soft); }
+.ls-option input:checked + span::before { border: 6px solid var(--accent); }
+.ls-option input:focus-visible + span { outline: 3px solid #ffb020; outline-offset: 2px; }
+.ls-after { display: grid; gap: 14px; margin-top: 22px; }
+.lead-steps.js .ls-step:not(.picked) .ls-after { display: none; }
+.lead-steps.js .ls-step.picked .ls-after { animation: rise .4s both; }
+.ls-say { color: var(--ink) !important; font-size: 1.08rem; margin: 0; }
+.ls-field { display: grid; gap: 6px; font-weight: 600; font-size: .92rem; }
+.ls-field small { font-weight: 400; color: var(--muted); }
+.ls-field input { font: 400 1.05rem/1.4 var(--font); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; width: 100%; box-shadow: var(--shadow-sm); }
+.ls-after .btn { justify-self: start; }
+.ls-after .btn:disabled { opacity: .6; cursor: wait; }
+.ls-error { margin: 0; color: #b42318 !important; font-weight: 700; }
+.ls-error:empty { display: none; }
+.ls-done:focus { outline: none; }
+.ls-done p:last-child { margin: 0; }
+.ls-note { margin: 24px 0 0; font-size: .85rem; color: var(--muted); }
+.lead-steps.is-done .ls-note { display: none; }
+.contact-steps { padding-top: 16px; }

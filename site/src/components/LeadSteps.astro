@@ -1,0 +1,164 @@
+---
+/**
+ * Three-step enquiry box. Each answered step is sent to FORM_ENDPOINT straight away
+ * (same lead_id on every send, status "partial" until the last step), so an enquiry
+ * is kept even if the visitor never presses the final button. Answers are also kept
+ * in sessionStorage so a reload resumes where they left off.
+ * Without JavaScript all three steps show as one normal form.
+ */
+import { FORM_ENDPOINT } from '../config';
+
+const steps = [
+  {
+    q: 'What eats up the most time at your travel agency?',
+    name: 'problem',
+    options: ['Collecting missing information from customers', 'Building travel offers', 'Finding flights and accommodation', 'Entering information into different systems', 'Something else'],
+    after: "That's the kind of work we help travel agencies make easier. Where can we send you an idea to help?",
+    field: { label: 'Work email', name: 'email', type: 'email', autocomplete: 'email', required: true },
+    button: 'Continue →',
+  },
+  {
+    q: 'How often does your team deal with this?',
+    name: 'frequency',
+    options: ['A few times a week', 'Every day', 'Many times a day'],
+    after: "If this happens regularly, it's worth looking at properly. What should we call you when we write back?",
+    field: { label: 'First name', name: 'first_name', type: 'text', autocomplete: 'given-name', required: true },
+    button: 'Continue →',
+  },
+  {
+    q: 'If this task took much less time, what would that free your team up to do?',
+    name: 'goal',
+    options: ['Respond to customers faster', 'Handle more enquiries', 'Spend more time selling', 'Simply get time back'],
+    after: "Thanks, [name]. We'll look at what you shared and suggest a practical next step. Add your number if you'd prefer a quick call to discuss it.",
+    field: { label: 'Phone number', name: 'phone', type: 'tel', autocomplete: 'tel', required: false },
+    button: 'Get my automation idea →',
+  },
+];
+---
+<div class="lead-steps" data-endpoint={FORM_ENDPOINT}>
+  <ol class="ls-progress" aria-hidden="true">{steps.map(() => <li />)}</ol>
+  <form method="post" action={FORM_ENDPOINT || undefined} novalidate>
+    <input type="hidden" name="form" value="contact-steps" />
+    {steps.map((s, i) => (
+      <fieldset class="ls-step" data-step={i}>
+        <legend class="ls-q">{s.q}</legend>
+        <div class="ls-options">
+          {s.options.map((o, j) => (
+            <label class="ls-option"><input type="radio" name={s.name} value={o} required id={`ls-${i}-${j}`} /><span>{o}</span></label>
+          ))}
+        </div>
+        <div class="ls-after">
+          <p class="ls-say" data-template={s.after}>{s.after.replace('Thanks, [name].', 'Thanks.')}</p>
+          <label class="ls-field">{s.field.label}{!s.field.required && <small> (optional)</small>}
+            <input type={s.field.type} name={s.field.name} autocomplete={s.field.autocomplete} required={s.field.required} />
+          </label>
+          <button class="btn" type="submit">{s.button}</button>
+          <p class="ls-error" role="alert"></p>
+        </div>
+      </fieldset>
+    ))}
+    <div class="ls-done" tabindex="-1" hidden>
+      <p class="ls-q">Thanks<span class="ls-name"></span>. We've got your details.</p>
+      <p>We'll look at what you shared and reply by email with a practical next step.</p>
+    </div>
+  </form>
+  <p class="ls-note">We'll use your details to respond to this enquiry. No automated calls or mailing list.</p>
+</div>
+
+<script>
+  type Data = Record<string, string>;
+  const KEY = 'manuflow-lead';
+
+  document.querySelectorAll<HTMLElement>('.lead-steps').forEach((box) => {
+    const endpoint = box.dataset.endpoint || '';
+    const form = box.querySelector('form')!;
+    const steps = [...box.querySelectorAll<HTMLFieldSetElement>('.ls-step')];
+    const dots = [...box.querySelectorAll('.ls-progress li')];
+    const done = box.querySelector<HTMLElement>('.ls-done')!;
+
+    let saved: { data: Data; step: number; id: string } | null = null;
+    try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch {}
+    const state = saved && saved.id ? saved : { data: {} as Data, step: 0, id: crypto.randomUUID() };
+    const store = () => { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+
+    // Send what we have so far. Same lead_id every time, so the entries can be matched up.
+    const send = (status: 'partial' | 'complete') => {
+      if (!endpoint) return Promise.resolve(false);
+      const body = { lead_id: state.id, status, step: String(state.step + 1), page: location.pathname, ...state.data };
+      return fetch(endpoint, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
+        .then((r) => r.ok).catch(() => false);
+    };
+
+    const personalise = () => {
+      const name = state.data.first_name?.trim();
+      box.querySelectorAll<HTMLElement>('.ls-say').forEach((p) => {
+        p.textContent = p.dataset.template!.replace('[name]', name || 'there');
+      });
+      box.querySelector('.ls-name')!.textContent = name ? `, ${name}` : '';
+    };
+
+    const show = (i: number, focus = true) => {
+      steps.forEach((s, j) => { s.hidden = j !== i; });
+      dots.forEach((d, j) => d.classList.toggle('on', j <= i));
+      done.hidden = i < steps.length;
+      if (i >= steps.length) { box.classList.add('is-done'); if (focus) done.focus(); return; }
+      const s = steps[i];
+      const picked = !!s.querySelector('input[type=radio]:checked');
+      s.classList.toggle('picked', picked);
+      if (focus) (s.querySelector<HTMLInputElement>(picked ? '.ls-field input' : 'input[type=radio]'))?.focus();
+    };
+
+    // restore earlier answers
+    Object.entries(state.data).forEach(([k, v]) => {
+      const radio = form.querySelector<HTMLInputElement>(`input[type=radio][name="${k}"][value="${CSS.escape(v)}"]`);
+      if (radio) radio.checked = true;
+      const input = form.querySelector<HTMLInputElement>(`.ls-field input[name="${k}"]`);
+      if (input) input.value = v;
+    });
+    box.classList.add('js');
+    personalise();
+    show(state.step, false);
+
+    steps.forEach((s, i) => {
+      s.querySelectorAll<HTMLInputElement>('input[type=radio]').forEach((r) => r.addEventListener('change', () => {
+        state.data[r.name] = r.value;
+        store();
+        s.classList.add('picked');
+        s.querySelector<HTMLInputElement>('.ls-field input')?.focus();
+        if (state.data.email) send('partial'); // update the saved lead once we know who it is
+      }));
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const s = steps[state.step];
+      if (!s) return;
+      const err = s.querySelector('.ls-error')!;
+      const input = s.querySelector<HTMLInputElement>('.ls-field input')!;
+      err.textContent = '';
+      if (!s.querySelector('input[type=radio]:checked')) { err.textContent = 'Please choose one option.'; return; }
+      if (!input.checkValidity()) { err.textContent = input.type === 'email' ? 'Please enter a valid email address.' : 'Please fill this in.'; input.focus(); return; }
+      state.data[input.name] = input.value.trim();
+      const last = state.step === steps.length - 1;
+      if (last) {
+        const btn = s.querySelector<HTMLButtonElement>('button')!;
+        btn.disabled = true;
+        const ok = await send('complete');
+        btn.disabled = false;
+        if (!ok) {
+          err.textContent = endpoint ? 'Something went wrong sending this. Please try again.' : 'This form is not connected yet, so nothing was sent.';
+          store();
+          return;
+        }
+        state.step = steps.length;
+        try { sessionStorage.removeItem(KEY); } catch {}
+      } else {
+        state.step += 1;
+        store();
+        send('partial');
+      }
+      personalise();
+      show(state.step);
+    });
+  });
+</script>
