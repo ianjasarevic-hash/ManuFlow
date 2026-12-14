@@ -1,6 +1,7 @@
----
+﻿---
+import Icon from './Icon.astro';
 import { REVIEW_URL } from '../config';
-const { class: cls = 'btn-outline' } = Astro.props;
+const { class: cls = 'btn-outline btn-review' } = Astro.props;
 const external = Boolean(REVIEW_URL);
 ---
-<a class={cls} href={REVIEW_URL || '/leave-review'} {...(external && { target: '_blank', rel: 'noopener' })}>Leave a review</a>
+<a class={cls} href={REVIEW_URL || '/leave-review'} {...(external && { target: '_blank', rel: 'noopener' })}><Icon name="star" size={20} />Leave a review</a>

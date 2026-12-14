@@ -41,6 +41,7 @@ const steps = [
     <input type="hidden" name="form" value="contact-steps" />
     {steps.map((s, i) => (
       <fieldset class="ls-step" data-step={i}>
+        {i > 0 && <button type="button" class="ls-back">← Back</button>}
         <legend class="ls-q">{s.q}</legend>
         <div class="ls-options">
           {s.options.map((o, j) => (
@@ -128,6 +129,13 @@ const steps = [
         if (state.data.email) send('partial'); // update the saved lead once we know who it is
       }));
     });
+
+    box.querySelectorAll<HTMLButtonElement>('.ls-back').forEach((b) => b.addEventListener('click', () => {
+      if (state.step < 1) return;
+      state.step -= 1;
+      store();
+      show(state.step);
+    }));
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
