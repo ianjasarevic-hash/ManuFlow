@@ -72,7 +72,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <footer class="footer">
       <div class="wrap">
         <a class="logo" href="/"><img src="/logo-dark.svg" alt="Manuflow" width="140" height="32" loading="lazy" /></a>
-        <p>Manuflow,{CONTACT.locality ? `${CONTACT.locality}, ` : ''}{CONTACT.country}{CONTACT.email && <> · <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></>}</p>
+        <p>{`Manuflow, ${CONTACT.locality ? `${CONTACT.locality}, ` : ''}${CONTACT.country}`}{CONTACT.email && <> · <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></>}</p>
         <nav aria-label="Footer">
           <a href="/solutions/travel-booking-automation">Workflows</a>
           <a href="/services/ai-agent-development">Our approach</a>
@@ -80,6 +80,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
           <a href="/blog">Blog</a>
           <a href="/about">About</a>
           <a href="/book-audit">Contact</a>
+          <a href="/privacy">Privacy</a>
           <ReviewButton />
         </nav>
       </div>

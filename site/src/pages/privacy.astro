@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Marker from '../components/Marker.astro';
+import { CONTACT, PRIVACY } from '../config';
+
+const path = '/privacy';
+const title = 'Privacy Policy | Manuflow';
+const description = 'How Manuflow collects, uses and protects the details you share through our enquiry, consultation and review forms, and how to exercise your GDPR rights.';
+const who = PRIVACY.legalName || 'Manuflow';
+const place = [CONTACT.locality, CONTACT.country].filter(Boolean).join(', ');
+const updated = new Date(PRIVACY.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={title} description={description} path={path} noindex crumbs={[{ name: 'Privacy Policy', path }]}>
+  <Hero h1="Privacy Policy" crumb="Privacy Policy" cta={false} compact>
+    <p>Last updated: <time datetime={PRIVACY.updated}>{updated}</time></p>
+  </Hero>
+
+  <section class="section">
+    <div class="wrap prose">
+      <h2>Who we are</h2>
+      <p>{who} ("Manuflow", "we") is based in {place} and is the controller of the personal data described here. {!PRIVACY.legalName && <Marker type="CONFIRM">registered company name and address</Marker>}</p>
+      <p>Questions about this policy or your data: {CONTACT.email
+        ? <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        : <>use the <a href="/book-audit">contact form</a>. <Marker type="CONFIRM">privacy contact email</Marker></>}</p>
+
+      <h2>What we collect</h2>
+      <h3>Enquiry box on the home page</h3>
+      <p>The three-step box asks what takes your team the most time, how often it happens, what you would do with the time saved, your work email, your first name and, if you choose, your phone number.</p>
+      <p><strong>Your answers are saved as you go.</strong> Once you have entered your email and pressed Continue, each answer is sent to us straight away, even if you do not finish the last step. We do this so we can reply to your enquiry. Until then, nothing is sent. Your answers are also kept in your own browser for the current tab, so you can pick up where you left off; they are removed when you close the tab or finish the form.</p>
+      <h3>Consultation form</h3>
+      <p>Your work email and the task that takes your team the most time.</p>
+      <h3>Review form</h3>
+      <p>Your name, role, agency, email, rating and review text, and whether you agree to us publishing the review.</p>
+
+      <h2>Why we use it and on what legal basis</h2>
+      <ul>
+        <li><strong>To reply to your enquiry or consultation request</strong> and suggest a next step: steps taken at your request before a possible contract (GDPR Art. 6(1)(b)).</li>
+        <li><strong>To follow up on an enquiry you started but did not finish</strong>: our legitimate interest in responding to people who asked for help (GDPR Art. 6(1)(f)). You can object at any time and we will stop.</li>
+        <li><strong>To publish your review</strong> on this website with your name, role and agency: your consent (GDPR Art. 6(1)(a)), given with the tick box. You can withdraw it at any time and we will remove the review. Your email is never published.</li>
+      </ul>
+      <p>We do not add you to a mailing list, make automated calls, sell your data, or use it for advertising.</p>
+
+      <h2>Who receives your data</h2>
+      <p>Form submissions are delivered to us through {PRIVACY.formProvider || 'a form-handling service'}, which processes them on our behalf under a data processing agreement. {!PRIVACY.formProvider && <Marker type="CONFIRM">form provider name and country</Marker>} If that service is outside the EU/EEA, transfers are covered by the European Commission's standard contractual clauses or an adequacy decision. We do not share your data with anyone else unless the law requires it.</p>
+
+      <h2>How long we keep it</h2>
+      <p>Enquiries that do not lead to working together are deleted within {PRIVACY.retentionMonths} months. If you become a client, we keep correspondence for as long as the work and our legal accounting duties require. Published reviews stay up until you ask us to remove them.</p>
+
+      <h2>Cookies and tracking</h2>
+      <p>This website does not use cookies, analytics or advertising trackers. Fonts are served from this website, not from a third party.</p>
+
+      <h2>Your rights</h2>
+      <p>You can ask us to access, correct, delete or export your data, to restrict how we use it, or object to its use, and you can withdraw consent at any time. To do so, contact us as described above. You also have the right to complain to the Slovenian data protection authority, the Information Commissioner (Informacijski pooblaščenec, <a href="https://www.ip-rs.si/en/">ip-rs.si</a>), or the authority in your own EU country.</p>
+
+      <h2>Changes</h2>
+      <p>If we change how we handle your data, we will update this page and the date at the top.</p>
+    </div>
+  </section>
+</Base>

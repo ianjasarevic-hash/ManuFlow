@@ -10,7 +10,7 @@ const { idPrefix = 'cta' } = Astro.props;
     <textarea id={`${idPrefix}-task`} name="task" rows="1" required></textarea>
   </label>
   <button class="btn" type="submit">{CTA}</button>
-  <p class="form-note">We reply by email to set up the call. No mailing list.</p>
+  <p class="form-note">We reply by email to set up the call. No mailing list. <a href="/privacy">Privacy policy</a></p>
   <p class="form-status" role="status"></p>
 </form>
 

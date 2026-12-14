@@ -1,13 +1,13 @@
 ---
 import Form from './Form.astro';
-const { title = 'Where does your team lose time?' } = Astro.props;
+const { title = 'Where does your team lose time?', form = true } = Astro.props;
 ---
 <section class="band">
   <div class="wrap">
     <div class="band-box">
       <h2>{title}</h2>
       <slot />
-      <Form />
+      {form && <Form />}
     </div>
   </div>
 </section>

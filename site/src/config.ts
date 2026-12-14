@@ -51,6 +51,19 @@ export const REVIEWS: Review[] = [];
  */
 export const REVIEW_URL = '';
 
+/**
+ * Privacy policy details. Check these before launch (this is a starting text, not legal advice).
+ * legalName: registered company name if different from 'Manuflow'.
+ * formProvider: the service behind FORM_ENDPOINT, e.g. 'Formspree, Inc. (USA)'.
+ * retentionMonths: how long enquiries that don't lead to work are kept.
+ */
+export const PRIVACY = {
+  legalName: '',
+  formProvider: '',
+  retentionMonths: 12,
+  updated: '2026-12-14',
+};
+
 export interface Post {
   slug: string;
   category: 'Comparisons' | 'Guides';
