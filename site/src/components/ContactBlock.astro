@@ -1,0 +1,12 @@
+---
+/** Location is confirmed (Slovenia); email and town show once filled in under CONTACT in config.ts. */
+import Marker from './Marker.astro';
+import { CONTACT } from '../config';
+---
+<div class="contact-block">
+  <h3>Contact details</h3>
+  <p><strong>Location:</strong> {CONTACT.locality ? `${CONTACT.locality}, ` : ''}{CONTACT.country}. We work remotely with travel agencies worldwide, including Slovenia, Croatia and the rest of Europe. {!CONTACT.locality && <Marker type="CONFIRM">town or city</Marker>}</p>
+  {CONTACT.email
+    ? <p><strong>Email:</strong> <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+    : <Marker type="CONFIRM" block>public contact email</Marker>}
+</div>

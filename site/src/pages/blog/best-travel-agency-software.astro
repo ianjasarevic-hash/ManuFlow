@@ -2,24 +2,65 @@
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import Photo from '../../components/Photo.astro';
-import Table from '../../components/Table.astro';
+import Faq from '../../components/Faq.astro';
+import Marker from '../../components/Marker.astro';
 import Band from '../../components/Band.astro';
+import { FOUNDER, POSTS } from '../../config';
+import { authorRef } from '../../lib/entity';
+import { faqSchema, type QA } from '../../lib/faq';
 
-// Draft layout only. The article is not written, so this page stays noindex
-// and carries no BlogPosting or FAQPage schema yet.
-const path = '/blog/best-travel-agency-software';
+const slug = 'best-travel-agency-software';
+const post = POSTS.find((p) => p.slug === slug)!;
+const path = `/blog/${slug}`;
 const title = 'Best Travel Agency Software (2026): SaaS vs. Custom AI';
-const description = 'Travel agency software compared: SaaS tools vs. custom AI agents that source flights, filter fares and size groups to save 10+ hours/week. See the table.';
+const h1 = 'Best Travel Agency Software in 2026: SaaS Tools vs. Custom AI Agents';
+const description = 'Travel agency software compared: SaaS tools vs. custom AI agents that source flights, filter fares and size groups to save 10+ hours/week. See the guide.';
+const base = Astro.site!.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const NDC = 'https://www.iata.org/en/programs/airline-distribution/retailing/ndc/';
 
 const sections = [
   ['what', 'What is the best travel agency software?'],
-  ['tested', 'How we tested'],
-  ['versus', 'Custom AI agent vs. off-the-shelf software'],
+  ['criteria', 'How we compared the options'],
+  ['types', 'The main types of travel agency software'],
+  ['buy', 'When off-the-shelf software is the right choice'],
+  ['build', 'When a custom AI agent is the better fit'],
+  ['versus', 'Custom AI agents vs. off-the-shelf software'],
+  ['choose', 'How to choose in six steps'],
+  ['mistakes', 'Common mistakes when choosing'],
+  ['questions', 'Questions to ask any vendor'],
   ['faq', 'FAQ'],
 ];
+
+const faq: QA[] = [
+  { q: 'Is travel agency software worth it for a small agency?', a: 'Travel agency software is worth it for a small agency when it removes work the team repeats every week. Start with the task that takes the most time, such as searching or quoting, and check whether a standard product handles it as your agency does before paying for extra features.' },
+  { q: 'Can AI replace travel agency software?', a: 'AI does not replace travel agency software so much as work between the tools you already use. Custom AI agents search, filter and prepare bookings across your existing booking tools, inbox and spreadsheets, while your current systems still hold bookings, payments and client records.' },
+  { q: 'Do I need a GDS to use AI agents?', a: 'You do not need a GDS to use AI agents. Agents connect to whatever your agency already uses for airline content, whether that is a GDS, airline NDC connections, flight search APIs or supplier portals. The consultation maps those sources before anything is built.' },
+  { q: 'Who owns a custom AI agent?', a: 'With Manuflow, your agency owns 100% of the custom AI agent\'s code and configuration once the final invoice is paid. You keep it even if the 3-month payback guarantee refunds you, so nothing switches off if you stop working with us, unlike a subscription that ends when you stop paying.' },
+];
+
+const schema = [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${base}${path}#article`,
+    headline: h1,
+    description,
+    url: base + path,
+    mainEntityOfPage: base + path,
+    image: `${base}/og.png`,
+    datePublished: post.published,
+    dateModified: post.updated,
+    inLanguage: 'en',
+    author: authorRef(base),
+    publisher: { '@id': `${base}/#organization` },
+    isPartOf: { '@id': `${base}/#website` },
+  },
+  faqSchema(faq),
+];
 ---
-<Base title={title} description={description} path={path} noindex crumbs={[{ name: 'Blog', path: '/blog' }, { name: 'Best Travel Agency Software', path }]}>
-  <Hero h1="Best Travel Agency Software in 2026: SaaS Tools vs. Custom AI Agents" crumb="Blog" cta={false} compact />
+<Base title={title} description={description} path={path} schema={schema} crumbs={[{ name: 'Blog', path: '/blog' }, { name: 'Best Travel Agency Software', path }]}>
+  <Hero h1={h1} crumb="Blog" cta={false} compact />
 
   <div class="section">
     <div class="wrap">
@@ -30,26 +71,100 @@ const sections = [
         <ul>{sections.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
       </nav>
       <article class="article">
+        <p class="byline">
+          By {FOUNDER.name ? <a href="/about#founder">{FOUNDER.name}</a> : <a href="/about">the Manuflow team</a>}
+          {' '}· Published <time datetime={post.published}>{fmt(post.published!)}</time>
+          {post.updated !== post.published && <> · Updated <time datetime={post.updated}>{fmt(post.updated!)}</time></>}
+          {!FOUNDER.name && <Marker type="CONFIRM">author name</Marker>}
+        </p>
+
         <h2 id="what">What is the best travel agency software?</h2>
-        <p class="answer">The best travel agency software depends on how standard your workflow is. Off-the-shelf SaaS suits agencies that are happy to follow a vendor's process; a custom AI agent suits agencies whose searching, filtering and group sizing follow their own rules. Compare setup time, cost model and ownership in the table below.</p>
-        <h2 id="tested">How we tested</h2>
-        <p class="todo">To be written: method and test dates.</p>
-        <h2 id="versus">Custom AI agent vs. off-the-shelf software</h2>
-        <Table
-          caption="Custom AI agent compared with off-the-shelf travel software"
-          head={['', 'Custom AI agent', 'Off-the-shelf software']}
-          rows={[
-            ['Fit to your workflow', 'Built around your process', 'You adapt to the product'],
-            ['Setup time', '2-4 weeks from approved spec', 'Days to configure'],
-            ['Cost model', 'Profit share; money back if no payback in 3 months', 'Subscription per seat or booking'],
-            ['Ownership', 'You own the code and configuration', 'Rented access'],
-            ['Flight, price and group handling', 'Your exact rules', 'Built-in features'],
-            ['Hours saved per week', 'Scoped per build; target 10+', 'Depends on adoption'],
-          ]}
-        />
+        <p class="answer">The best travel agency software depends on how standard your workflow is. Off-the-shelf SaaS suits agencies that are happy to follow a vendor's process; a custom AI agent suits agencies whose searching, filtering and group sizing follow their own rules. The sections below show how to tell which one you are.</p>
+        <p>Most "best software" lists rank products by features. That is useful once you know what kind of tool you need, but it skips the harder question: whether your agency should adapt to a product at all. This guide answers that first, then gives you a short way to choose.</p>
+        <p>It is written for owners and managers of independent and mid-size agencies, the kind that quote custom trips and group travel by hand, whether you are in Slovenia, Croatia, elsewhere in Europe or further afield. If your agency sells mainly standard packages online, the off-the-shelf section will matter most to you.</p>
+
+        <h2 id="criteria">How we compared the options</h2>
+        <p>We did not run lab tests of individual products, and we do not rank named vendors. Features and prices change too often for that to stay accurate. Instead, this guide compares the main <em>types</em> of software against six criteria that decide whether a tool saves your team time:</p>
+        <ol>
+          <li><strong>Fit to your workflow:</strong> does the tool follow how your advisors already quote and book, or do they change their process?</li>
+          <li><strong>Setup time:</strong> how long from decision to the first real request handled?</li>
+          <li><strong>Cost model:</strong> per seat, per booking, per month, or tied to results?</li>
+          <li><strong>Ownership:</strong> what happens to your setup and data if you stop paying?</li>
+          <li><strong>Group and rule handling:</strong> can it apply your budgets, preferred carriers and group splits?</li>
+          <li><strong>Human control:</strong> who approves a booking before money moves?</li>
+        </ol>
+
+        <h2 id="types">The main types of travel agency software</h2>
+        <p>"Travel agency software" covers several different products. Most agencies run two or three of them side by side.</p>
+        <h3>Booking engines and GDS front ends</h3>
+        <p>These are the tools advisors use to search and book airline, hotel and car content. Many agencies reach airline content through a global distribution system such as <a href="https://developers.amadeus.com/">Amadeus</a>, <a href="https://developer.sabre.com/">Sabre</a> or <a href="https://developer.travelport.com/">Travelport</a>, increasingly alongside direct airline connections built on IATA's <a href={NDC}>NDC standard</a>. They are powerful for experienced advisors, but every search is still run and compared by hand.</p>
+        <h3>Online booking engines for your website</h3>
+        <p>An online booking engine lets travelers search and book on your own website. It helps with simple, standard trips. It does little for the custom, multi-part or group requests that arrive by email and take most of an advisor's time.</p>
+        <h3>Mid-office, back-office and CRM</h3>
+        <p>These systems hold client records, invoices, commissions and reporting. They matter once a booking exists, but they rarely touch the searching and quoting that happen before it.</p>
+        <h3>Itinerary and proposal builders</h3>
+        <p>Proposal tools turn chosen options into polished itineraries for clients. They save time on presentation, though an advisor still has to find and price the options first.</p>
+        <h3>Custom AI agents</h3>
+        <p>A custom AI agent is software built for one agency's workflow. It reads a client request, searches your sources, applies your price and group rules, and prepares a booking for a person to approve. It works between the tools above rather than replacing them. <a href="/services/ai-agent-development">See how custom AI agents are built</a>.</p>
+
+        <h2 id="buy">When off-the-shelf software is the right choice</h2>
+        <p>Buying is often the right call. Off-the-shelf software is a good fit when:</p>
+        <ul>
+          <li>Your trips are mostly standard packages or simple point-to-point flights.</li>
+          <li>Your process already matches how the product works, or you are happy to change it.</li>
+          <li>You handle a small number of requests a week, so repeated work does not add up to much.</li>
+          <li>You need a tool running within days, not weeks.</li>
+        </ul>
+        <p>In those cases, pick the product whose standard flow is closest to yours and keep configuration light. A tool your team actually uses beats a more powerful one they work around.</p>
+
+        <h2 id="build">When a custom AI agent is the better fit</h2>
+        <p>Off-the-shelf tools struggle when an agency's value lies in its own rules. A custom agent is usually the better fit when:</p>
+        <ul>
+          <li><strong>Advisors rebuild the same search in several tools</strong> for every request and compare the results by hand.</li>
+          <li><strong>You quote groups</strong> such as schools, choirs, teams or associations, where passenger counts, child fares and fare-class splits decide whether a quote works. Most airlines treat 10 or more passengers on one booking as a group, which changes how fares and seat holds work.</li>
+          <li><strong>Your pricing rules live in people's heads</strong> or in a spreadsheet: markups, preferred carriers, maximum layovers, when a manager signs off.</li>
+          <li><strong>You have tried a platform</strong> and ended up working around it.</li>
+        </ul>
+        <p>A custom build takes longer to start than a signup. At Manuflow it is 2-4 weeks from an approved spec, with a working demo every week and 30 days of minor changes included after launch. In return, the agent follows your process instead of the other way round.</p>
+
+        <h2 id="versus">Custom AI agents vs. off-the-shelf software</h2>
+        <p>In short: off-the-shelf software is faster to start and cheaper when your workflow is standard. Custom AI agents fit agencies with their own sourcing, pricing and group rules, and with Manuflow you own 100% of the code once the final invoice is paid. Payment and ticketing always wait for a person on your team.</p>
+        <p>The full side-by-side table of fit, setup time, cost model, ownership and rule handling is on our <a href="/services/ai-agent-development#compare">custom AI agent development</a> page.</p>
+
+        <h2 id="choose">How to choose in six steps</h2>
+        <ol>
+          <li><strong>Time one normal week.</strong> Count requests and note roughly how long each takes from arrival to first shortlist.</li>
+          <li><strong>Find the biggest repeated task.</strong> It is usually searching, price filtering or group sizing, not the client conversation.</li>
+          <li><strong>Check the standard flow.</strong> Ask for a demo using one of your own recent requests, not the vendor's example.</li>
+          <li><strong>List your rules.</strong> Write down budgets, carriers, markups and approval points, and see how many the tool can apply.</li>
+          <li><strong>Estimate the hours.</strong> Multiply weekly requests by minutes saved. Our <a href="/tools/travel-booking-roi-calculator">travel booking ROI calculator</a> does the math.</li>
+          <li><strong>Compare ownership and exit.</strong> Ask what you keep, and what stops working, if you leave.</li>
+        </ol>
+
+        <h2 id="mistakes">What are the most common mistakes when choosing travel agency software?</h2>
+        <p class="answer">The most common mistake is choosing on feature lists instead of your own requests. Others include judging a tool on the vendor's demo, ignoring what you keep if you leave, automating a rare task instead of a frequent one, and removing human approval from bookings that move money.</p>
+        <ul>
+          <li><strong>Buying for features you will not use.</strong> A long feature list looks reassuring, but your team will use the few features that match how it already works. Count the requests those features touch each week.</li>
+          <li><strong>Trusting the vendor's example request.</strong> Demo requests are chosen to look good. A messy real email, with vague dates and a mixed group, shows far more about fit.</li>
+          <li><strong>Automating the wrong task.</strong> A task that takes an hour once a month saves less than one that takes ten minutes on every request. Start where volume and time meet.</li>
+          <li><strong>Forgetting the exit.</strong> If your rules and setup live inside a product you rent, leaving means rebuilding them. Ask early what you own.</li>
+          <li><strong>Letting software pay or ticket on its own.</strong> Speed matters, but a wrong fare or name on a ticket is expensive to fix. Keep a person approving every booking before money moves.</li>
+        </ul>
+
+        <h2 id="questions">Questions to ask any vendor</h2>
+        <ul>
+          <li>Can you run one of our real requests, start to finish, in the demo?</li>
+          <li>Which of our airline sources can you connect to: GDS, NDC, flight APIs or supplier portals?</li>
+          <li>How do you handle a group of 24 with mixed adult and child fares?</li>
+          <li>Who approves a booking before payment and ticketing, and can we change that rule?</li>
+          <li>What do we own, and what happens to our setup and data if we cancel?</li>
+          <li>How is the price calculated, and what does it cost if we use it less?</li>
+        </ul>
+
         <h2 id="faq">FAQ</h2>
-        <p class="todo">To be written: 4-5 questions with direct answers.</p>
-        <p><a href="/solutions/travel-booking-automation">Custom AI travel booking software</a>, <a href="/services/ai-agent-development">custom AI agent development for travel agencies</a>, or <a href="/tools/travel-booking-roi-calculator">calculate your time savings</a>.</p>
+        <Faq items={faq} />
+
+        <p>Next: <a href="/solutions/travel-booking-automation">custom AI travel booking software</a>, <a href="/services/ai-agent-development">custom AI agent development for travel agencies</a>, or <a href="/tools/travel-booking-roi-calculator">calculate your time savings</a>.</p>
       </article>
     </div>
   </div>

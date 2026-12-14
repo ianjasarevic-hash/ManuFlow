@@ -58,6 +58,40 @@ const schema = [{ '@type': 'WebApplication', name: 'Travel Booking Automation RO
   </section>
 
   <section class="section soft">
+    <div class="wrap">
+      <h2>How many hours do different request volumes save?</h2>
+      <p class="answer">Weekly hours saved rise in step with request volume. At 15 minutes saved per request, 20 requests a week frees 5 hours, 40 requests frees 10 hours, 80 requests frees 20 hours and 150 requests frees 37.5 hours. The table shows the same volumes at 10 and 20 minutes saved.</p>
+      <div class="table-scroll">
+        <table>
+          <caption>Illustrative math: hours saved per week by request volume and minutes saved per request</caption>
+          <thead><tr><th scope="col">Requests per week</th><th scope="col">10 minutes saved</th><th scope="col">15 minutes saved</th><th scope="col">20 minutes saved</th><th scope="col">Hours per month at 15 minutes</th></tr></thead>
+          <tbody>
+            {[20, 40, 80, 150].map((r) => (
+              <tr><th scope="row">{r}</th>{[10, 15, 20].map((m) => <td>{+(r * m / 60).toFixed(1)} h</td>)}<td>{(r * 15 / 60 * 52 / 12).toFixed(1)} h</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>These are worked examples of the formula, not measured client results. How many minutes an agent saves depends on your workflow and tools. <Marker>measured minutes saved per request</Marker></p>
+      <ul class="checks">
+        <li><strong>A small leisure agency</strong> quoting 20 custom trips a week mostly saves on sourcing: fewer tools to search and fewer tabs to compare.</li>
+        <li><strong>A mid-size agency</strong> at 40-80 requests a week saves on sourcing and price filtering together, which is where most builds start.</li>
+        <li><strong>A group specialist</strong> may handle fewer requests but spend far longer on each one, so passenger sizing and fare splits carry the savings.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <h2>How do you measure minutes per request?</h2>
+      <div>
+        <p class="answer">Time a normal week of real requests. For each one, note when the request arrives and when the advisor sends the first shortlist, then subtract time spent talking to the client. The average gives your minutes per request today; the consultation estimates which of those minutes an agent can take over.</p>
+        <p>The calculator leaves out a few things on purpose: time spent on calls with clients, after-sales changes and anything an advisor has to judge. Those stay with your team, so they are not counted as savings.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
     <div class="wrap two">
       <h2>Methodology</h2>
       <div>

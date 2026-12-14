@@ -5,11 +5,12 @@ import Panel from '../components/Panel.astro';
 import Path from '../components/Path.astro';
 import Photo from '../components/Photo.astro';
 import Table from '../components/Table.astro';
+import Founder from '../components/Founder.astro';
 import Faq from '../components/Faq.astro';
 import Marker from '../components/Marker.astro';
 import PostLink from '../components/PostLink.astro';
 import Band from '../components/Band.astro';
-import { SHOW_MARKERS } from '../config';
+import { FOUNDER, SHOW_MARKERS } from '../config';
 import { faqSchema, type QA } from '../lib/faq';
 
 const title = 'AI Automation Agency for Travel Agencies | Manuflow';
@@ -112,20 +113,12 @@ const schema = [
   </section>
 
   <section class="section soft">
-    <div class="wrap">
-      <h2>Custom AI agents vs. off-the-shelf travel software</h2>
-      <Table
-        caption="Custom AI agent compared with off-the-shelf travel software"
-        head={['', 'Custom AI agent (Manuflow)', 'Off-the-shelf travel software']}
-        rows={[
-          ['Fit to your workflow', 'Built around how your agency already works', 'You adapt your process to the tool'],
-          ['Setup', 'Scoped in a consultation, then built for you', 'Sign up, then configure yourself'],
-          ['Cost and risk', 'Profit share; all money back if the agent hasn\'t paid for itself in 3 months', 'Monthly fee whether it helps or not'],
-          ['Ownership', 'You own the agent, and keep it even if the guarantee refunds you', 'You rent access per seat or per month'],
-          ['Hours saved', 'Targets the tasks that cost you the most time', 'Depends on which features you use'],
-        ]}
-      />
-      <p>Off-the-shelf tools are a good fit for some agencies. Our <PostLink slug="best-travel-agency-software">best travel agency software compared</PostLink> guide covers when to buy and when to build.</p>
+    <div class="wrap two">
+      <h2>Should you build custom AI agents or buy travel software?</h2>
+      <div>
+        <p class="answer">Buy off-the-shelf travel software if your workflow matches the product. Build custom AI agents if your agency has its own sourcing, pricing or group rules: they follow your process, you own 100% of the code once the final invoice is paid, and a 3-month payback guarantee covers the risk.</p>
+        <p>See the full <a href="/services/ai-agent-development#compare">custom AI agents vs. off-the-shelf software comparison</a>, or read our <PostLink slug="best-travel-agency-software">best travel agency software guide</PostLink> on when to buy and when to build.</p>
+      </div>
     </div>
   </section>
 
@@ -145,17 +138,19 @@ const schema = [
     </div>
   </section>
 
-  {SHOW_MARKERS && (
+  {(SHOW_MARKERS || FOUNDER.name) && (
   <section class="section soft">
     <div class="wrap two">
+      {SHOW_MARKERS && (
       <div>
         <h2>Results</h2>
         <Marker type="ASSET NEEDED" block>one client result: agency type, workflow, before and after time</Marker>
         <Marker>client hours saved per week, measured over 4+ weeks</Marker>
       </div>
+      )}
       <div>
         <h2>Who builds your agents</h2>
-        <Marker type="ASSET NEEDED" block>founder photo and 2-3 sentence bio</Marker>
+        <Founder compact />
         <p><a href="/about">About Manuflow</a></p>
       </div>
     </div>
@@ -166,7 +161,7 @@ const schema = [
     <div class="wrap two">
       <h2>What does an AI automation agency do for travel agencies?</h2>
       <div>
-        <p class="answer">An AI automation agency for travel agencies builds <strong>software agents</strong> that handle repetitive desk work: <strong>searching flights</strong>, <strong>filtering options by budget</strong>, <strong>matching group sizes</strong> and <strong>preparing bookings</strong>. Manuflow builds each agent around <strong>one agency's own workflow</strong>, with a target of <strong>10+ hours saved weekly</strong>. <Marker>client hours/week</Marker></p>
+        <p class="answer">An AI automation agency for travel agencies builds <strong>software agents</strong> that handle repetitive desk work: <strong>searching flights</strong>, <strong>filtering options by budget</strong>, <strong>matching group sizes</strong> and <strong>preparing bookings</strong>. Manuflow builds each agent around <strong>one agency's own workflow</strong>, and a person on your team approves every booking before payment. <Marker>client hours/week</Marker></p>
         <p>Most agencies don't need another platform with another login. They need the work that eats the afternoon to get done: copying a client's dates into three search tools, sorting fares by hand, checking whether 18 people fit on one flight. Manuflow is a small, travel-focused AI automation agency. We build the agents, connect them to the tools you already use, and hand them over.</p>
       </div>
     </div>

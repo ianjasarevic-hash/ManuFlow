@@ -13,13 +13,13 @@ import { SHOW_MARKERS } from '../../config';
 import { faqSchema, type QA } from '../../lib/faq';
 
 const path = '/services/ai-agent-development';
-const title = 'AI Agent Development Agency for Travel | Manuflow';
+const title = 'AI Agent Development Agency for Travel Agencies | Manuflow';
 const description = 'Custom AI agents, not off-the-shelf SaaS. Manuflow builds agents around your booking workflow so your team can save 10+ hours/week. Request a free consultation.';
 const base = Astro.site!.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const faq: QA[] = [
   { q: 'What does an AI agent development agency do?', a: 'An AI agent development agency designs, builds and maintains AI agents for a business. Manuflow is an AI agent development agency for travel agencies: we map your workflow, write a spec, build agents for sourcing, pricing, group sizing and booking, then train your team to use them.' },
-  { q: 'Will I own the AI agent and its code?', a: 'Your agency owns the AI agent\'s code and configuration, even if the 3-month guarantee refunds you. Unlike a subscription, nothing switches off if you stop working with Manuflow. The spec lists every tool, account and data source the agent uses, so you know what you own.' },
+  { q: 'Will I own the AI agent and its code?', a: 'Your agency owns 100% of the AI agent\'s code and configuration once the final invoice is paid, and keeps it even if the 3-month guarantee refunds you. Unlike a subscription, nothing switches off if you stop working with Manuflow. The spec lists every tool, account and data source the agent uses.' },
   { q: 'Does a custom agent work with my existing booking tools?', a: 'A custom agent is built to work with your existing booking tools rather than replace them. Connections vary from business to business. During the consultation, Manuflow lists the tools your team uses, and the spec confirms which connections the agent needs before work begins.' },
   { q: 'What happens after launch?', a: 'After launch, you have 30 days to ask for minor changes as real client requests come in. If you want Manuflow on hand for fixes and rework after that, there is a monthly fee, agreed directly between you and the engineers who built your agents.' },
   { q: 'Is a custom agent worth it for a small agency?', a: 'A custom agent is worth it for a small agency when the hours it saves earn more than its profit share. Manuflow carries that risk: if the agent hasn\'t paid for itself in 3 months, you get all your money back.', link: ['Check your numbers in the travel booking ROI calculator', '/tools/travel-booking-roi-calculator'] },
@@ -76,7 +76,7 @@ const agents = [
 
   <section class="section">
     <div class="wrap">
-      <h2>Custom AI agents vs. off-the-shelf software</h2>
+      <h2 id="compare">Custom AI agents vs. off-the-shelf software</h2>
       <Table
         caption="Custom AI agent compared with off-the-shelf travel software"
         head={['', 'Custom AI agent (Manuflow)', 'Off-the-shelf travel software']}
@@ -84,7 +84,7 @@ const agents = [
           ['Fit to your workflow', 'Built around your current process and rules', 'Your team adapts to the product\'s process'],
           ['Setup time', '2-4 weeks from approved spec to launch', 'Days to configure; longer to migrate data'],
           ['Cost model', 'Profit share agreed in your contract; all money back if the agent hasn\'t paid for itself in 3 months', 'Per-seat or per-booking subscription, paid whether it helps or not'],
-          ['Ownership', 'You own the code and configuration, and keep them even if the guarantee refunds you', 'Rented access; ends when you stop paying'],
+          ['Ownership', 'You own 100% of the code and configuration once the final invoice is paid, and keep them even if the guarantee refunds you', 'Rented access; ends when you stop paying'],
           ['Flight, price and group handling', 'Your exact sourcing, budget and group rules', 'Built-in features; custom rules limited'],
           ['Hours saved per week', 'Scoped per build; target 10+', 'Depends on adoption and features used'],
         ]}
@@ -146,7 +146,7 @@ const agents = [
       </div>
       <div>
         <h2>Tools and integrations</h2>
-        <p>Agents work with the tools your agency already uses. Every business runs on a different mix, so there is no fixed list: the connections are chosen per project in the consultation and written into the spec. Typical examples include email inboxes, spreadsheets, flight search sources, booking tools and client databases.</p>
+        <p>Agents work with the tools your agency already uses. Every business runs on a different mix, so there is no fixed list: the connections are chosen per project in the consultation and written into the spec. Typical examples include email inboxes, spreadsheets, flight search sources, booking tools and client databases. Airline content usually comes through a GDS such as <a href="https://developers.amadeus.com/">Amadeus</a>, <a href="https://developer.sabre.com/">Sabre</a> or <a href="https://developer.travelport.com/">Travelport</a>, airline <a href="https://www.iata.org/en/programs/airline-distribution/retailing/ndc/">NDC</a> connections or flight search APIs.</p>
       </div>
     </div>
   </section>

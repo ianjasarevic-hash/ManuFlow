@@ -4,10 +4,11 @@ import Hero from '../components/Hero.astro';
 import Photo from '../components/Photo.astro';
 import Form from '../components/Form.astro';
 import Marker from '../components/Marker.astro';
+import ContactBlock from '../components/ContactBlock.astro';
 import { SHOW_MARKERS } from '../config';
 
 const path = '/book-audit';
-const title = 'Free Travel Workflow Consultation | Manuflow';
+const title = 'Free Travel Workflow Consultation for Agencies | Manuflow';
 const description = 'Request a free consultation. Tell us which task takes your team the most time and we will show where custom AI agents can save your agency 10+ hours/week.';
 const base = Astro.site!.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
 const schema = [{ '@type': 'ContactPage', url: base + path, name: title, isPartOf: { '@id': `${base}/#website` }, about: { '@id': `${base}/#organization` } }];
@@ -54,12 +55,14 @@ const schema = [{ '@type': 'ContactPage', url: base + path, name: title, isPartO
   <section class="section">
     <div class="wrap">
       <Photo class="wide" name="video-call" alt="Travel advisor on a video consultation with a client at an agency desk" />
-      <h2>Where your 10+ hours come from</h2>
+      <h2>How do we estimate the hours you could save?</h2>
+      <p class="answer">We multiply your weekly request volume by the minutes an agent would save on each request. In the consultation we time the steps your team repeats, such as searching, filtering and preparing bookings, then show the estimate per workflow so you can see where the hours come from.</p>
       <p class="formula">Hours saved = requests per week × minutes saved per request</p>
       <p>Example: 40 requests × 15 minutes = 600 minutes, or 10 hours a week. <Marker>replace example with measured client data</Marker></p>
       <p>Want a number before the call? <a href="/tools/travel-booking-roi-calculator">Estimate your savings first</a>.</p>
       {SHOW_MARKERS && <h2>What agencies say</h2>}
       <Marker type="ASSET NEEDED" block>one client testimonial: name, agency, result</Marker>
+      <ContactBlock />
       <p>New here? See <a href="/">how Manuflow works</a> or how our <a href="/solutions/travel-booking-automation">travel booking automation</a> handles sourcing, pricing and group bookings.</p>
     </div>
   </section>

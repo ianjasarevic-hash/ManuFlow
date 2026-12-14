@@ -3,7 +3,8 @@ import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/global.css';
 import '../styles/motion.css';
 import Header from '../components/Header.astro';
-import { LAUNCHED } from '../config';
+import { CONTACT, LAUNCHED } from '../config';
+import { entityGraph } from '../lib/entity';
 
 interface Props {
   title: string;
@@ -21,18 +22,11 @@ interface Props {
 const { title, description, path, schema = [], crumbs = [], noindex = false, minimalNav = false } = Astro.props;
 const base = Astro.site!.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = base + path;
-const org = `${base}/#organization`;
-const founder = `${base}/about#founder`;
-
 const graph: object[] = [
-  { '@type': 'Organization', '@id': org, name: 'Manuflow', url: `${base}/`, areaServed: 'Worldwide', founder: { '@id': founder } },
-  { '@type': 'Person', '@id': founder, url: `${base}/about`, jobTitle: 'Founder', worksFor: { '@id': org } },
-  { '@type': 'WebSite', '@id': `${base}/#website`, name: 'Manuflow', url: `${base}/`, publisher: { '@id': org } },
+  ...entityGraph(base),
+  { '@type': 'WebSite', '@id': `${base}/#website`, name: 'Manuflow', url: `${base}/`, publisher: { '@id': `${base}/#organization` } },
   ...schema,
 ];
-// Person needs a name to be valid; drop it until the founder is known.
-graph.splice(1, 1);
-delete (graph[0] as any).founder;
 
 if (crumbs.length) {
   graph.push({
@@ -75,7 +69,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     </main>
     <footer class="footer">
       <div class="wrap">
-        <p>Manuflow, Slovenia</p>
+        <p>Manuflow, {CONTACT.locality ? `${CONTACT.locality}, ` : ''}{CONTACT.country}{CONTACT.email && <> · <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></>}</p>
         <nav aria-label="Footer">
           <a href="/solutions/travel-booking-automation">Workflows</a>
           <a href="/services/ai-agent-development">Our approach</a>
