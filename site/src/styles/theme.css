@@ -222,3 +222,7 @@ body { background: var(--page); }
 
 /* ROI calculator sits first, its explainer follows */
 .calc-after { margin-top: 48px; }
+
+/* line above the home enquiry box saying it books a call */
+.ls-intro { text-align: center; font-size: 1.15rem; max-width: 640px; margin: 0 auto 20px; color: var(--ink); }
+.ls-intro strong { display: block; font-size: 1.4rem; margin-bottom: 4px; }
