@@ -66,6 +66,9 @@ export const REVIEWS: Review[] = [];
  */
 export const REVIEW_URL = 'https://g.page/r/CXKTJNQwwPMJECE/review';
 
+/** Calendly page for booking the free call. Shown once the enquiry box is finished. Empty = no booking button. */
+export const CALENDLY_URL = 'https://calendly.com/manu-flow/manuflow-free-call';
+
 /**
  * Privacy policy details. Check these before launch (this is a starting text, not legal advice).
  * legalName: registered company name if different from 'Manuflow'.

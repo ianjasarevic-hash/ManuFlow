@@ -6,7 +6,7 @@
  * in sessionStorage so a reload resumes where they left off.
  * Without JavaScript all three steps show as one normal form.
  */
-import { FORM_ENDPOINT } from '../config';
+import { FORM_ENDPOINT, CALENDLY_URL } from '../config';
 
 const steps = [
   {
@@ -35,7 +35,7 @@ const steps = [
   },
 ];
 ---
-<div class="lead-steps" data-endpoint={FORM_ENDPOINT}>
+<div class="lead-steps" data-endpoint={FORM_ENDPOINT} data-booking={CALENDLY_URL ? 'yes' : undefined}>
   <ol class="ls-progress" aria-hidden="true">{steps.map(() => <li />)}</ol>
   <form method="post" action={FORM_ENDPOINT || undefined} novalidate>
     <input type="hidden" name="form" value="contact-steps" />
@@ -59,8 +59,18 @@ const steps = [
       </fieldset>
     ))}
     <div class="ls-done" tabindex="-1" hidden>
-      <p class="ls-q">Thanks<span class="ls-name"></span>. We've got your details.</p>
-      <p>We'll look at what you shared and reply by email with a practical next step.</p>
+      {CALENDLY_URL ? (
+        <>
+          <p class="ls-q">Thanks<span class="ls-name"></span>. Now pick a time for your free call.</p>
+          <p>Choose a slot that suits you in our calendar. <span class="ls-sent">We've also got your answers, so we'll come prepared.</span></p>
+          <a class="btn ls-book" href={CALENDLY_URL} target="_blank" rel="noopener">Pick a time for your call →</a>
+        </>
+      ) : (
+        <>
+          <p class="ls-q">Thanks<span class="ls-name"></span>. We've got your details.</p>
+          <p>We'll look at what you shared and reply by email with a practical next step.</p>
+        </>
+      )}
     </div>
   </form>
   <a class="btn-outline ls-skip" href="/book-audit">Contact us without the questions</a>
@@ -154,7 +164,11 @@ const steps = [
         btn.disabled = true;
         const ok = await send('complete');
         btn.disabled = false;
-        if (!ok) {
+        // Not connected yet but a booking page exists: still let them book, just don't claim we got the answers.
+        const bookAnyway = !endpoint && !!box.dataset.booking;
+        const sentLine = box.querySelector<HTMLElement>('.ls-sent');
+        if (sentLine) sentLine.hidden = !ok;
+        if (!ok && !bookAnyway) {
           err.textContent = endpoint ? 'Something went wrong sending this. Please try again.' : 'This form is not connected yet, so nothing was sent.';
           store();
           return;

@@ -226,3 +226,6 @@ body { background: var(--page); }
 /* line above the home enquiry box saying it books a call */
 .ls-intro { text-align: center; font-size: 1.15rem; max-width: 640px; margin: 0 auto 20px; color: var(--ink); }
 .ls-intro strong { display: block; font-size: 1.4rem; margin-bottom: 4px; }
+
+/* Calendly button on the enquiry box's last screen */
+.ls-book { margin-top: 12px; }
