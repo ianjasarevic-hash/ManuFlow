@@ -64,7 +64,7 @@ export const REVIEWS: Review[] = [];
  * Where "Leave a review" sends clients. Empty = the site's own /leave-review form (sent to FORM_ENDPOINT).
  * Set it to your Google review link once the Google Business Profile exists.
  */
-export const REVIEW_URL = '';
+export const REVIEW_URL = 'https://g.page/r/CXKTJNQwwPMJECE/review';
 
 /**
  * Privacy policy details. Check these before launch (this is a starting text, not legal advice).
