@@ -1,0 +1,69 @@
+---
+import PostLayout from '../../components/PostLayout.astro';
+import type { QA } from '../../lib/faq';
+
+const faq: QA[] = [
+  { q: 'Can one tool automate the whole agency?', a: 'Rarely. CRM, inventory, reservations, accounting and communication often live in different tools. The connections and ownership of data matter as much as the features.' },
+  { q: 'Does booking software always find the cheapest trip?', a: 'Only within the sources it can access. “Cheapest” must include baggage, transfers, airport distance, room type and cancellation conditions.' },
+  { q: 'Can AI use a tool without an API?', a: 'Sometimes through a controlled browser workflow. It needs monitoring because layouts and logins can change.' },
+  { q: 'Should offers be sent automatically?', a: 'Start with reviewed drafts unless the source data and exception rules have been tested. Add automatic sending only for cases you can define clearly.' },
+  { q: 'What should I measure?', a: 'Minutes per enquiry, time to first useful reply, quote correction rate and how often advisors accept the draft without major edits.' },
+];
+---
+<PostLayout
+  slug="travel-agency-booking-software-automation"
+  title="Travel Agency Booking Software: What It Automates"
+  h1="Travel Agency Booking Software: Which Tasks Does It Actually Automate?"
+  description="See what booking software handles, what still needs an advisor, and where AI helps with enquiries, quotes and groups."
+  crumb="What Booking Software Automates"
+  sections={[
+    ['short-answer', 'The short answer'],
+    ['what-it-does', 'What booking software usually does'],
+    ['advisor', 'What still lands on an advisor’s desk'],
+    ['ai', 'Where AI can help'],
+    ['example', 'Example: two rooms for five travellers'],
+    ['setup', 'How to choose the right setup'],
+  ]}
+  faq={faq}
+>
+  <h2 id="short-answer">The short answer</h2>
+  <p class="answer">Travel agency booking software handles structured work such as inventory, reservations and booking records. It often leaves the messy work around a booking to the team: understanding an open-ended enquiry, asking for missing details, comparing airports and explaining the recommendation. An automation layer can connect those steps without replacing a booking system that already works.</p>
+  <p>Consider this request: “We are five people, want two rooms, somewhere warm in October, and can leave from a nearby airport if it saves money.” The reservation system may contain valid flights and rooms. It may not turn that sentence into a complete, verified offer. That is where manual work begins.</p>
+
+  <h2 id="what-it-does">What booking software usually does</h2>
+  <ul>
+    <li>Shows inventory and availability from connected suppliers.</li>
+    <li>Records reservations, passenger details and booking references.</li>
+    <li>Applies known fare or room rules within its connected content.</li>
+    <li>Generates confirmations, itineraries or vouchers from stored data.</li>
+    <li>Reports on bookings and sales.</li>
+  </ul>
+  <p>Features depend on the product, supplier access and setup. A GDS is a channel for travel content, not the whole customer service process. <a href="https://www.iata.org/en/programs/airline-distribution/retailing/ndc/">NDC</a> is a data exchange standard, not a promise that every fare is available in one place.</p>
+
+  <h2 id="advisor">What still lands on an advisor’s desk</h2>
+  <ul>
+    <li><strong>Incomplete enquiries:</strong> the customer omits ages, baggage, room occupancy or a usable date range.</li>
+    <li><strong>Source comparison:</strong> the team checks its booking tool, supplier portals and perhaps airline websites.</li>
+    <li><strong>Trade-offs:</strong> the cheapest fare may have a long transfer or expensive baggage.</li>
+    <li><strong>Exceptions:</strong> groups, infants, multi-room requests and changes after quoting need careful handling.</li>
+  </ul>
+  <p>A good workflow records those details before searching. It also distinguishes a verified price from a rough estimate. Fares and availability can change, so the final offer should show where and when the information was checked.</p>
+
+  <h2 id="ai">Where AI can help</h2>
+  <p>An agent can read an incoming enquiry, extract structured fields, ask one focused follow-up question, search approved sources, filter options using agency rules and prepare a draft offer. It can also prepare booking details after the customer chooses. The agency decides whether the draft goes to an employee or is sent automatically for simple, tested cases. Payment and ticketing need explicit rules and approval.</p>
+
+  <h2 id="example">Example: two rooms for five travellers</h2>
+  <p>Suppose three adults and two children need one room for three and another for two. The system should capture the children’s ages, check that each room type exists for those dates, respect occupancy limits and calculate the combined price. It must not multiply a per-person price by five and assume the requested layout exists. If supplier data is unclear, it should flag the exception for a person.</p>
+
+  <h2 id="setup">How to choose the right setup</h2>
+  <ol>
+    <li>Map your current tools and identify which one owns the final booking record.</li>
+    <li>Check available APIs, exports and permitted browser access.</li>
+    <li>Choose one frequent manual step and collect ten anonymised examples.</li>
+    <li>Test normal cases and exceptions before automatic sending.</li>
+    <li>Measure minutes saved, quote correction rate and customer response time.</li>
+  </ol>
+  <p>Replacing a booking platform is a large project. Improving the work around it can be a smaller first step. See <a href="/solutions/travel-booking-automation">Manuflow’s booking automation approach</a>.</p>
+
+  <p slot="after">Related reading: <a href="/blog/best-travel-agency-software">Best travel agency software</a>.</p>
+</PostLayout>

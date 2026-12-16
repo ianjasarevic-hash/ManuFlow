@@ -1,0 +1,65 @@
+---
+import PostLayout from '../../components/PostLayout.astro';
+import type { QA } from '../../lib/faq';
+
+const faq: QA[] = [
+  { q: 'Can AI read scanned invoices?', a: 'Often, but scan quality matters. The system should show extraction confidence and route uncertain fields to review.' },
+  { q: 'Can it approve or pay invoices automatically?', a: 'Technically some systems can, but payment approval is a separate control. Start with matching and exception flagging, then define authorisation rules with your finance team.' },
+  { q: 'What if the booking reference is missing?', a: 'Search using several fields, such as supplier, dates, amount and traveller, but do not claim an exact match when the evidence is weak.' },
+  { q: 'Will this replace our accounting software?', a: 'No. It can prepare and check information before it enters the accounting process. Your accounting system still handles the ledger, tax and financial records.' },
+  { q: 'What is the first metric to track?', a: 'Minutes spent per invoice and the number of discrepancies found. Also watch false alerts, because a noisy system simply moves the work to another screen.' },
+];
+---
+<PostLayout
+  slug="travel-agency-invoice-check-automation"
+  title="How to Automate Travel Agency Invoice Checks"
+  h1="How to Reduce Manual Invoice Checks at a Travel Agency"
+  description="Reduce repetitive invoice checks by matching supplier invoices to bookings, flagging exceptions and keeping payment approval with your team."
+  crumb="Automating Invoice Checks"
+  sections={[
+    ['short-answer', 'The short answer'],
+    ['match', 'What should be matched?'],
+    ['workflow', 'What a simple workflow looks like'],
+    ['exceptions', 'Common exceptions worth designing for'],
+    ['start', 'How to start without rebuilding accounting'],
+    ['benefit', 'How to calculate the benefit'],
+  ]}
+  faq={faq}
+>
+  <h2 id="short-answer">The short answer</h2>
+  <p class="answer">Travel agencies can reduce manual invoice checking by matching each supplier invoice against the booking or purchase record and sending only exceptions to a person. The system can read the invoice, find the relevant booking, compare key fields and keep an audit trail. It should not approve payments or invent tax treatment from a scanned document.</p>
+  <p>This is a different problem from answering customer enquiries. It is usually less visible to customers, but a team that checks the same details across email, PDFs, spreadsheets and booking software may spend hours on it each week.</p>
+
+  <h2 id="match">What should be matched?</h2>
+  <p>The exact fields depend on your accounting process, but a useful first pass checks the supplier name, invoice number, booking reference, travel dates, passenger or group, currency, gross and net amount, commission or margin, deposit and balance, due date and whether the same invoice was already processed. The system should preserve the original invoice and the source booking record so a reviewer can see why a match was made.</p>
+  <p>Do not rely only on a name. The same traveller can have several bookings, and a supplier can issue an amended invoice. Use multiple fields and a clear confidence threshold.</p>
+
+  <h2 id="workflow">What a simple workflow looks like</h2>
+  <ol>
+    <li>An invoice arrives by email or is placed in a dedicated folder.</li>
+    <li>The system extracts readable fields from the PDF or scan.</li>
+    <li>It searches the agency’s booking or purchase records for a likely match.</li>
+    <li>It compares amounts, dates, currency and references.</li>
+    <li>Exact matches go to a ready-for-review queue; differences go to an exceptions queue with an explanation.</li>
+    <li>An authorised employee checks and approves the next financial step.</li>
+  </ol>
+  <p>For example, an invoice for €1,240 may match the booking reference and dates but differ from the expected supplier amount of €1,180. The system should show the €60 difference and the two source documents. It should not silently adjust the booking or mark the invoice paid.</p>
+
+  <h2 id="exceptions">Common exceptions worth designing for</h2>
+  <ul>
+    <li><strong>Multiple currencies:</strong> the invoice and booking may use different currencies. Record the exchange rate source and date used for any comparison.</li>
+    <li><strong>Deposits and final balances:</strong> a partial invoice is not automatically an error. Compare it with the agreed payment schedule.</li>
+    <li><strong>Changes and cancellations:</strong> amended bookings can produce extra fees or credits. Link the invoice to the latest valid record.</li>
+    <li><strong>Commissions:</strong> gross and net amounts may differ by contract. Store the applicable agreement instead of guessing.</li>
+    <li><strong>Scans with poor text quality:</strong> low-confidence extraction should go to a person.</li>
+    <li><strong>Duplicates:</strong> detect repeated invoice numbers or near-identical files before they reach payment.</li>
+  </ul>
+
+  <h2 id="start">How to start without rebuilding accounting</h2>
+  <p>Begin with one supplier and one invoice type. Gather a sample of correct invoices and common exceptions. Define what counts as an exact match and what requires review. Run the system beside the current process for a short period, then compare its output with the team’s decisions. Expand only after it reliably catches differences without creating a flood of false alerts.</p>
+  <p>Keep accounting and tax decisions with the appropriate professional. The automation’s job is to organise evidence and highlight mismatches, not to decide how a transaction must be booked under local rules.</p>
+
+  <h2 id="benefit">How to calculate the benefit</h2>
+  <p>Count invoices per week and average minutes spent locating and comparing source records. If 50 invoices each take six minutes, that is five hours of checking. If automation reduces most of that while staff still review exceptions, estimate the real time returned. Add the cost of setup, software, maintenance and the time spent on false alerts. This gives a more useful answer than a generic ROI promise.</p>
+  <p>Manuflow focuses on <a href="/services/ai-agent-development">custom workflow automation for travel agencies</a>. If invoice checking is your bottleneck, start with a <a href="/#enquiry">free workflow consultation</a> and one anonymised example.</p>
+</PostLayout>

@@ -1,0 +1,58 @@
+---
+import PostLayout from '../../components/PostLayout.astro';
+import type { QA } from '../../lib/faq';
+
+const faq: QA[] = [
+  { q: 'Will customers know an agent replied?', a: 'Your agency should set a clear communication policy. What matters operationally is that the information is accurate, the customer can reach a person, and promises are not made without verification.' },
+  { q: 'Can an agent ask follow-up questions in the same email thread?', a: 'Yes, if your email setup and permissions support it. It should preserve the thread and avoid asking for information the customer already supplied.' },
+  { q: 'Can it quote live prices?', a: 'Only when it can access and verify the relevant source. If that is not available, it should prepare a provisional draft or escalate.' },
+  { q: 'What about group bookings?', a: 'Group sizes, room splits and age-based pricing make them harder. Start with explicit rules and exception handling, then test real anonymised examples.' },
+  { q: 'Does this replace an advisor?', a: 'No. It removes repetitive intake and drafting so the advisor can spend more time on recommendations, unusual cases and final approvals.' },
+];
+---
+<PostLayout
+  slug="automate-travel-enquiries"
+  title="How to Automate Travel Enquiries Without Sounding Robotic"
+  h1="How to Automate Travel Enquiries Without Losing the Personal Touch"
+  description="A practical guide to automating travel enquiries: ask for missing details, build accurate quotes and keep an advisor’s judgment in the process."
+  crumb="Automating Travel Enquiries"
+  sections={[
+    ['short-answer', 'The short answer'],
+    ['capture', 'Step 1: Capture the whole request'],
+    ['ask', 'Step 2: Ask only the missing questions'],
+    ['search', 'Step 3: Search real sources and explain choices'],
+    ['approval', 'Step 4: Put approval in the right place'],
+    ['example', 'A before-and-after example'],
+    ['measure', 'How to measure whether it works'],
+  ]}
+  faq={faq}
+>
+  <h2 id="short-answer">The short answer</h2>
+  <p class="answer">You can automate the repetitive parts of a travel enquiry without making the reply feel generic. Let the system collect details, ask focused follow-up questions and prepare a verified shortlist. Keep the customer’s own preferences visible in the reply and give advisors control over unusual cases. Personal service comes from understanding the request, not from manually copying information between tabs.</p>
+  <p>A useful reply to “We want somewhere warm in October” should not instantly suggest a random beach. It should find out who is travelling, from where, for how long and within what budget. It should also remember what matters: perhaps the customer wants a quiet hotel, a direct flight or rooms close together.</p>
+
+  <h2 id="capture">Step 1: Capture the whole request</h2>
+  <p>Collect structured fields such as dates, departure airport, traveller count and budget. Keep the original customer message too. It often contains the reason behind a preference that a checkbox misses. If someone says, “My father cannot walk far,” that belongs in a prominent note, not buried in a long email thread.</p>
+  <p>Make the intake easy. Ask only for information you need to make the next useful step. A form with twenty required fields may lose the enquiry before it starts; a form with no useful fields creates more email work later.</p>
+
+  <h2 id="ask">Step 2: Ask only the missing questions</h2>
+  <p>The agent should compare the request with the information required by your workflow. It can ask a short question such as: “Are both children under 12 on the travel dates, and would you prefer two connecting rooms or simply two rooms in the same hotel?” One message with the two decisive questions is better than several generic emails.</p>
+  <p>It should also know when to stop. If the customer does not know the exact date, offer a range or explain what can be searched without it. Do not trap people in an endless questionnaire.</p>
+
+  <h2 id="search">Step 3: Search real sources and explain choices</h2>
+  <p>Once the brief is complete, search approved booking systems and suppliers. Filter for the customer’s budget, departure options, room layout and agency rules. Use current source data and record when it was checked. A shortlist of three well-explained options is usually more helpful than thirty raw links.</p>
+  <p>The draft should say why each option fits. “This option departs an hour later but avoids a connection” is useful. “Our AI selected the optimal solution” says nothing. If a price or room cannot be verified, label it as pending confirmation.</p>
+
+  <h2 id="approval">Step 4: Put approval in the right place</h2>
+  <p>A normal, well-defined enquiry may be safe to answer automatically after testing. Complex groups, special accessibility needs, contradictory details, uncertain availability or high-value bookings should go to an advisor. Create clear rules for who reviews the draft and what the system is allowed to send without review.</p>
+  <p>The customer should have an easy path to a person. That can be a reply to the same email, a phone number or a named advisor. Avoid forcing them to repeat the whole brief.</p>
+
+  <h2 id="example">A before-and-after example</h2>
+  <p><strong>Generic automation:</strong> “Thank you for your enquiry. We have many exciting trips. Please contact us for details.”</p>
+  <p><strong>Useful automation:</strong> “You mentioned a warm trip in October for two adults and two children, under €3,000, with separate rooms. We can shortlist options from Ljubljana and nearby airports. Before we do, what are the children’s ages on the travel dates, and are your dates flexible by a few days?”</p>
+  <p>The second reply feels personal because it reflects the request and moves it forward.</p>
+
+  <h2 id="measure">How to measure whether it works</h2>
+  <p>Track time to first useful reply, number of messages before a complete brief, percentage of drafts needing major edits, quote error rate and customer satisfaction. Review a small sample weekly. If the bot asks irrelevant questions or misses preferences, fix the workflow rather than adding more generic copy.</p>
+  <p>Manuflow builds enquiry and quote workflows for travel agencies using their existing tools. See our <a href="/services/ai-agent-development">travel automation services</a> if this is a bottleneck for your team.</p>
+</PostLayout>

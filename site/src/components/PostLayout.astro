@@ -1,0 +1,85 @@
+---
+/**
+ * Shared frame for a blog post: hero, photo, table of contents, byline,
+ * the article body (default slot), FAQ, BlogPosting + FAQ schema and the closing band.
+ * The post's entry in POSTS (config.ts) supplies the photo, alt text and dates.
+ */
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Photo from './Photo.astro';
+import Faq from './Faq.astro';
+import Marker from './Marker.astro';
+import Band from './Band.astro';
+import { POSTS } from '../config';
+import { authorRef, blogAuthor } from '../lib/entity';
+import { faqSchema, type QA } from '../lib/faq';
+
+interface Props {
+  slug: string;
+  /** SEO title for the <title> tag */
+  title: string;
+  h1: string;
+  description: string;
+  /** short name for the breadcrumb */
+  crumb: string;
+  /** [id, label] for each H2 in the body; the FAQ entry is added automatically */
+  sections: [string, string][];
+  faq: QA[];
+  faqTitle?: string;
+}
+const { slug, title, h1, description, crumb, sections, faq, faqTitle = 'Frequently asked questions' } = Astro.props;
+const post = POSTS.find((p) => p.slug === slug);
+if (!post) throw new Error(`No POSTS entry for ${slug}`);
+const path = `/blog/${slug}`;
+const ogImage = `/blog/${slug}.jpg`;
+const base = Astro.site!.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const toc = [...sections, ['faq', faqTitle]];
+
+const schema = [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${base}${path}#article`,
+    headline: h1,
+    description,
+    url: base + path,
+    mainEntityOfPage: base + path,
+    image: base + ogImage,
+    datePublished: post.published,
+    dateModified: post.updated,
+    inLanguage: 'en',
+    author: authorRef(base),
+    publisher: { '@id': `${base}/#organization` },
+    isPartOf: { '@id': `${base}/#website` },
+  },
+  faqSchema(faq),
+];
+---
+<Base title={title} description={description} path={path} schema={schema} ogImage={ogImage} crumbs={[{ name: 'Blog', path: '/blog' }, { name: crumb, path }]}>
+  <Hero h1={h1} crumb="Blog" cta={false} compact />
+
+  <div class="section">
+    <div class="wrap">
+      <Photo class="wide" name={post.image} alt={post.alt} eager />
+    </div>
+    <div class="wrap article-grid" style="margin-top:40px">
+      <nav class="toc" aria-label="Table of contents">
+        <ul>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+      </nav>
+      <article class="article">
+        <p class="byline">
+          By {blogAuthor ? <a href={`/about#${blogAuthor.id}`}>{blogAuthor.name}</a> : <a href="/about">the Manuflow team</a>}
+          {' '}· Published <time datetime={post.published}>{fmt(post.published!)}</time>
+          {post.updated !== post.published && <> · Updated <time datetime={post.updated}>{fmt(post.updated!)}</time></>}
+          {!blogAuthor && <Marker type="CONFIRM">author name</Marker>}
+        </p>
+        <slot />
+        <h2 id="faq">{faqTitle}</h2>
+        <Faq items={faq} />
+        <slot name="after" />
+      </article>
+    </div>
+  </div>
+
+  <Band title="Find your first 10 hours." />
+</Base>

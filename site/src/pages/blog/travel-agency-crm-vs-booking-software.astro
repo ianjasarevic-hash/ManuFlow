@@ -1,0 +1,70 @@
+---
+import PostLayout from '../../components/PostLayout.astro';
+import type { QA } from '../../lib/faq';
+
+const faq: QA[] = [
+  { q: 'Is a CRM the same as a booking engine?', a: 'No. A CRM tracks customers and sales activity. A booking engine handles travel selection or reservations. Some products combine parts of both, but the roles remain different.' },
+  { q: 'Can a spreadsheet be a CRM?', a: 'For a very small team, yes, but it becomes harder to track conversations, ownership, permissions and follow-ups as enquiry volume grows.' },
+  { q: 'Should customer data appear in both systems?', a: 'Only where needed. Define a source of truth for each field and limit duplication. This makes corrections and privacy requests easier.' },
+  { q: 'Can AI replace advisors?', a: 'It can reduce repetitive intake and drafting. Advisors still need to handle nuanced recommendations, exceptions and approvals according to agency policy.' },
+  { q: 'What is the first integration to build?', a: 'Usually the one that removes repeated copying at the busiest point: enquiry to structured lead, or confirmed booking back to the CRM. Measure the effect before adding more.' },
+];
+---
+<PostLayout
+  slug="travel-agency-crm-vs-booking-software"
+  title="Travel Agency CRM vs Booking Software: The Difference"
+  h1="Travel Agency CRM vs Booking Software: What Does Each One Solve?"
+  description="Understand what a travel agency CRM and booking system each do, when you need both, and how to connect them without duplicate data entry."
+  crumb="CRM vs Booking Software"
+  sections={[
+    ['short-answer', 'The short answer'],
+    ['crm', 'What belongs in the CRM?'],
+    ['booking', 'What belongs in the booking system?'],
+    ['journey', 'The difference in one customer journey'],
+    ['agent', 'Where an AI agent fits'],
+    ['new-crm', 'Do you need a new CRM?'],
+    ['vendor', 'Questions to ask a vendor'],
+  ]}
+  faq={faq}
+>
+  <h2 id="short-answer">The short answer</h2>
+  <p class="answer">A travel agency CRM manages the relationship with the customer: enquiries, conversations, preferences, follow-ups and sales stages. Booking software manages the travel transaction: inventory, reservation details, supplier references and trip documents. Many agencies need both. The problem is often the gap between them, where staff copy details from an email or CRM into the booking tool.</p>
+
+  <h2 id="crm">What belongs in the CRM?</h2>
+  <p>The CRM answers “Who is this customer, what do they need, and what should we do next?” It can hold contact details, past trips, preferred destinations, budgets, notes from calls, open enquiries and follow-up tasks. An advisor should be able to see the history before replying. This is especially helpful when the customer says, “Something similar to last summer, but closer to home.”</p>
+  <p>The CRM is also the right place to track whether an enquiry is new, waiting for details, quoted, won or lost. That status helps the team avoid missed follow-ups. A CRM does not, by itself, guarantee a current room or fare.</p>
+
+  <h2 id="booking">What belongs in the booking system?</h2>
+  <p>The booking tool answers “What exactly has been reserved and under what conditions?” It records travel components, dates, passenger names, room types, supplier references, prices, payment status and documents. Depending on the product, it may connect to supplier inventory and make reservations directly.</p>
+  <p>The booking record should be the source of truth for confirmed travel details. A note in the CRM that says “family room” is not proof that the room was available or booked.</p>
+
+  <h2 id="journey">The difference in one customer journey</h2>
+  <ol>
+    <li><strong>Enquiry:</strong> The customer emails about a warm destination under €3,000. The CRM creates a lead and stores the conversation.</li>
+    <li><strong>Qualification:</strong> The team asks for dates, children’s ages and room preferences. The CRM tracks what is still missing.</li>
+    <li><strong>Search and quote:</strong> An advisor uses booking and supplier systems to check actual options. The quote is linked back to the customer record.</li>
+    <li><strong>Booking:</strong> After the customer chooses, the reservation is completed in the booking system. Its reference and status return to the CRM.</li>
+    <li><strong>After the trip:</strong> The CRM can schedule a follow-up or record preferences for a future holiday.</li>
+  </ol>
+  <p>When these steps are disconnected, staff retype names, dates and preferences. That creates both delay and error risk.</p>
+
+  <h2 id="agent">Where an AI agent fits</h2>
+  <p>An agent can read an enquiry and place the right fields into the CRM, ask for missing details, and prepare a structured brief for the advisor. It can then help search approved sources and draft an offer. Once a booking is confirmed, it can update the CRM from the booking record. The system should clearly distinguish customer preferences from supplier-confirmed facts.</p>
+  <p>Before building this connection, decide who owns each field. For example, the CRM may own the customer’s phone number, while the booking system owns the confirmed itinerary and supplier reference. Two-way syncing everything creates conflicts. Sync only the fields needed for the workflow.</p>
+
+  <h2 id="new-crm">Do you need a new CRM?</h2>
+  <p>Start by checking whether your existing tools already capture customer history and follow-ups well enough. If they do, the missing piece may be integration rather than another subscription. A new CRM is useful when enquiries fall through the cracks, multiple advisors cannot see the same history, or reporting is unreliable. Pick the tool based on your team’s actual process, not its longest feature list.</p>
+
+  <h2 id="vendor">Questions to ask a vendor</h2>
+  <ul>
+    <li>Can staff see every enquiry and reply in one customer record?</li>
+    <li>Does the booking tool support an API, export or reliable integration?</li>
+    <li>Which fields are synced, in which direction, and how often?</li>
+    <li>What happens when two records disagree?</li>
+    <li>Can we export our customers and booking history?</li>
+    <li>How are access permissions set for advisors and managers?</li>
+  </ul>
+  <p>For more on the reservation side, read <a href="/blog/travel-agency-booking-software-automation">Manuflow’s travel software guide</a>.</p>
+
+  <p slot="after"><strong>Manuflow:</strong> We build automation around existing agency tools. Bring a sample enquiry to a <a href="/#enquiry">free consultation</a> and we can map the data handoffs.</p>
+</PostLayout>
