@@ -20,7 +20,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Travel Booking Automation RO
     <div class="wrap">
       <div class="calc">
         <form id="calc">
-          <h3>Your numbers</h3>
+          <h2 class="calc-title">Your numbers</h2>
           <label>Requests per week <input name="requests" type="number" min="0" value="40" inputmode="numeric" /></label>
           <label>Minutes per request today <input name="today" type="number" min="0" value="25" inputmode="numeric" /></label>
           <label>Minutes per request with an agent <input name="agent" type="number" min="0" value="10" inputmode="numeric" /></label>
@@ -28,7 +28,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Travel Booking Automation RO
           <Marker>source of default values</Marker>
         </form>
         <div class="results" aria-live="polite">
-          <h3>Your result</h3>
+          <h2 class="calc-title">Your result</h2>
           <dl>
             <dt>Hours saved per week</dt><dd id="week">10.0</dd>
             <dt>Hours saved per month</dt><dd id="month">43.3</dd>

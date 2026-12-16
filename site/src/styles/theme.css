@@ -229,3 +229,4 @@ body { background: var(--page); }
 
 /* Calendly button on the enquiry box's last screen */
 .ls-book { margin-top: 12px; }
+.calc-title { font-size: 1.2rem; font-weight: 750; letter-spacing: -0.015em; }

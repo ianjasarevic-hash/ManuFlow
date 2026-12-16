@@ -1,0 +1,121 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Photo from '../../components/Photo.astro';
+import Faq from '../../components/Faq.astro';
+import Marker from '../../components/Marker.astro';
+import Band from '../../components/Band.astro';
+import { POSTS } from '../../config';
+import { authorRef, blogAuthor } from '../../lib/entity';
+import { faqSchema, type QA } from '../../lib/faq';
+
+const slug = 'choose-ai-automation-agency-travel';
+const post = POSTS.find((p) => p.slug === slug)!;
+const path = `/blog/${slug}`;
+const title = 'How to Choose an AI Automation Agency for Travel Agencies';
+const h1 = 'How to Choose an AI Automation Agency for Your Travel Business';
+const description = 'A practical checklist for travel agencies choosing an AI automation partner: workflows, software access, security, ownership, costs and proof.';
+const ogImage = `/blog/${slug}.jpg`;
+const base = Astro.site!.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const sections = [
+  ['short-answer', 'The short answer'],
+  ['work-first', 'Start with the work, not the AI model'],
+  ['questions', 'Seven questions to ask before you sign'],
+  ['integrations', 'Check integrations before comparing prices'],
+  ['test', 'Run a small, meaningful test'],
+  ['cost', 'How to compare the cost'],
+  ['fit', 'When Manuflow may be a fit'],
+  ['faq', 'Frequently asked questions'],
+];
+
+const faq: QA[] = [
+  { q: 'Do I need to replace my booking software?', a: 'Usually no. An automation layer can work with an existing system, provided the required data and access are available. The integration method needs to be checked before promising a result.' },
+  { q: 'Can an AI agent send quotes by itself?', a: 'It can, if the data is trustworthy and your agency chooses that level of automation. Many agencies start with draft-only mode and introduce automatic sending after testing edge cases.' },
+  { q: 'What if my supplier portal has no API?', a: 'Browser automation is one possible route. It needs a controlled account, monitoring and a fallback when a page changes or a login expires.' },
+  { q: 'Who should own the system?', a: 'At minimum, your agency should control its accounts, data and a usable export of the workflow. Make ownership and access terms explicit in the agreement.' },
+  { q: 'How long does a first workflow take?', a: 'It depends on access, source data and exceptions. A clearly scoped task with sample enquiries is faster to build and validate than a broad promise to automate everything.' },
+];
+
+const schema = [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${base}${path}#article`,
+    headline: h1,
+    description,
+    url: base + path,
+    mainEntityOfPage: base + path,
+    image: base + ogImage,
+    datePublished: post.published,
+    dateModified: post.updated,
+    inLanguage: 'en',
+    author: authorRef(base),
+    publisher: { '@id': `${base}/#organization` },
+    isPartOf: { '@id': `${base}/#website` },
+  },
+  faqSchema(faq),
+];
+---
+<Base title={title} description={description} path={path} schema={schema} ogImage={ogImage} crumbs={[{ name: 'Blog', path: '/blog' }, { name: 'Choosing an AI Automation Agency', path }]}>
+  <Hero h1={h1} crumb="Blog" cta={false} compact />
+
+  <div class="section">
+    <div class="wrap">
+      <Photo class="wide" name={post.image} alt={post.alt} eager />
+    </div>
+    <div class="wrap article-grid" style="margin-top:40px">
+      <nav class="toc" aria-label="Table of contents">
+        <ul>{sections.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+      </nav>
+      <article class="article">
+        <p class="byline">
+          By {blogAuthor ? <a href={`/about#${blogAuthor.id}`}>{blogAuthor.name}</a> : <a href="/about">the Manuflow team</a>}
+          {' '}· Published <time datetime={post.published}>{fmt(post.published!)}</time>
+          {post.updated !== post.published && <> · Updated <time datetime={post.updated}>{fmt(post.updated!)}</time></>}
+          {!blogAuthor && <Marker type="CONFIRM">author name</Marker>}
+        </p>
+
+        <h2 id="short-answer">The short answer</h2>
+        <p class="answer">Choose an AI automation agency that can map one real workflow, demonstrate it with your own anonymised examples, explain exactly which systems it can access, and show where a human approves the result. A polished demo is less useful than a reliable answer to this question: what happens when the customer asks for something unusual?</p>
+        <p>Imagine an enquiry for two adults and two children, separate rooms, flexible airports, a fixed budget and a child who needs accessible accommodation. A generic chatbot may produce a pleasant paragraph. Your team still has to check whether the rooms fit, whether the fare is current and whether the quote can actually be booked. The partner you choose must understand that gap.</p>
+
+        <h2 id="work-first">Start with the work, not the AI model</h2>
+        <p>List the steps between an enquiry and a sent offer. Include the places where your advisors copy data, ask follow-up questions, compare options, check group sizes or rewrite the same email. For each step, record how often it happens, how long it takes and what errors are expensive. This gives you a baseline for judging a proposal.</p>
+        <p>Ask a prospective agency to walk through one real, anonymised enquiry with you. It should identify missing information, the data sources needed, the rules that cannot be guessed and the final approval point. If it jumps straight to a software subscription or a prompt, keep asking questions.</p>
+
+        <h2 id="questions">Seven questions to ask before you sign</h2>
+        <ol>
+          <li><strong>Which exact task will be automated first?</strong> A defined first workflow is easier to test than “automate the whole agency.”</li>
+          <li><strong>Where will the agent get prices and availability?</strong> Request a source-by-source map. A flight or hotel price should be checked against the actual supplier or booking system before it appears in a customer offer.</li>
+          <li><strong>What happens when data is missing or contradictory?</strong> The system should ask a focused question or flag an exception. It should never silently invent a room, fare or policy.</li>
+          <li><strong>What can it send or book without approval?</strong> Decide this in writing. Drafting a reply is different from sending it; preparing a reservation is different from paying for it.</li>
+          <li><strong>Who controls accounts, code and data?</strong> Confirm ownership, export options and what happens if you stop working together.</li>
+          <li><strong>How are customer details protected?</strong> Ask about access permissions, storage, logs, retention and deletion. An NDA alone does not answer these operational questions.</li>
+          <li><strong>How will success be measured?</strong> Use the baseline: minutes saved per enquiry, correction rate, response time and advisor acceptance rate.</li>
+        </ol>
+
+        <h2 id="integrations">Check integrations before comparing prices</h2>
+        <p>Travel businesses commonly use a website form, email, a CRM, a booking tool, supplier portals and spreadsheets. A vendor should explain how information moves among the systems you already have. If a tool has an API, integration may be straightforward. If it has no API, a browser-based workflow may be possible, but it needs more monitoring because websites and layouts change. Ask who fixes a broken connection and how quickly.</p>
+        <p>Also ask whether the proposed system requires a dedicated computer, a cloud account or extra supplier access. These costs belong in the total price, even if they are billed by someone else.</p>
+
+        <h2 id="test">Run a small, meaningful test</h2>
+        <p>A useful test set contains at least one normal request and several difficult ones: an infant, two rooms with different occupancies, a change of departure airport, a sold-out option and a request that conflicts with the budget. Judge the output against the source data. A system that politely says “I need to check” is better than one that confidently quotes a trip it cannot verify.</p>
+        <p>Have an advisor score each result: correct details, useful shortlist, clear explanation, effort required to finish it and customer tone. Keep the test cases so you can check later updates.</p>
+
+        <h2 id="cost">How to compare the cost</h2>
+        <p>Use a simple example. If a team handles 40 enquiries a week and saves 15 minutes on each, that is 10 hours returned weekly. Multiply by your actual loaded hourly cost, then compare that with setup, software, support and review time. Do not treat all saved time as cash: the value depends on whether advisors use it for faster replies, more sales or better service. Ask the vendor to show the assumptions behind any payback claim.</p>
+
+        <h2 id="fit">When Manuflow may be a fit</h2>
+        <p>Manuflow builds <a href="/services/ai-agent-development">custom agents for travel agencies</a> around the tools they already use. The focus is repetitive work such as enquiry handling, flight sourcing, price filtering, group checks and booking preparation. If you have a specific bottleneck, bring one real example to a <a href="/#enquiry">free consultation</a>. We can map the workflow and tell you which part is worth automating first.</p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <Faq items={faq} />
+
+        <p>Further reading: <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google guidance on helpful content</a> · <a href="https://www.iata.org/en/programs/airline-distribution/retailing/ndc/">IATA explanation of NDC</a></p>
+      </article>
+    </div>
+  </div>
+
+  <Band title="Find your first 10 hours." />
+</Base>
