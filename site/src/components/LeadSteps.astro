@@ -63,6 +63,7 @@ const steps = [
         <>
           <p class="ls-q">Thanks<span class="ls-name"></span>. Now pick a time for your free call.</p>
           <p>Choose a slot that suits you in our calendar. <span class="ls-sent">We've also got your answers, so we'll come prepared.</span></p>
+          <div class="ls-cal" data-src={CALENDLY_URL}></div>
           <a class="btn ls-book" href={CALENDLY_URL} target="_blank" rel="noopener">Pick a time for your call →</a>
         </>
       ) : (
@@ -109,11 +110,31 @@ const steps = [
       box.querySelector('.ls-name')!.textContent = name ? `, ${name}` : '';
     };
 
+    // Put the booking calendar right in the box. Loaded only once the visitor reaches
+    // this step, so Calendly is not contacted before then. Name and email are prefilled.
+    // The link button is the fallback when JavaScript is off; CSS hides it once the calendar is in.
+    const showCalendar = () => {
+      const slot = box.querySelector<HTMLElement>('.ls-cal');
+      if (!slot || slot.firstChild) return;
+      const url = new URL(slot.dataset.src!);
+      url.searchParams.set('embed_domain', location.hostname);
+      url.searchParams.set('embed_type', 'Inline');
+      url.searchParams.set('hide_gdpr_banner', '1');
+      if (state.data.first_name) url.searchParams.set('name', state.data.first_name);
+      if (state.data.email) url.searchParams.set('email', state.data.email);
+      const frame = document.createElement('iframe');
+      frame.src = url.toString();
+      frame.title = 'Pick a time for your free call';
+      frame.loading = 'lazy';
+      slot.appendChild(frame);
+      box.classList.add('has-cal');
+    };
+
     const show = (i: number, focus = true) => {
       steps.forEach((s, j) => { s.hidden = j !== i; });
       dots.forEach((d, j) => d.classList.toggle('on', j <= i));
       done.hidden = i < steps.length;
-      if (i >= steps.length) { box.classList.add('is-done'); if (focus) done.focus(); return; }
+      if (i >= steps.length) { box.classList.add('is-done'); showCalendar(); if (focus) done.focus(); return; }
       const s = steps[i];
       const picked = !!s.querySelector('input[type=radio]:checked');
       s.classList.toggle('picked', picked);

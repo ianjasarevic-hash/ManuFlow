@@ -230,3 +230,7 @@ body { background: var(--page); }
 /* Calendly button on the enquiry box's last screen */
 .ls-book { margin-top: 12px; }
 .calc-title { font-size: 1.2rem; font-weight: 750; letter-spacing: -0.015em; }
+/* booking calendar embedded in the enquiry box */
+.ls-cal iframe { display: block; width: 100%; height: 700px; border: 0; margin-top: 16px; border-radius: 14px; background: #fff; }
+.has-cal .ls-book { display: none; }
+@media (max-width: 640px) { .ls-cal iframe { height: 1000px; } }

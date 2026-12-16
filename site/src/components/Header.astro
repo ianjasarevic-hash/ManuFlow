@@ -29,3 +29,11 @@ const current = (href: string) => (path === href || (href === '/blog' && path.st
     {minimal && <a class="home-link" href="/">Home</a>}
   </div>
 </header>
+
+<script>
+  // Close the mobile menu after a link is tapped. Same-page links like /#enquiry
+  // only scroll, so without this the menu would stay open over the page.
+  document.querySelectorAll<HTMLDetailsElement>('.nav-mobile').forEach((menu) => {
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { menu.open = false; }));
+  });
+</script>
