@@ -8,7 +8,7 @@ export const LAUNCHED = process.env.LAUNCHED === 'true';
 export const SHOW_MARKERS = false;
 
 /** Form backend URL (Formspree, Basin, own API). Empty = form is not connected. */
-export const FORM_ENDPOINT = process.env.FORM_ENDPOINT || '';
+export const FORM_ENDPOINT = process.env.FORM_ENDPOINT || 'https://formspree.io/f/mvkrbppv';
 
 export const CTA = 'Request a free consultation';
 
@@ -77,7 +77,7 @@ export const CALENDLY_URL = 'https://calendly.com/manu-flow/manuflow-free-call';
  */
 export const PRIVACY = {
   legalName: '',
-  formProvider: '',
+  formProvider: 'Formspree, Inc. (USA)',
   retentionMonths: 12,
   updated: '2026-12-14',
 };

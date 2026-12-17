@@ -15,7 +15,7 @@ const description = 'Worked with Manuflow? Tell other travel agencies what it wa
   <section class="section">
     <div class="wrap">
       <form class="review-form" method="post" action={FORM_ENDPOINT || undefined} data-connected={FORM_ENDPOINT ? 'yes' : 'no'}>
-        <input type="hidden" name="form" value="review" />
+        <input type="hidden" name="form" value="review" /><input type="hidden" name="_subject" value="Manuflow website: new review" />
         <div class="row">
           <label for="rv-name">Your name<input id="rv-name" name="name" autocomplete="name" required /></label>
           <label for="rv-role">Your role<input id="rv-role" name="role" autocomplete="organization-title" placeholder="e.g. Owner" required /></label>
@@ -41,10 +41,6 @@ const description = 'Worked with Manuflow? Tell other travel agencies what it wa
 </Base>
 
 <script>
-  document.querySelectorAll<HTMLFormElement>('form.review-form[data-connected="no"]').forEach((form) => {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      form.querySelector('.form-status')!.textContent = 'This form is not connected yet, so nothing was sent.';
-    });
-  });
+  import { sendInPlace } from '../lib/send-form';
+  document.querySelectorAll<HTMLFormElement>('form.review-form').forEach((form) => sendInPlace(form, "Thank you. We've got your review."));
 </script>

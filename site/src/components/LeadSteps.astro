@@ -1,8 +1,9 @@
 ---
 /**
- * Three-step enquiry box. Each answered step is sent to FORM_ENDPOINT straight away
- * (same lead_id on every send, status "partial" until the last step), so an enquiry
- * is kept even if the visitor never presses the final button. Answers are also kept
+ * Three-step enquiry box. The first step (with the email) is sent to FORM_ENDPOINT
+ * straight away as "partial", and everything again as "complete" at the end, with the
+ * same lead_id. So an enquiry is kept even if the visitor stops halfway, at two sends
+ * per visitor (form providers cap monthly submissions). Answers are also kept
  * in sessionStorage so a reload resumes where they left off.
  * Without JavaScript all three steps show as one normal form.
  */
@@ -97,7 +98,7 @@ const steps = [
     // Send what we have so far. Same lead_id every time, so the entries can be matched up.
     const send = (status: 'partial' | 'complete') => {
       if (!endpoint) return Promise.resolve(false);
-      const body = { lead_id: state.id, status, step: String(state.step + 1), page: location.pathname, ...state.data };
+      const body = { _subject: status === 'complete' ? 'Manuflow website: new enquiry' : 'Manuflow website: enquiry started', lead_id: state.id, status, step: String(state.step + 1), page: location.pathname, ...state.data };
       return fetch(endpoint, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
         .then((r) => r.ok).catch(() => false);
     };
@@ -119,7 +120,6 @@ const steps = [
       const url = new URL(slot.dataset.src!);
       url.searchParams.set('embed_domain', location.hostname);
       url.searchParams.set('embed_type', 'Inline');
-      url.searchParams.set('hide_gdpr_banner', '1');
       if (state.data.first_name) url.searchParams.set('name', state.data.first_name);
       if (state.data.email) url.searchParams.set('email', state.data.email);
       const frame = document.createElement('iframe');
@@ -158,7 +158,6 @@ const steps = [
         store();
         s.classList.add('picked');
         s.querySelector<HTMLInputElement>('.ls-field input')?.focus();
-        if (state.data.email) send('partial'); // update the saved lead once we know who it is
       }));
     });
 
@@ -185,8 +184,8 @@ const steps = [
         btn.disabled = true;
         const ok = await send('complete');
         btn.disabled = false;
-        // Not connected yet but a booking page exists: still let them book, just don't claim we got the answers.
-        const bookAnyway = !endpoint && !!box.dataset.booking;
+        // If sending fails but a booking page exists: still let them book, just don't claim we got the answers.
+        const bookAnyway = !!box.dataset.booking;
         const sentLine = box.querySelector<HTMLElement>('.ls-sent');
         if (sentLine) sentLine.hidden = !ok;
         if (!ok && !bookAnyway) {
@@ -197,9 +196,9 @@ const steps = [
         state.step = steps.length;
         try { sessionStorage.removeItem(KEY); } catch {}
       } else {
+        if (state.step === 0) send('partial');
         state.step += 1;
         store();
-        send('partial');
       }
       personalise();
       show(state.step);

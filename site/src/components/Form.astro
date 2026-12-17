@@ -3,6 +3,7 @@ import { CTA, FORM_ENDPOINT } from '../config';
 const { idPrefix = 'cta' } = Astro.props;
 ---
 <form class="lead" method="post" action={FORM_ENDPOINT || undefined} data-connected={FORM_ENDPOINT ? 'yes' : 'no'}>
+  <input type="hidden" name="_subject" value="Manuflow website: new message" />
   <label for={`${idPrefix}-email`}>Work email
     <input id={`${idPrefix}-email`} type="email" name="email" autocomplete="email" required />
   </label>
@@ -15,10 +16,6 @@ const { idPrefix = 'cta' } = Astro.props;
 </form>
 
 <script>
-  document.querySelectorAll<HTMLFormElement>('form.lead[data-connected="no"]').forEach((form) => {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      form.querySelector('.form-status')!.textContent = 'This form is not connected yet, so nothing was sent.';
-    });
-  });
+  import { sendInPlace } from '../lib/send-form';
+  document.querySelectorAll<HTMLFormElement>('form.lead').forEach((form) => sendInPlace(form, "Thanks, we've got your message. We'll reply by email."));
 </script>
