@@ -1,11 +1,12 @@
 ---
-/** Flight-path timeline. Items are [title, text?]. */
-const { items, label } = Astro.props as { items: [string, string?][]; label?: string };
+/** Flight-path timeline. Items are [title, text?, how long it takes?]. */
+const { items, label } = Astro.props as { items: [string, string?, string?][]; label?: string };
 ---
 <ol class:list={['path', { steps: items.some(([, t]) => t) }]} aria-label={label} style={`--n:${items.length}`}>
-  {items.map(([title, text], i) => (
+  {items.map(([title, text, time], i) => (
     <li style={`--i:${i}`}>
       <strong>{title}</strong>
+      {time && <span class="path-time">{time}</span>}
       {text && <p>{text}</p>}
     </li>
   ))}
