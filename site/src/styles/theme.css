@@ -246,3 +246,30 @@ body { background: var(--page); }
 /* blog page: posts start right under the intro text */
 .hero.compact:has(+ .posts-first) { padding-bottom: 12px; }
 .posts-first { padding-top: 20px; }
+
+/* "Meet our team" page (/about) */
+.eyebrow, .hero-center .hero-copy > p.eyebrow:not(.display, .actions), .team .eyebrow { color: var(--accent); font-size: .82rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.team-hero { border-bottom: 1px solid var(--line); }
+.hero.team-hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); max-width: 20ch; }
+.team-head { text-align: center; margin-bottom: 48px; }
+.team-head h2 { margin-bottom: .25em; }
+.team-head p { margin: 0 auto 8px; }
+.team-grid, .value-grid { list-style: none; padding: 0; margin: 0 auto; display: grid; gap: 20px; }
+.team-grid { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 280px)); justify-content: center; }
+.team-card { align-items: center; text-align: center; padding: 32px 24px 28px; border-radius: 22px; scroll-margin-top: 110px; }
+.team-photo { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 4px solid #d6e1ff; margin-bottom: 22px; display: grid; place-items: center; background: var(--soft); color: var(--accent); font-size: 3rem; font-weight: 800; }
+.team-card h3 { margin: 0 0 4px; }
+.team-card .team-role { margin: 0; color: var(--accent); font-weight: 700; font-size: .95rem; }
+.team-card .team-bio { margin: 14px 0 0; font-size: .95rem; }
+.team-link { margin-top: 18px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: .9rem; font-weight: 600; text-decoration: none; }
+.team-story { padding-top: 0; }
+.story-card, .value-grid, .team-follow { max-width: 840px; margin-inline: auto; }
+.story-card { padding: clamp(28px, 5vw, 48px); border-radius: 22px; }
+.story-card p:last-child { margin-bottom: 0; }
+.story-card .story-point { color: var(--ink); font-size: 1.15rem; font-weight: 600; }
+.value-grid { margin-top: 56px; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
+.value-grid .card { padding: 28px; border-radius: 22px; }
+.value-grid h3 { font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; }
+.value-grid p { margin: 0; font-size: .98rem; }
+.team-follow { margin-top: 56px; }
+.team-follow .card { display: inline-flex; padding: 20px 28px; color: var(--ink); text-decoration: none; }

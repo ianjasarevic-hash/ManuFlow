@@ -1,101 +1,74 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import Marker from '../components/Marker.astro';
-import Founder from '../components/Founder.astro';
-import ContactBlock from '../components/ContactBlock.astro';
-import Band from '../components/Band.astro';
-import { FOUNDER, SHOW_MARKERS } from '../config';
+import { FOUNDER, FOUNDERS, SAME_AS } from '../config';
 
 const path = '/about';
-const title = 'About Manuflow: AI Agents Built for Travel Agencies';
-const description = 'About Manuflow: we build custom AI agents that take flight sourcing, price filtering and booking off travel advisors to save 10+ hours/week. Say hello.';
+const title = 'Meet Our Team | Manuflow, AI Agents for Travel Agencies';
+const description = 'Meet the team behind Manuflow. We build custom AI agents that take flight sourcing, price filtering and booking prep off travel advisors. Say hello.';
 const base = Astro.site!.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
+const assets = import.meta.env.BASE_URL.replace(/\/$/, '');
+const initials = (name: string) => name.split(' ').map((w) => w[0]).join('').slice(0, 2);
+const linkedin = SAME_AS.find((u) => u.includes('linkedin.com'));
 const schema = [{
   '@type': 'AboutPage', url: base + path, name: title, isPartOf: { '@id': `${base}/#website` },
   about: { '@id': `${base}/#organization` }, ...(FOUNDER.name && { mainEntity: { '@id': `${base}/about#${FOUNDER.id}` } }),
 }];
+const values = [
+  ['Our mission', 'To take the repeat work off travel agency teams, so the people on them spend their time selling instead of searching.'],
+  ['Our vision', 'Agents handle the steps that follow rules. Advisors keep the parts that need a person: reading what a client really wants and recommending the right trip.'],
+  ['Our approach', 'Each project starts from your real requests and works with the tools you already use. A person on your team approves every booking.'],
+];
 ---
-<Base title={title} description={description} path={path} schema={schema} crumbs={[{ name: 'About', path }]}>
-  <Hero h1="About Manuflow" crumb="About">
-    <p>We build custom AI agents for travel agencies, so the people on your team spend their time selling instead of searching.</p>
-  </Hero>
-
-  <section class="section">
-    <div class="wrap two">
-      <h2>Who we are</h2>
-      <div>
-        <p>Manuflow is a small AI automation agency based in Slovenia. We build custom AI agents that source flights, filter fares by budget, size groups and prepare bookings for travel agencies anywhere in the world, from Slovenia and Croatia to the rest of Europe and beyond.</p>
-        <p>We are not a software platform and we do not sell seats. Each project starts from one agency's real requests and ends with agents that agency owns. That keeps us small on purpose: the people who scope your agents are the people who build them and look after them after launch.</p>
-      </div>
-    </div>
-  </section>
-
-  {(FOUNDER.name || SHOW_MARKERS) && (
-  <section class="section soft" id="founders">
-    <div class="wrap two">
-      <h2>Who runs Manuflow</h2>
-      <div>
-        <Founder />
-      </div>
-    </div>
-  </section>
-  )}
-
-  <section class="section">
-    <div class="wrap two">
-      <h2>Why we only build for travel agencies</h2>
-      <div>
-        <p>Travel agency work repeats in a way few desk jobs do: the same searches, the same price checks and the same passenger counts, request after request. A client writes "somewhere warm in March, under €900 each", and an advisor opens several search tools, copies the dates into each one, sorts the results and checks who fits on which flight.</p>
-        <p>Those steps follow rules, and rules are what AI agents handle well. The parts that do not follow rules, such as reading what a client really wants, recommending the right trip and handling a cancelled flight, stay with your advisors.</p>
-        <p>Working in one industry also means we spend your consultation on your agency, not on learning how travel works. Group fares, split passenger types, supplier markups and approval rules are familiar ground before the first call.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section soft">
-    <div class="wrap two">
-      <h2>What we build</h2>
-      <div>
-        <ul class="checks">
-          <li><strong>Flight and destination sourcing agents</strong> that turn a client email into searches across your sources.</li>
-          <li><strong>Price-range filtering agents</strong> that apply the budget and your agency rules before anyone reviews a result.</li>
-          <li><strong>Group and passenger sizing agents</strong> that check counts, child fares and seat availability for the whole party.</li>
-          <li><strong>Booking workflow agents</strong> that prepare the booking and route it to a person for approval.</li>
-        </ul>
-        <p>Every build is scoped to give your team back at least 10 hours a week. <Marker>measured hours/week</Marker></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
+<Base title={title} description={description} path={path} schema={schema} crumbs={[{ name: 'Meet our team', path }]}>
+  <section class="hero compact hero-center team-hero">
     <div class="wrap">
-      <h2>How we work</h2>
-      <ul class="cards">
-        <li class="card"><div class="card-body"><h3>Profit share, not hourly fees</h3><p>We are paid through a profit share agreed in your contract.</p></div></li>
-        <li class="card"><div class="card-body"><h3>3-month payback guarantee</h3><p>If the agent hasn't paid for itself within 3 months, you get all your money back and keep the agent.</p></div></li>
-        <li class="card"><div class="card-body"><h3>You own what we build</h3><p>Once the final invoice is paid, 100% of the code and configuration are yours, and you keep them even if the guarantee refunds you.</p></div></li>
-        <li class="card"><div class="card-body"><h3>Weekly demos</h3><p>Builds take 2-4 weeks from an approved spec, with a working demo every week. Minor changes are included for 10 days after launch.</p></div></li>
-      </ul>
-      <p>See <a href="/services/ai-agent-development">how we build custom AI agents</a>, step by step.</p>
-    </div>
-  </section>
-
-  <section class="section soft">
-    <div class="wrap two">
-      <h2>What we will not do</h2>
-      <div>
-        <ul class="checks">
-          <li><strong>Pay or ticket without a person.</strong> Agents stop before payment and ticketing, and someone on your team approves every booking.</li>
-          <li><strong>Lock you in.</strong> You own the code, so nothing switches off if you stop working with us.</li>
-          <li><strong>Replace your tools.</strong> Agents work with the booking tools, inbox and spreadsheets you already use.</li>
-        </ul>
-        <ContactBlock />
+      <div class="hero-copy">
+        <p class="eyebrow">About us</p>
+        <h1>Custom AI agents, built only for travel agencies</h1>
+        <p>We build custom AI agents for travel agencies, so the people on your team spend their time selling instead of searching.</p>
       </div>
     </div>
   </section>
 
-  <Band title="Say hello.">
-    <p>Tell us about one task your advisors repeat, or <a style="color:#fff" href="/#enquiry">request a free consultation</a> to map it together.</p>
-  </Band>
+  <section class="section team" id="founders">
+    <div class="wrap">
+      <div class="team-head">
+        <h2>Meet our team</h2>
+        <p>The people behind Manuflow.</p>
+        <p class="eyebrow">Based in Slovenia</p>
+      </div>
+      <ul class="team-grid">
+        {FOUNDERS.map((p) => (
+          <li class="card team-card" id={p.id}>
+            {p.photo
+              ? <img class="team-photo" src={assets + p.photo} alt={`${p.name}, ${p.role} of Manuflow`} width="160" height="160" />
+              : <span class="team-photo" aria-hidden="true">{initials(p.name)}</span>}
+            <h3>{p.name}</h3>
+            <p class="team-role">{p.role}</p>
+            {p.bio && <p class="team-bio">{p.bio}</p>}
+            {p.profile && <a class="team-link" href={p.profile} rel="me" aria-label={`${p.name} on LinkedIn`}>LinkedIn</a>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section team-story">
+    <div class="wrap">
+      <div class="card story-card">
+        <p>Travel agency work repeats in a way few desk jobs do: the same searches, the same price checks and the same passenger counts, request after request.</p>
+        <p>Those steps follow rules, and rules are what AI agents handle well. So we only build for travel agencies, and the people who scope your agents are the people who build them and look after them after launch.</p>
+        <p class="story-point">We are not a software platform and we do not sell seats. Each project ends with agents your agency owns.</p>
+      </div>
+      <ul class="value-grid">
+        {values.map(([name, text]) => <li class="card"><h3>{name}</h3><p>{text}</p></li>)}
+      </ul>
+      {linkedin && (
+        <div class="team-follow">
+          <h2>Follow us on LinkedIn</h2>
+          <a class="card" href={linkedin} rel="me"><strong>LinkedIn</strong> Manuflow</a>
+        </div>
+      )}
+    </div>
+  </section>
 </Base>

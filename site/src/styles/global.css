@@ -46,7 +46,7 @@ img { max-width: 100%; height: auto; display: block; }
 .nav-mobile nav { position: absolute; left: 0; right: 0; top: 76px; background: var(--deep); padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 20px 30px rgb(10 23 71 / .25); }
 .nav-mobile nav a { color: #fff; text-decoration: none; padding: 12px 0; font-weight: 600; }
 .nav-mobile nav .btn { text-align: center; padding: 14px; }
-@media (max-width: 920px) { .nav-desktop, .nav-cta { display: none; } .nav-mobile { display: block; } }
+@media (max-width: 1060px) { .nav-desktop, .nav-cta { display: none; } .nav-mobile { display: block; } }
 
 /* hero */
 .hero { color: #fff; padding: 56px 0 72px; position: relative; overflow: hidden; background: var(--deep); }
