@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import LeadSteps from '../components/LeadSteps.astro';
 import Path from '../components/Path.astro';
-import HoursMath from '../components/HoursMath.astro';
+import Table from '../components/Table.astro';
 import Founder from '../components/Founder.astro';
 import Faq from '../components/Faq.astro';
 import Marker from '../components/Marker.astro';
@@ -65,9 +65,21 @@ const schema = [
 
   <section class="section soft">
     <div class="wrap">
-      <h2 class="statement">10+ hours a week, the target for every build.</h2>
-      <HoursMath />
-      <p style="text-align:center;max-width:none"><a class="btn-outline" href="/tools/travel-booking-roi-calculator">Agent ROI calculator</a></p>
+      <p class="statement">10+ hours a week, the target for every build. <Marker>measured client hours saved</Marker></p>
+      <h2>Where do the 10+ hours a week come from?</h2>
+      <p class="answer">The 10+ hours a week come from small, repeated tasks multiplied by volume. Example math: an agency handling 40 quote requests a week that saves 15 minutes on each one gets back 600 minutes, which is 10 hours, every week. <Marker>real volume and minutes saved</Marker></p>
+      <Table
+        caption="Minutes saved per workflow at 40 requests a week"
+        head={['Workflow', 'Minutes per request today', 'Minutes with an agent', 'Saved per week (at 40 requests)']}
+        rows={[
+          ['Flight and destination sourcing', '', '', ''],
+          ['Price-range filtering', '', '', ''],
+          ['Group and passenger sizing', '', '', ''],
+          ['Booking prep', '', '', ''],
+          ['Total', ' ', ' ', 'Target: 600+ minutes (10+ hours)'],
+        ]}
+      />
+      <p>Your numbers will differ. The <a href="/tools/travel-booking-roi-calculator">travel booking ROI calculator</a> runs the same math on your own volume.</p>
     </div>
   </section>
 
@@ -75,10 +87,10 @@ const schema = [
     <div class="wrap">
       <h2>How a Manuflow project works</h2>
       <Path items={[
-        ['Consultation', 'A free 15-minute call to map your booking workflow and find the tasks worth automating.', '1 day'],
+        ['Consultation', 'A free 15-minute call to map your booking workflow and find the tasks worth automating.'],
         ['Spec', 'A short written plan: what each agent does, which tools it connects to, and the hours it should save.'],
-        ['Build', 'We build and test the agents on your real request types.', '14-28 days'],
-        ['Handover', 'Your team learns the agents. Minor changes are included for 10 days; after that, fixes and rework are a monthly fee.', '10 days of minor changes'],
+        ['Build', 'We build and test the agents on your real request types.'],
+        ['Handover', 'Your team learns the agents. Minor changes are included for 30 days; after that, fixes and rework are a monthly fee.'],
       ]} />
       <div class="guarantee">
         <h3>No payback, money back.</h3>
@@ -86,6 +98,16 @@ const schema = [
       </div>
       <p>Details on each step are on the <a href="/services/ai-agent-development">custom AI agent development</a> page.</p>
       <Marker type="ASSET NEEDED" block>end-to-end workflow diagram</Marker>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap two">
+      <h2>Should you build custom AI agents or buy travel software?</h2>
+      <div>
+        <p class="answer">Buy off-the-shelf travel software if your workflow matches the product. Build custom AI agents if your agency has its own sourcing, pricing or group rules: they follow your process, you own 100% of the code once the final invoice is paid, and a 3-month payback guarantee covers the risk.</p>
+        <p>See the full <a href="/services/ai-agent-development#compare">custom AI agents vs. off-the-shelf software comparison</a>, or read our <PostLink slug="best-travel-agency-software">best travel agency software guide</PostLink> on when to buy and when to build.</p>
+      </div>
     </div>
   </section>
 
@@ -114,7 +136,7 @@ const schema = [
   </section>
 
   {(SHOW_MARKERS || FOUNDER.name) && (
-  <section class="section">
+  <section class="section soft">
     <div class="wrap two">
       {SHOW_MARKERS && (
       <div>
@@ -132,13 +154,6 @@ const schema = [
   </section>
   )}
 
-  <section class="section soft">
-    <div class="wrap">
-      <h2>FAQ</h2>
-      <Faq items={faq} />
-    </div>
-  </section>
-
   <section class="section">
     <div class="wrap two">
       <h2>What does an AI automation agency do for travel agencies?</h2>
@@ -150,12 +165,9 @@ const schema = [
   </section>
 
   <section class="section soft">
-    <div class="wrap two">
-      <h2>Should you build custom AI agents or buy travel software?</h2>
-      <div>
-        <p class="answer">Buy off-the-shelf travel software if your workflow matches the product. Build custom AI agents if your agency has its own sourcing, pricing or group rules: they follow your process, you own 100% of the code once the final invoice is paid, and a 3-month payback guarantee covers the risk.</p>
-        <p>See the full <a href="/services/ai-agent-development#compare">custom AI agents vs. off-the-shelf software comparison</a>, or read our <PostLink slug="best-travel-agency-software">best travel agency software guide</PostLink> on when to buy and when to build.</p>
-      </div>
+    <div class="wrap">
+      <h2>FAQ</h2>
+      <Faq items={faq} />
     </div>
   </section>
 
