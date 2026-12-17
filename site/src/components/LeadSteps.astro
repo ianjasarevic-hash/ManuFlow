@@ -64,7 +64,6 @@ const steps = [
         <>
           <p class="ls-q">Thanks<span class="ls-name"></span>. Now pick a time for your free call.</p>
           <p>Choose a slot that suits you in our calendar. <span class="ls-sent">We've also got your answers, so we'll come prepared.</span></p>
-          <div class="ls-cal" data-src={CALENDLY_URL}></div>
           <a class="btn ls-book" href={CALENDLY_URL} target="_blank" rel="noopener">Pick a time for your call →</a>
         </>
       ) : (
@@ -74,6 +73,7 @@ const steps = [
         </>
       )}
     </div>
+    {CALENDLY_URL && <div class="ls-cal" data-src={CALENDLY_URL} inert><p class="ls-cal-wait">Loading the calendar…</p></div>}
   </form>
   <a class="btn-outline ls-skip" href="/book-audit">Contact us without the questions</a>
   <p class="ls-note">We'll use your details to respond to this enquiry. No automated calls or mailing list. <a href="/privacy">Privacy policy</a></p>
@@ -111,30 +111,41 @@ const steps = [
       box.querySelector('.ls-name')!.textContent = name ? `, ${name}` : '';
     };
 
-    // Put the booking calendar right in the box. Loaded only once the visitor reaches
-    // this step, so Calendly is not contacted before then. Name and email are prefilled.
-    // The link button is the fallback when JavaScript is off; CSS hides it once the calendar is in.
-    const showCalendar = () => {
+    // The booking calendar, right in the box. Calendly takes a few seconds to start, so it
+    // is loaded out of sight when the last question opens and is ready once that is answered.
+    // Name and email are prefilled. The link button is the fallback when JavaScript is off.
+    const loadCalendar = () => {
       const slot = box.querySelector<HTMLElement>('.ls-cal');
-      if (!slot || slot.firstChild) return;
+      if (!slot) return;
       const url = new URL(slot.dataset.src!);
       url.searchParams.set('embed_domain', location.hostname);
       url.searchParams.set('embed_type', 'Inline');
+      url.searchParams.set('hide_event_type_details', '1'); // straight to the days
       if (state.data.first_name) url.searchParams.set('name', state.data.first_name);
       if (state.data.email) url.searchParams.set('email', state.data.email);
+      const src = url.toString();
+      const old = slot.querySelector('iframe');
+      if (old?.src === src) return;
+      old?.remove(); // name or email was changed
       const frame = document.createElement('iframe');
-      frame.src = url.toString();
       frame.title = 'Pick a time for your free call';
-      frame.loading = 'lazy';
+      // Calendly reports when the days are on screen; the timer is a safety net for the "Loading" line.
+      const ready = () => slot.classList.add('loaded');
+      window.addEventListener('message', (e) => {
+        if (e.source === frame.contentWindow && e.data?.event === 'calendly.event_type_viewed') ready();
+      });
+      setTimeout(ready, 12000);
+      slot.classList.remove('loaded');
+      frame.src = src;
       slot.appendChild(frame);
       box.classList.add('has-cal');
     };
-
     const show = (i: number, focus = true) => {
       steps.forEach((s, j) => { s.hidden = j !== i; });
       dots.forEach((d, j) => d.classList.toggle('on', j <= i));
       done.hidden = i < steps.length;
-      if (i >= steps.length) { box.classList.add('is-done'); showCalendar(); if (focus) done.focus(); return; }
+      if (i >= steps.length) { box.classList.add('is-done'); loadCalendar(); box.querySelector('.ls-cal')?.removeAttribute('inert'); if (focus) done.focus(); return; }
+      if (i === steps.length - 1) loadCalendar();
       const s = steps[i];
       const picked = !!s.querySelector('input[type=radio]:checked');
       s.classList.toggle('picked', picked);
@@ -181,14 +192,15 @@ const steps = [
       const last = state.step === steps.length - 1;
       if (last) {
         const btn = s.querySelector<HTMLButtonElement>('button')!;
-        btn.disabled = true;
-        const ok = await send('complete');
-        btn.disabled = false;
-        // If sending fails but a booking page exists: still let them book, just don't claim we got the answers.
-        const bookAnyway = !!box.dataset.booking;
+        // With a booking page, show it at once and only say we got the answers when the send succeeds.
         const sentLine = box.querySelector<HTMLElement>('.ls-sent');
-        if (sentLine) sentLine.hidden = !ok;
-        if (!ok && !bookAnyway) {
+        if (sentLine) sentLine.hidden = true;
+        btn.disabled = true;
+        const sending = send('complete');
+        if (box.dataset.booking) sending.then((sent) => { if (sentLine) sentLine.hidden = !sent; });
+        const ok = box.dataset.booking ? true : await sending;
+        btn.disabled = false;
+        if (!ok) {
           err.textContent = endpoint ? 'Something went wrong sending this. Please try again.' : 'This form is not connected yet, so nothing was sent.';
           store();
           return;
