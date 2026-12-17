@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import Photo from '../components/Photo.astro';
 import Marker from '../components/Marker.astro';
 import Founder from '../components/Founder.astro';
 import ContactBlock from '../components/ContactBlock.astro';
@@ -20,7 +19,6 @@ const schema = [{
 <Base title={title} description={description} path={path} schema={schema} crumbs={[{ name: 'About', path }]}>
   <Hero h1="About Manuflow" crumb="About">
     <p>We build custom AI agents for travel agencies, so the people on your team spend their time selling instead of searching.</p>
-    <Photo slot="side" name="coast" alt="Old walled town on a sunny Adriatic coast" eager />
   </Hero>
 
   <section class="section">
