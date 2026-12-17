@@ -243,3 +243,6 @@ body { background: var(--page); }
 .has-cal .ls-book { display: none; }
 @media (max-width: 640px) { .ls-cal iframe { height: 1000px; } }
 .path-time { display: table; margin-top: 10px; padding: 4px 12px; border-radius: 999px; background: var(--soft); color: var(--accent); font-weight: 700; font-size: .9rem; }
+/* blog page: posts start right under the intro text */
+.hero.compact:has(+ .posts-first) { padding-bottom: 12px; }
+.posts-first { padding-top: 20px; }

@@ -12,12 +12,12 @@ const base = Astro.site!.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
 const schema = [{ '@type': 'CollectionPage', url: base + path, name: title, isPartOf: { '@id': `${base}/#website` } }];
 ---
 <Base title={title} description={description} path={path} schema={schema} crumbs={[{ name: 'Blog', path }]}>
-  <Hero h1="Manuflow Blog" crumb="Blog" compact>
+  <Hero h1="Manuflow Blog" crumb="Blog" cta={false} compact>
     <p>Guides on travel agency software, booking automation and custom AI agents for travel agencies.</p>
   </Hero>
 
-  {(['Comparisons', 'Guides'] as const).map((category) => (
-    <section class="section">
+  {(['Comparisons', 'Guides'] as const).map((category, i) => (
+    <section class:list={['section', { 'posts-first': i === 0 }]}>
       <div class="wrap">
         <h2>{category}</h2>
         <ul class="posts">
