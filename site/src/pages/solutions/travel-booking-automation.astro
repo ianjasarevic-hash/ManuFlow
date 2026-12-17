@@ -1,15 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
-import Panel from '../../components/Panel.astro';
-import Path from '../../components/Path.astro';
-import Photo from '../../components/Photo.astro';
-import Table from '../../components/Table.astro';
+import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
-import Marker from '../../components/Marker.astro';
-import PostLink from '../../components/PostLink.astro';
-import Band from '../../components/Band.astro';
-import { SHOW_MARKERS } from '../../config';
+import { CTA } from '../../config';
 import { faqSchema, type QA } from '../../lib/faq';
 
 const path = '/solutions/travel-booking-automation';
@@ -20,7 +14,8 @@ const base = Astro.site!.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
 const faq: QA[] = [
   { q: 'What is the best booking software for travel agents?', a: 'The best booking software for travel agents is the one that fits how the agency already sells. Off-the-shelf platforms suit standard workflows. Agencies with their own suppliers, pricing rules or group business often get more from custom AI agents built around their process, like Manuflow\'s.' },
   { q: 'Can AI book flights automatically?', a: 'AI can prepare flight bookings automatically: searching, filtering, choosing seats and filling in passenger details. Manuflow agents always stop before payment and ticketing, so a person on your team approves every booking. Your agency decides which earlier steps, like sending shortlists, run without review.' },
-  { q: 'Does Manuflow work for B2B and group bookings?', a: 'Manuflow\'s travel booking agents work for B2B and group bookings. They handle passenger counts, fare-class splits and per-person budgets for groups of 10 or more, and follow your agency\'s rules for corporate or partner clients.', link: ['See the group booking section for a 24-passenger example', '#group-bookings'] },
+  { q: 'Does Manuflow work for B2B and group bookings?', a: 'Manuflow\'s travel booking agents work for B2B and group bookings. They handle passenger counts, fare-class splits and per-person budgets for groups of 10 or more, and follow your agency\'s rules for corporate or partner clients.', link: ['See the group bookings workflow', '#group-bookings'] },
+  { q: 'Which tools do the agents connect to?', a: 'The agents connect to what your agency already runs on: a GDS such as Amadeus, Sabre or Travelport, airline NDC connections, flight search APIs, supplier portals, booking tools and inboxes. There is no fixed list. The consultation maps your setup, and the spec names each connection before the build starts.' },
   { q: 'How is Manuflow different from an online booking engine?', a: 'An online booking engine lets travelers search and book for themselves on your website. Manuflow\'s booking agents work behind the scenes for your advisors instead: they handle sourcing, price filtering, group sizing and booking prep, so your team can quote and book faster.' },
   { q: 'How much time does travel booking automation save?', a: 'Travel booking automation time savings depend on request volume and how long each step takes today. The Manuflow target is 10+ hours weekly; one example is cutting 15 minutes from each of 40 weekly quotes.', marker: 'measured client result', link: ['Enter your own numbers in the travel booking ROI calculator', '/tools/travel-booking-roi-calculator'] },
 ];
@@ -30,151 +25,78 @@ const schema = [
   { '@type': 'Service', serviceType: 'Travel booking automation', name: 'Custom travel booking software', description, provider: { '@id': `${base}/#organization` }, areaServed: 'Worldwide', audience: { '@type': 'BusinessAudience', audienceType: 'Travel agencies' } },
   faqSchema(faq),
 ];
+
+/** Each card shows the short version; `steps` stays hidden until "View details" is opened. */
+const workflows = [
+  {
+    icon: 'mail', title: 'Customer enquiries and offers',
+    text: 'Turn emails and website requests into organised trip briefs and offers.',
+    points: ['Trip brief from any message', 'Follow-up for missing details', 'Offer ready for review'],
+    steps: ['Reads the email or website request and fills in a trip brief.', 'Asks the customer for anything that is missing.', 'Researches suitable options.', 'Prepares an offer for your advisor to review.'],
+  },
+  {
+    icon: 'calendar', title: 'Changes and cancellations',
+    text: 'Get every date change or cancellation ready to handle.',
+    points: ['Booking details gathered', 'Supplier rules checked', 'Customer reply prepared'],
+    steps: ['Picks up the date change or cancellation.', 'Gathers the booking details.', 'Checks the relevant supplier rules.', 'Prepares the next steps and the customer reply.'],
+  },
+  {
+    icon: 'plane', title: 'Flight and destination sourcing',
+    text: 'Turn a vague request into a shortlist instead of 40 open tabs.',
+    points: ['Searches the sources you connect', 'Compares routes', 'Checks nearby airports'],
+    steps: ['Pulls dates, origin, passenger mix and destination ideas from an email or form.', 'Searches each source you connect.', 'Compares routes and nearby airports.', 'Returns a ranked shortlist for an advisor to check.'],
+  },
+  {
+    icon: 'filter', title: 'Price-range filtering',
+    text: 'Only options that fit the budget and your rules reach an advisor.',
+    points: ['Budget per person', 'Preferred carriers and layovers', 'Baggage included'],
+    steps: ["Checks every result against the client's budget per person.", 'Applies your rules: preferred carriers, maximum layovers, minimum connection times and baggage.', 'Drops options that fail before an advisor sees them.'],
+  },
+  {
+    id: 'group-bookings', icon: 'users', title: 'Group bookings',
+    text: 'Passenger counts, fares and budget checked together.',
+    points: ['Mixed passenger types', 'Split fares', 'Total and per-person cost'],
+    steps: ['Checks passenger count, fare classes and per-person budget together.', 'Compares a group fare request with splitting travellers across available fares.', 'Shows total and per-person cost.', 'Drafts a rooming list for the hotel.'],
+  },
+  {
+    icon: 'check', title: 'Booking preparation',
+    text: 'The booking is filled in and waiting for your approval.',
+    points: ['Passenger details filled in', 'Confirmation drafted', 'Nothing paid without a person'],
+    steps: ['The client picks an option.', 'The agent prepares the booking with passenger details.', 'It drafts the confirmation for review.', 'A person on your team approves before payment and ticketing.'],
+  },
+];
 ---
-<Base title={title} description={description} path={path} schema={schema} crumbs={[{ name: 'Travel Booking Automation', path }]}>
-  <Hero h1="Custom Travel Booking Software That Finds, Filters and Prepares Flight Bookings" crumb="Travel Booking Automation">
-    <p>This is travel agent booking software you don't have to adapt to. Manuflow builds it as custom AI agents that run your search, price-filtering, group-sizing and booking steps the way your agency already does them. Target: 10+ hours a week back for your team. <Marker>measured hours/week</Marker></p>
-    <a slot="secondary" href="/tools/travel-booking-roi-calculator">Calculate your weekly time savings</a>
-    <Panel slot="side" request="24 passengers, Ljubljana to Barcelona" meta="24 people" />
+<Base title={title} description={description} path={path} schema={schema} crumbs={[{ name: 'Workflows', path }]}>
+  <Hero h1="Custom travel booking software" display="Workflows" center compact cta={false}>
+    <p>AI agents for the work your travel agency repeats every day.</p>
   </Hero>
 
-  <section class="section">
-    <div class="wrap two">
-      <h2>What is travel agent booking software?</h2>
-      <div>
-        <p class="answer">Travel agent booking software helps advisors search, price and book trips for their clients. Manuflow builds it as custom AI agents: the agents run the flight search, filtering and booking steps themselves, then hand advisors a finished result to check. The goal is 10+ hours saved weekly. <Marker>hours/week</Marker></p>
-        <p>Most travel agency booking software is a platform: one search screen, one booking engine, the same for every agency. That works if your process matches theirs. Agencies with their own suppliers, markups or group business often end up working around the platform. A custom build skips that problem: the software follows your process.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section soft">
+  <section class="section wf-section">
     <div class="wrap">
-      <h2>How does AI travel booking software find and filter flights?</h2>
-      <p class="answer">AI travel booking software finds and filters flights in four moves: it reads the client's request, queries your flight sources, applies the budget and your agency rules, and returns a ranked shortlist. An advisor then checks the shortlist and sends it, instead of building it by hand.</p>
-      <ul class="cards">
-        <li class="card"><div class="card-body"><h3>Flight and destination sourcing</h3><p>The agent pulls dates, origin, passenger mix and destination ideas from an email or form, even vague ones like "anywhere sunny, first week of April." It then searches each source you connect and compares routes and nearby airports.</p></div></li>
-        <li class="card"><div class="card-body"><h3>Price-range filtering</h3><p>Every result is checked against the client's budget per person and your own rules: preferred carriers, maximum layovers, minimum connection times, baggage included. Options that fail are dropped before an advisor sees them.</p></div></li>
-        <li class="card"><div class="card-body"><h3>Booking and confirmation</h3><p>When the client picks an option, the agent prepares the booking with passenger details and drafts the confirmation for review. Payment and ticketing always wait for a person on your team to approve them. These are the same <a href="/services/ai-agent-development">custom AI agents built for your agency</a> that we scope in every project.</p></div></li>
+      <h2 class="sr-only">What we automate</h2>
+      <ul class="wf-grid">
+        {workflows.map((w) => (
+          <li class="card wf-card" id={w.id}>
+            <span class="icon-tile"><Icon name={w.icon} /></span>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+            <ul class="wf-points">{w.points.map((p) => <li>{p}</li>)}</ul>
+            <details>
+              <summary><span class="more">View details</span><span class="less">Hide details</span><span class="sr-only">: {w.title}</span></summary>
+              <ol>{w.steps.map((s) => <li>{s}</li>)}</ol>
+            </details>
+          </li>
+        ))}
       </ul>
-    </div>
-  </section>
 
-  <section class="section">
-    <div class="wrap">
-      <h2 id="group-bookings">How does travel booking software handle group bookings?</h2>
-      <p class="answer">Group bookings are handled by checking passenger count, fare classes and per-person budget together. For a 24-passenger group, the agent compares a group fare request with splitting travelers across available fares, then shows total and per-person cost, so advisors stop rebuilding the math by hand.</p>
-      <p>Most airlines treat 10 or more passengers on one booking as a group, which changes how fares and seat holds work. That is where advisors lose the most time: availability changes while they work, and one wrong count breaks the quote.</p>
-      <Photo class="wide" name="tour-group" alt="Large tour group with suitcases at airport check-in" />
-      <div class="two">
+      <div class="card wf-custom">
         <div>
-          <h3>Worked example: 24 passengers, split fares, rooming list</h3>
-          <p><em>Illustrative example.</em> A school choir of 24 (20 students, 4 chaperones) needs flights from Ljubljana to Barcelona under €300 per person.</p>
-          <ol>
-            <li>The agent checks group fare availability and current fares on several flights. <Marker>number of flights</Marker></li>
-            <li>It finds that no single fare class can seat all 24 within budget, so it builds a split. <Marker>example split and prices</Marker></li>
-            <li>It produces the per-person and total cost, plus a draft rooming list for the hotel.</li>
-          </ol>
-          <Marker>time to quote this group manually vs. with the agent</Marker>
+          <span class="icon-tile"><Icon name="message" /></span>
+          <h2>Something else?</h2>
+          <p>We build custom agents around the tools and rules your agency already has.</p>
         </div>
-        <div>
-          {SHOW_MARKERS && <h3>Passenger count → fare classes → seat holds</h3>}
-          <Marker type="ASSET NEEDED" block>group-matching diagram</Marker>
-          <p>Comparing tools for groups? See the <PostLink slug="best-group-travel-booking-software">best group travel booking software compared</PostLink>.</p>
-        </div>
+        <a class="btn" href="/#enquiry">{CTA}</a>
       </div>
-    </div>
-  </section>
-
-  <section class="section soft">
-    <div class="wrap">
-      <h2>Which booking tasks take your team the most time?</h2>
-      <p class="answer">Four tasks take most of the time on almost every request: sourcing flights and destinations, filtering results by price and agency rules, sizing groups and passenger mixes, and preparing the booking and confirmation. Each takes minutes, but multiplied by every weekly request, they add up to the hours automation gives back.</p>
-      {SHOW_MARKERS && <p>Example math, to be replaced with measured data:</p>}
-      <div class="trio">
-        <Photo name="agent-search" alt="Travel agent searching flights on a large monitor" />
-        <Photo name="fare-sorting" alt="Hands sorting fare sheets beside a calculator" />
-        <Photo name="rooming-list" alt="Travel advisor arranging a guest list beside hotel key cards" />
-      </div>
-      <Table
-        caption="Minutes saved per task at 40 requests a week"
-        head={['Task', 'Minutes per request (manual)', 'Minutes per request (agent)', 'Weekly saving at 40 requests']}
-        rows={[
-          ['Sourcing flights and destinations', '', '', ''],
-          ['Filtering by price range and rules', '', '', ''],
-          ['Sizing groups and passenger mixes', '', '', ''],
-          ['Preparing the booking and confirmation', '', '', ''],
-          ['Total', ' ', ' ', 'Target: 600+ minutes (10+ hours)'],
-        ]}
-      />
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap two">
-      <h2>Custom AI agents vs. off-the-shelf booking software</h2>
-      <div>
-        <p>Off-the-shelf booking software gives every agency the same flow. Custom agents follow your own sourcing, pricing, group and approval rules, take 2-4 weeks to build from an approved spec, and are 100% yours once the final invoice is paid.</p>
-        <p>The side-by-side comparison of fit, setup time, cost model and ownership is on the <a href="/services/ai-agent-development#compare">custom AI agent development</a> page.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section soft">
-    <div class="wrap two">
-      <h2>Who is custom travel booking software for?</h2>
-      <div>
-        <p class="answer">Custom travel booking software suits agencies anywhere in the world that quote enough trips each week for repeated search and pricing work to add up. It fits best when you have your own supplier rules, markups or regular group business that standard platforms handle poorly.</p>
-        <p>It is a strong fit if:</p>
-        <ul class="checks">
-          <li>Your advisors rebuild the same searches across several tools for each request.</li>
-          <li>You quote groups, schools, sports teams or corporate travel with mixed passenger types.</li>
-          <li>Your pricing rules live in people's heads or in a spreadsheet, not in your software.</li>
-          <li>You've tried an off-the-shelf platform and ended up working around it.</li>
-        </ul>
-        <p>It is probably not worth it yet if you handle a few requests a week, or if a standard platform already fits your process. In that case, our <PostLink slug="best-travel-agency-software">best travel agency software compared</PostLink> guide is a better first step.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <h2>What do your advisors still do once booking is automated?</h2>
-      <p class="answer">Your advisors keep the client relationship and every decision that matters. They talk to the client, choose what to recommend, approve every booking before payment and ticketing, handle exceptions the agent flags, and set the rules the agents follow. The agents only take over the searching, sorting, counting and form-filling.</p>
-      <Photo class="wide" name="agent-couple" alt="Travel agent talking with a couple across an agency desk" />
-      <p>Automation takes over the repetitive steps, not the client relationship. By default, your team still:</p>
-      <ul class="checks">
-        <li><strong>Talks to the client</strong> and decides what to recommend.</li>
-        <li><strong>Approves every booking</strong> before payment and ticketing.</li>
-        <li><strong>Handles exceptions</strong>: schedule changes, special requests, anything the agent flags as unclear.</li>
-        <li><strong>Sets the rules</strong> the agents follow, and can change them at any time.</li>
-      </ul>
-      <p>The agents do the searching, sorting, counting and form-filling. Your advisors spend that time on selling and service.</p>
-    </div>
-  </section>
-
-  <section class="section soft">
-    <div class="wrap two">
-      <h2>Integrations: GDS, flight APIs and your tools</h2>
-      <div>
-        <p>The agents connect to what your agency already runs on. That avoids a migration and keeps your supplier relationships as they are.</p>
-        <p>Agencies reach airline content in a few ways: through a GDS such as <a href="https://developers.amadeus.com/">Amadeus</a>, <a href="https://developer.sabre.com/">Sabre</a> or <a href="https://developer.travelport.com/">Travelport</a>, through airline <a href="https://www.iata.org/en/programs/airline-distribution/retailing/ndc/">NDC</a> connections (IATA's standard for airline offers and orders), or through flight search APIs and supplier portals. Many agencies use more than one.</p>
-        <p>There is no fixed integration list, because every agency runs on a different mix of GDS access, flight search sources, booking tools and inboxes. The consultation maps yours, and the spec names each connection before the build starts.</p>
-        <p>Building on APIs yourself? Our <PostLink slug="travel-api-integration-guide">travel API integration guide</PostLink> explains how flight search connects to a booking workflow.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <h2>How do you get started with travel booking automation?</h2>
-      <p class="answer">Start with one workflow, not your whole agency. Request a free 15-minute consultation, pick the task that costs your team the most time (usually sourcing and price filtering), and approve a short spec. The agents are then built in 2-4 weeks, with a demo every week and your team approving each booking.</p>
-      <Path items={[
-        ['Request a consultation', '15 minutes to map how requests move through your agency.'],
-        ['Pick the first workflow', 'Usually sourcing and price filtering, where the most hours sit.'],
-        ['Build and launch', 'Agents go live on real requests, with your team approving each booking.'],
-      ]} />
-      <p>Want to try it yourself first? Read <PostLink slug="how-to-automate-travel-booking-process">how to automate your travel booking process</PostLink>.</p>
     </div>
   </section>
 
@@ -184,6 +106,35 @@ const schema = [
       <Faq items={faq} />
     </div>
   </section>
-
-  <Band />
 </Base>
+
+<style>
+  .wf-section { padding-top: 16px; }
+  .wf-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wf-grid:has(details[open]) { align-items: start; }
+  .wf-card { display: flex; flex-direction: column; margin: 0; padding: 28px; border-radius: 24px; scroll-margin-top: 110px; }
+  .wf-card h3 { margin: 20px 0 8px; font-size: 1.25rem; }
+  .wf-card > p { margin: 0 0 18px; color: var(--muted); }
+  .wf-points { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 8px; font-size: .95rem; color: var(--muted); }
+  .wf-points li { position: relative; margin: 0; padding-left: 18px; }
+  .wf-points li::before { content: ''; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: .55; }
+  details { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; width: fit-content; padding: 4px 0; font-weight: 700; color: var(--accent-dark); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; margin-left: 8px; }
+  details[open] summary::after { content: '\2212'; }
+  .less, details[open] .more { display: none; }
+  details[open] .less { display: inline; }
+  ol { margin: 14px 0 0; padding-left: 20px; display: grid; gap: 8px; font-size: .95rem; color: var(--muted); }
+  ol li { margin: 0; }
+  .wf-custom { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 32px; margin-top: 20px; padding: 40px; border-radius: 24px; background: linear-gradient(110deg, #fff 45%, #e6edff); }
+  .wf-custom h2 { margin: 18px 0 8px; font-size: 1.8rem; }
+  .wf-custom p { margin: 0; color: var(--muted); }
+  .wf-custom .btn { flex: none; }
+  @media (max-width: 960px) { .wf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) {
+    .wf-grid { grid-template-columns: minmax(0, 1fr); }
+    .wf-card { padding: 24px; }
+    .wf-custom { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+  }
+</style>
