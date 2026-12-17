@@ -28,7 +28,7 @@ export interface Person {
 /** Founders, shown on the home page and /about and added to the schema. Entries without a name are skipped. */
 export const FOUNDERS: Person[] = [
   { id: 'founder', name: 'Max Žnidaršič', role: 'Founder', photo: '', profile: '', bio: '' },
-  { id: 'co-founder', name: 'Ian Jasarević', role: 'Co-founder', photo: '', profile: '', bio: '' },
+  { id: 'co-founder', name: 'Ian Jašarević', role: 'Co-founder', photo: '', profile: '', bio: '' },
 ].filter((p) => p.name);
 
 /** First founder; kept for existing checks. */
