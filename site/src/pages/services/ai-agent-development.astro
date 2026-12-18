@@ -1,15 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
-import Panel from '../../components/Panel.astro';
-import Path from '../../components/Path.astro';
-import Photo from '../../components/Photo.astro';
-import Table from '../../components/Table.astro';
+import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
-import Marker from '../../components/Marker.astro';
-import PostLink from '../../components/PostLink.astro';
-import Band from '../../components/Band.astro';
-import { SHOW_MARKERS } from '../../config';
+import { CTA } from '../../config';
 import { faqSchema, type QA } from '../../lib/faq';
 
 const path = '/services/ai-agent-development';
@@ -19,8 +13,9 @@ const base = Astro.site!.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const faq: QA[] = [
   { q: 'What does an AI agent development agency do?', a: 'An AI agent development agency designs, builds and maintains AI agents for a business. Manuflow is an AI agent development agency for travel agencies: we map your workflow, write a spec, build agents for sourcing, pricing, group sizing and booking, then train your team to use them.' },
-  { q: 'Will I own the AI agent and its code?', a: 'Your agency owns 100% of the AI agent\'s code and configuration once the final invoice is paid, and keeps it even if the 3-month guarantee refunds you. Unlike a subscription, nothing switches off if you stop working with Manuflow. The spec lists every tool, account and data source the agent uses.' },
-  { q: 'Does a custom agent work with my existing booking tools?', a: 'A custom agent is built to work with your existing booking tools rather than replace them. Connections vary from business to business. During the consultation, Manuflow lists the tools your team uses, and the spec confirms which connections the agent needs before work begins.' },
+  { q: 'How long does it take to build a custom AI agent?', a: 'Building a custom AI agent for a travel agency typically takes 2-4 weeks from approved spec to launch. Timing depends mostly on how many tools the agent connects to and how many request types it must handle. You see a working demo every week.' },
+  { q: 'Will I own the AI agent and its code?', a: 'Your agency owns 100% of the AI agent\'s code and configuration once the final invoice is paid, and keeps it even if the 3-month guarantee refunds you. Unlike a subscription, nothing switches off if you stop working with Manuflow.' },
+  { q: 'Does a custom agent work with my existing booking tools?', a: 'A custom agent is built to work with your existing tools rather than replace them: inboxes, spreadsheets, booking tools, client databases, and airline content through a GDS such as Amadeus, Sabre or Travelport, NDC connections or flight search APIs. The spec confirms each connection before work begins.' },
   { q: 'What happens after launch?', a: 'After launch, you have 10 days to ask for minor changes as real client requests come in. If you want Manuflow on hand for fixes and rework after that, there is a monthly fee, agreed directly between you and the engineers who built your agents.' },
   { q: 'Is a custom agent worth it for a small agency?', a: 'A custom agent is worth it for a small agency when the hours it saves earn more than its profit share. Manuflow carries that risk: if the agent hasn\'t paid for itself in 3 months, you get all your money back.', link: ['Check your numbers in the travel booking ROI calculator', '/tools/travel-booking-roi-calculator'] },
 ];
@@ -31,122 +26,71 @@ const schema = [
   faqSchema(faq),
 ];
 
-const agents = [
-  { name: 'Flight and destination sourcing agent', photo: 'departures', alt: 'Departure screens and a plane at the gate', does: 'turns a client request ("Lisbon or Porto, early May, 2 adults") into searches across your flight sources and destination options.', io: ['client email or form.', 'a ranked shortlist of routes and destinations.'] },
-  { name: 'Price-range filtering agent', photo: 'price-slider', alt: 'Hand adjusting a price slider on a tablet beside coins', does: 'applies the client\'s budget and your agency rules, such as maximum layovers, airline preferences and baggage, to every result.', io: ['raw search results.', 'only the options a client could actually accept.'] },
-  { name: 'Group and passenger sizing agent', photo: 'tour-group', alt: 'Tour group with suitcases checking in at an airport', does: 'checks passenger counts, child and infant fares and seat availability, and flags when a party needs splitting or a group fare request.', io: ['passenger list.', 'options that seat the whole party, with the price per person.'] },
-  { name: 'Booking workflow agent', photo: 'booking-confirm', alt: 'Travel agent confirming a booking on a laptop', does: 'prepares the booking, fills in passenger details, drafts the client confirmation and routes it for approval.', io: ['the client\'s chosen option.', 'a booking ready for a human to approve.'] },
+const steps = [
+  { title: 'Consultation', tag: 'Free, 15 min', text: 'We map your workflow and estimate the hours at stake.' },
+  { title: 'Spec', tag: 'You approve it', text: 'Each agent\'s job, tools and approval points, written down before any build work.' },
+  { title: 'Build', tag: '2-4 weeks', text: 'Tested on real requests from your inbox, with a demo every week.' },
+  { title: 'Handover', tag: '10 days of changes', text: 'Your team is trained, and minor changes are included for 10 days.' },
+];
+
+const reasons = [
+  { icon: 'check', title: 'You own it', text: '100% of the code and configuration is yours once the final invoice is paid.' },
+  { icon: 'clock', title: 'Paid from results', text: 'A profit share, not an hourly rate. If the agent hasn\'t paid for itself in 3 months, you get all your money back.' },
+  { icon: 'list', title: 'Fits your tools', text: 'Built around your inbox, search tools and rules. No new system for your team to learn.' },
+];
+
+const needs = [
+  '10-20 recent client requests (anonymized is fine)',
+  'Your rules: budgets, carriers, markups, sign-offs',
+  'Test or read-only access to the tools the agent uses',
+  'One person for about an hour a week during the build',
 ];
 ---
 <Base title={title} description={description} path={path} schema={schema} crumbs={[{ name: 'Custom AI Agent Development', path }]}>
-  <Hero h1="Custom AI Agent Development for Travel Agencies" crumb="Custom AI Agent Development">
-    <p>Manuflow is an AI agent development agency that only builds for travel. We start from how your advisors work today: the inbox, the search tools, the spreadsheets. Then we build AI agents that fit into that work instead of asking your team to learn a new system. Every build is scoped to give back at least 10 hours a week. <Marker>measured hours/week</Marker></p>
-    <Panel slot="side" />
+  <Hero h1="Custom AI Agent Development for Travel Agencies" display="Our approach" center compact cta={false}>
+    <p>We build AI agents around how your team already works, scoped to save 10+ hours a week.</p>
   </Hero>
 
-  <section class="section">
-    <div class="wrap two">
-      <h2>What is custom AI agent development?</h2>
-      <div>
-        <p class="answer">Custom AI agent development is designing and building AI software for one business's own workflow, data and tools. A custom agent is made for your agency's process, unlike off-the-shelf SaaS sold to everyone. Manuflow scopes every travel build to save 10+ hours weekly. <Marker>hours/week</Marker></p>
-        <p>An AI agent is more than a chatbot. It reads a request, decides which steps to take, uses tools such as flight searches or your CRM, and hands back a finished result for a person to check. Development means making those decisions match your rules: your preferred airlines, your markup, your approval steps.</p>
-      </div>
+  <section class="section ap-section">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="ap-steps">
+        {steps.map((s, i) => (
+          <li class="card ap-step">
+            <span class="ap-num">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <span class="ap-tag">{s.tag}</span>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
   <section class="section soft">
     <div class="wrap">
-      <h2>Agents we build for travel agencies</h2>
-      <p>Most agencies start with one agent and add more once the first one pays off. These are the four we build most.</p>
-      <ul class="cards two-up">
-        {agents.map((a) => (
-          <li class="card">
-            <Photo name={a.photo} alt={a.alt} />
-            <div class="card-body">
-              <h3>{a.name}</h3>
-              <p><strong>Does:</strong> {a.does} {a.name === 'Booking workflow agent' && <>See it end to end in our <a href="/solutions/travel-booking-automation">automated flight sourcing and booking workflows</a>.</>}</p>
-              <p><strong>In:</strong> {a.io[0]} <strong>Out:</strong> {a.io[1]}</p>
-              {SHOW_MARKERS && <p><strong>Hours saved per week:</strong> <Marker /></p>}
-            </div>
+      <h2 id="compare">Why custom</h2>
+      <ul class="ap-grid">
+        {reasons.map((r) => (
+          <li class="card ap-card">
+            <span class="icon-tile"><Icon name={r.icon} /></span>
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
           </li>
         ))}
       </ul>
+      <p class="ap-more">See what the agents do on the <a href="/solutions/travel-booking-automation">Workflows</a> page.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <h2 id="compare">Custom AI agents vs. off-the-shelf software</h2>
-      <Table
-        caption="Custom AI agent compared with off-the-shelf travel software"
-        head={['', 'Custom AI agent (Manuflow)', 'Off-the-shelf travel software']}
-        rows={[
-          ['Fit to your workflow', 'Built around your current process and rules', 'Your team adapts to the product\'s process'],
-          ['Setup time', '2-4 weeks from approved spec to launch', 'Days to configure; longer to migrate data'],
-          ['Cost model', 'Profit share agreed in your contract; all money back if the agent hasn\'t paid for itself in 3 months', 'Per-seat or per-booking subscription, paid whether it helps or not'],
-          ['Ownership', 'You own 100% of the code and configuration once the final invoice is paid, and keep them even if the guarantee refunds you', 'Rented access; ends when you stop paying'],
-          ['Flight, price and group handling', 'Your exact sourcing, budget and group rules', 'Built-in features; custom rules limited'],
-          ['Hours saved per week', 'Scoped per build; target 10+', 'Depends on adoption and features used'],
-        ]}
-      />
-      <p>Buying software is often the right call. Read <PostLink slug="best-travel-agency-software">custom AI agents vs. off-the-shelf travel agency software</PostLink> for an honest comparison.</p>
-    </div>
-  </section>
-
-  <section class="section soft">
-    <div class="wrap">
-      <h2>How does the build process work?</h2>
-      <p class="answer">The Manuflow build process has four steps: a free 15-minute consultation, a written agent spec, the build with regular demos on your real requests, and a handover with team training. Each step has a clear output, so you know what you are getting before building starts.</p>
-      <Path items={[
-        ['Consultation (free, 15 minutes)', 'We map your workflow and estimate the hours at stake.'],
-        ['Spec', 'A short document: each agent\'s job, its tools and data, approval points, and the hours it should save. You approve it before any build work.'],
-        ['Build (2-4 weeks)', 'We build and test against real request types from your inbox, with a demo every week.'],
-        ['Handover', 'Training for your team, documentation, and 10 days in which you can ask for minor changes. After that, fixes and rework are a monthly fee.'],
-      ]} />
-      <Marker type="ASSET NEEDED" block>sample agent spec document, redacted</Marker>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap two">
-      <h2>How long does it take to build a custom AI agent?</h2>
-      <p class="answer">Building a custom AI agent for a travel agency typically takes 2-4 weeks from approved spec to launch. Timing depends mostly on how many tools the agent connects to and how many request types it must handle. You see a working demo every week, so progress is never hidden.</p>
-    </div>
-  </section>
-
-  <section class="section soft">
-    <div class="wrap">
-      <h2>How much does a custom AI agent cost?</h2>
-      <p class="answer">A custom AI agent from Manuflow is paid for through a profit share agreed in your contract, not an hourly rate. If the agent hasn't paid for itself within 3 months, you get all your money back and keep the agent. Before deciding, <a href="/tools/travel-booking-roi-calculator">estimate the hours you could save</a>.</p>
-      <p>The profit share and how long it runs are agreed with each agency individually, based on the agents built and your booking volume. Minor changes are included for 10 days after launch; fixes and rework after that are a monthly fee. <Marker type="PRICE">to be added later</Marker></p>
-      <div class="guarantee">
-        <h3>The 3-month payback guarantee</h3>
-        <ol>
-          <li><strong>Before the build,</strong> your contract sets how payback is measured: the hours the agent saves, valued at what your agency earns per hour.</li>
-          <li><strong>For 3 months after launch,</strong> that value is compared with what you have paid Manuflow.</li>
-          <li><strong>If the agent hasn't paid for itself,</strong> you get all of that money back and keep the agent for free.</li>
-        </ol>
-        <p>Full terms are in your contract. <Marker type="CONFIRM">guarantee wording reviewed before launch</Marker></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap two">
-      <div>
-        <h2>What we need from your agency</h2>
-        <p>A build goes faster when we can see real work. Before the spec, we ask for:</p>
-        <ul class="checks">
-          <li><strong>10-20 recent client requests</strong> (anonymized is fine), so the agent learns your real request types.</li>
-          <li><strong>Your rules,</strong> written or spoken: budgets, preferred carriers, markups, when a booking needs a manager's sign-off.</li>
-          <li><strong>Access to a test or read-only account</strong> for each tool the agent will use. <Marker type="CONFIRM">access and data-handling policy</Marker></li>
-          <li><strong>One person on your team</strong> who can answer questions for about an hour a week during the build.</li>
-        </ul>
-        <p>That's it. You don't need technical staff, and your advisors keep working as normal while we build.</p>
-      </div>
-      <div>
-        <h2>Tools and integrations</h2>
-        <p>Agents work with the tools your agency already uses. Every business runs on a different mix, so there is no fixed list: the connections are chosen per project in the consultation and written into the spec. Typical examples include email inboxes, spreadsheets, flight search sources, booking tools and client databases. Airline content usually comes through a GDS such as <a href="https://developers.amadeus.com/">Amadeus</a>, <a href="https://developer.sabre.com/">Sabre</a> or <a href="https://developer.travelport.com/">Travelport</a>, airline <a href="https://www.iata.org/en/programs/airline-distribution/retailing/ndc/">NDC</a> connections or flight search APIs.</p>
+      <div class="card ap-box">
+        <div>
+          <h2>What we need from you</h2>
+          <ul class="ap-needs">{needs.map((n) => <li>{n}</li>)}</ul>
+        </div>
+        <a class="btn" href="/#enquiry">{CTA}</a>
       </div>
     </div>
   </section>
@@ -155,9 +99,31 @@ const agents = [
     <div class="wrap">
       <h2>FAQ</h2>
       <Faq items={faq} />
-      <p>New to Manuflow? Start with how our <a href="/">AI automation agency for travel agencies</a> works.</p>
     </div>
   </section>
-
-  <Band />
 </Base>
+
+<style>
+  .ap-section { padding-top: 16px; }
+  .ap-steps, .ap-grid, .ap-needs { list-style: none; margin: 0; padding: 0; }
+  .ap-steps { display: grid; gap: 20px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ap-grid { display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ap-step, .ap-card { margin: 0; padding: 28px; border-radius: 24px; }
+  .ap-num { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; }
+  .ap-step h3, .ap-card h3 { margin: 18px 0 6px; font-size: 1.2rem; }
+  .ap-tag { display: inline-block; margin-bottom: 10px; font-size: .85rem; font-weight: 700; color: var(--accent-dark); }
+  .ap-step p, .ap-card p { margin: 0; color: var(--muted); }
+  .ap-more { margin: 24px 0 0; }
+  .ap-box { display: flex; flex-direction: row; text-align: left; align-items: center; justify-content: space-between; gap: 32px; padding: 40px; border-radius: 24px; background: linear-gradient(110deg, #fff 45%, #e6edff); }
+  .ap-box h2 { margin: 0 0 14px; font-size: 1.8rem; }
+  .ap-needs { display: grid; gap: 8px; color: var(--muted); }
+  .ap-needs li { position: relative; margin: 0; padding-left: 18px; }
+  .ap-needs li::before { content: ''; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: .55; }
+  .ap-box .btn { flex: none; }
+  @media (max-width: 960px) { .ap-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ap-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) {
+    .ap-steps { grid-template-columns: minmax(0, 1fr); }
+    .ap-step, .ap-card { padding: 24px; }
+    .ap-box { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+  }
+</style>
