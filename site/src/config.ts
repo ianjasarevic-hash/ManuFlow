@@ -10,7 +10,7 @@ export const SHOW_MARKERS = false;
 /** Form backend URL (Formspree, Basin, own API). Empty = form is not connected. */
 export const FORM_ENDPOINT = process.env.FORM_ENDPOINT || 'https://formspree.io/f/mvkrbppv';
 
-export const CTA = 'Request a free consultation';
+export const CTA = 'Book a Free Discovery Call';
 
 export interface Person {
   /** anchor and schema id on /about, e.g. 'founder' gives /about#founder */

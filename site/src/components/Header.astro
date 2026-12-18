@@ -1,5 +1,6 @@
 ---
 import { CTA } from '../config';
+import Icon from './Icon.astro';
 const { path, minimal = false } = Astro.props;
 const links = [
   ['/solutions/travel-booking-automation', 'Workflows'],
@@ -17,12 +18,12 @@ const current = (href: string) => (path === href || (href === '/blog' && path.st
       <nav class="nav-desktop" aria-label="Main">
         {links.map(([href, label]) => <a href={href} aria-current={current(href)}>{label}</a>)}
       </nav>
-      <a class="btn nav-cta" href="/#enquiry">{CTA}</a>
+      <a class="btn nav-cta" href="/#enquiry"><Icon name="calendar-event" size={20} />{CTA}</a>
       <details class="nav-mobile">
         <summary>Menu</summary>
         <nav aria-label="Main">
           {links.map(([href, label]) => <a href={href} aria-current={current(href)}>{label}</a>)}
-          <a class="btn" href="/#enquiry">{CTA}</a>
+          <a class="btn nav-cta-mobile" href="/#enquiry"><Icon name="calendar-event" size={20} />{CTA}</a>
         </nav>
       </details>
     )}
