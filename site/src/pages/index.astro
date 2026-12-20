@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import Guarantee from '../components/Guarantee.astro';
 import LeadSteps from '../components/LeadSteps.astro';
 import Path from '../components/Path.astro';
 import HoursMath from '../components/HoursMath.astro';
@@ -32,7 +33,7 @@ const schema = [
 ];
 ---
 <Base title={title} description={description} path="/" schema={schema}>
-  <Hero h1="AI Automation Agency for Travel Agencies" display="More travel. Less admin." center button={false}>
+  <Hero h1="AI Automation Agency for Travel Agencies" display="More travel. Less admin." center button={false} guarantee="#guarantee">
     <p>We build custom AI agents that help travel agencies save 10+ hours a week. If your agent doesn’t pay for itself in three months, you get your money back.</p>
     <a slot="secondary" href="/tools/travel-booking-roi-calculator">Agent ROI calculator</a>
     <div slot="side" id="enquiry">
@@ -80,10 +81,7 @@ const schema = [
         ['Build', 'We build and test the agents on your real request types.', '14-28 days'],
         ['Handover', 'Your team learns the agents. Minor changes are included for 10 days; after that, fixes and rework are a monthly fee.', '10 days of minor changes'],
       ]} />
-      <div class="guarantee">
-        <h3>No payback, money back.</h3>
-        <p>Manuflow is paid through a profit share, not by the hour. If your agent hasn't paid for itself within 3 months, measured against what your agency earns per hour, you get all your money back and keep the agent. Full terms are in your contract. <Marker type="PRICE">to be added later</Marker></p>
-      </div>
+      <Guarantee />
       <p>Details on each step are on the <a href="/services/ai-agent-development">custom AI agent development</a> page.</p>
       <Marker type="ASSET NEEDED" block>end-to-end workflow diagram</Marker>
     </div>

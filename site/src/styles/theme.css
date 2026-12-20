@@ -274,3 +274,20 @@ body { background: var(--page); }
 .value-grid p { margin: 0; font-size: .98rem; }
 .team-follow { margin-top: 56px; }
 .team-follow .card { display: inline-flex; padding: 20px 28px; color: var(--ink); text-decoration: none; }
+/* Money-back guarantee: hero badge and large banner */
+.g-badge-row { margin: 0 0 22px; }
+.motion .hero-copy > .g-badge-row:not(h1, .display) { animation: none; } /* must be visible at once */
+.g-nb { white-space: nowrap; }
+.g-banner + p { margin-top: 28px; }
+.hero a.g-badge:not(.btn) { display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px 12px 18px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 1.2rem; font-weight: 800; line-height: 1.25; text-decoration: none; box-shadow: var(--shadow-md); }
+.hero a.g-badge:not(.btn):hover { background: var(--accent-dark); }
+.g-badge .icon { flex: none; }
+.g-banner { display: flex; align-items: center; gap: 36px; padding: clamp(28px, 4.5vw, 56px); scroll-margin-top: 110px; }
+.g-banner h2 { margin: 0 0 12px; color: #fff; font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.08; max-width: none; }
+.g-banner p { margin: 0; font-size: 1.15rem; max-width: 62ch; }
+.g-shield { flex: none; display: grid; place-items: center; width: 116px; height: 116px; border-radius: 28px; background: #fff; color: var(--accent); }
+@media (max-width: 640px) {
+  .g-banner { flex-direction: column; align-items: flex-start; gap: 22px; }
+  .g-shield { width: 84px; height: 84px; border-radius: 22px; }
+  .hero a.g-badge:not(.btn) { font-size: .95rem; gap: 8px; padding: 11px 16px 11px 12px; }
+}

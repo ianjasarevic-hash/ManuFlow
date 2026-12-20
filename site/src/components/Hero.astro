@@ -1,5 +1,6 @@
 ---
 import { CTA } from '../config';
+import Icon from './Icon.astro';
 interface Props {
   h1: string;
   /** large line under a small H1 */
@@ -11,8 +12,10 @@ interface Props {
   center?: boolean;
   /** show the consultation button in the actions row (secondary link still shows) */
   button?: boolean;
+  /** link target of the money-back badge; leave out for no badge */
+  guarantee?: string;
 }
-const { h1, display, crumb, cta = true, compact = false, center = false, button = true } = Astro.props;
+const { h1, display, crumb, cta = true, compact = false, center = false, button = true, guarantee } = Astro.props;
 const split = Astro.slots.has('side') && !center;
 // Colour the last sentence of the display line. The text itself is unchanged.
 const cut = display ? display.lastIndexOf('. ', display.length - 2) : -1;
@@ -25,6 +28,7 @@ const tail = cut > 0 ? display!.slice(cut + 2) : '';
       {crumb && <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>{crumb}</span></nav>}
       <h1 class={display ? 'kicker' : undefined}>{h1}</h1>
       {display && <p class="display">{lead}{tail && <span class="accent">{tail}</span>}</p>}
+      {guarantee && <div class="g-badge-row"><a class="g-badge" href={guarantee}><Icon name="shield" size={26} />3-month money-back guarantee</a></div>}
       <slot />
       {cta && <p class="actions">{button && <a class="btn" href="/#enquiry">{CTA}</a>}<slot name="secondary" /></p>}
     </div>

@@ -12,7 +12,7 @@ const base = Astro.site!.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
 const schema = [{ '@type': 'WebApplication', name: 'Travel Booking Automation ROI Calculator', url: base + path, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' }, provider: { '@id': `${base}/#organization` } }];
 ---
 <Base title={title} description={description} path={path} schema={schema} crumbs={[{ name: 'ROI Calculator', path }]}>
-  <Hero h1="Travel Booking Automation ROI Calculator" crumb="ROI Calculator" cta={false} compact>
+  <Hero h1="Travel Booking Automation ROI Calculator" crumb="ROI Calculator" cta={false} compact guarantee="/services/ai-agent-development#guarantee">
     <p>Enter your weekly request volume and how long each request takes. See the hours and value AI agents could give back to your team.</p>
   </Hero>
 

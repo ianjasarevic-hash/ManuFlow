@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
+import Guarantee from '../../components/Guarantee.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import { CTA } from '../../config';
@@ -67,7 +68,7 @@ const workflows = [
 ];
 ---
 <Base title={title} description={description} path={path} schema={schema} crumbs={[{ name: 'Workflows', path }]}>
-  <Hero h1="Custom travel booking software" display="Workflows" center compact cta={false}>
+  <Hero h1="Custom travel booking software" display="Workflows" center compact cta={false} guarantee="#guarantee">
     <p>AI agents for the work your travel agency repeats every day.</p>
   </Hero>
 
@@ -88,6 +89,8 @@ const workflows = [
           </li>
         ))}
       </ul>
+
+      <Guarantee />
 
       <div class="card wf-custom">
         <div>

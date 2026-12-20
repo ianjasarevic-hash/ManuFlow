@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
+import Guarantee from '../../components/Guarantee.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import { CTA } from '../../config';
@@ -47,7 +48,7 @@ const needs = [
 ];
 ---
 <Base title={title} description={description} path={path} schema={schema} crumbs={[{ name: 'Custom AI Agent Development', path }]}>
-  <Hero h1="Custom AI Agent Development for Travel Agencies" display="Our approach" center compact cta={false}>
+  <Hero h1="Custom AI Agent Development for Travel Agencies" display="Our approach" center compact cta={false} guarantee="#guarantee">
     <p>We build AI agents around how your team already works, scoped to save 10+ hours a week.</p>
   </Hero>
 
@@ -64,6 +65,7 @@ const needs = [
           </li>
         ))}
       </ol>
+      <Guarantee />
     </div>
   </section>
 
