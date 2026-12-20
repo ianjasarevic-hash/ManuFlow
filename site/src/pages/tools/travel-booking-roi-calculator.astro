@@ -21,8 +21,8 @@ const schema = [{ '@type': 'WebApplication', name: 'Travel Booking Automation RO
       <div class="calc">
         <form id="calc">
           <h2 class="calc-title">Your numbers</h2>
-          <label>Requests per week <input name="requests" type="number" min="0" value="40" inputmode="numeric" /></label>
-          <label>Minutes per request today <input name="today" type="number" min="0" value="25" inputmode="numeric" /></label>
+          <label>Requests per week <input name="requests" type="number" min="0" value="20" inputmode="numeric" /></label>
+          <label>Minutes per request today <input name="today" type="number" min="0" value="40" inputmode="numeric" /></label>
           <label>Minutes per request with an agent <input name="agent" type="number" min="0" value="10" inputmode="numeric" /></label>
           <label>Your hourly earnings (€) <input name="earn" type="number" min="0" placeholder="Enter amount" inputmode="decimal" /></label>
           <Marker>source of default values</Marker>
@@ -39,7 +39,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Travel Booking Automation RO
         </div>
       </div>
       <h2 class="calc-after">How much time can AI booking automation save?</h2>
-      <p class="answer">AI booking automation saves time in proportion to your request volume and the minutes each request takes today. An agency handling 40 requests a week that saves 15 minutes on each gets back 10 hours a week. Enter your own numbers above to see your result.</p>
+      <p class="answer">AI booking automation saves time in proportion to your request volume and the minutes each request takes today. An agency handling 20 requests a week that saves 30 minutes on each gets back 10 hours a week. Enter your own numbers above to see your result.</p>
     </div>
   </section>
 
@@ -60,14 +60,14 @@ const schema = [{ '@type': 'WebApplication', name: 'Travel Booking Automation RO
   <section class="section soft">
     <div class="wrap">
       <h2>How many hours do different request volumes save?</h2>
-      <p class="answer">Weekly hours saved rise in step with request volume. At 15 minutes saved per request, 20 requests a week frees 5 hours, 40 requests frees 10 hours, 80 requests frees 20 hours and 150 requests frees 37.5 hours. The table shows the same volumes at 10 and 20 minutes saved.</p>
+      <p class="answer">Weekly hours saved rise in step with request volume. At 30 minutes saved per request, 10 requests a week frees 5 hours, 20 requests frees 10 hours, 40 requests frees 20 hours and 80 requests frees 40 hours. The table shows the same volumes at 15 and 45 minutes saved.</p>
       <div class="table-scroll">
         <table>
           <caption>Illustrative math: hours saved per week by request volume and minutes saved per request</caption>
-          <thead><tr><th scope="col">Requests per week</th><th scope="col">10 minutes saved</th><th scope="col">15 minutes saved</th><th scope="col">20 minutes saved</th><th scope="col">Hours per month at 15 minutes</th></tr></thead>
+          <thead><tr><th scope="col">Requests per week</th><th scope="col">15 minutes saved</th><th scope="col">30 minutes saved</th><th scope="col">45 minutes saved</th><th scope="col">Hours per month at 30 minutes</th></tr></thead>
           <tbody>
-            {[20, 40, 80, 150].map((r) => (
-              <tr><th scope="row">{r}</th>{[10, 15, 20].map((m) => <td>{+(r * m / 60).toFixed(1)} h</td>)}<td>{(r * 15 / 60 * 52 / 12).toFixed(1)} h</td></tr>
+            {[10, 20, 40, 80].map((r) => (
+              <tr><th scope="row">{r}</th>{[15, 30, 45].map((m) => <td>{+(r * m / 60).toFixed(1)} h</td>)}<td>{(r * 30 / 60 * 52 / 12).toFixed(1)} h</td></tr>
             ))}
           </tbody>
         </table>
@@ -95,7 +95,7 @@ const schema = [{ '@type': 'WebApplication', name: 'Travel Booking Automation RO
     <div class="wrap two">
       <h2>Methodology</h2>
       <div>
-        <p>The calculator uses only the numbers you enter. The example values show the math used across this site: 40 requests a week with 15 minutes saved on each. Results are estimates. In a real project, the way hours saved are measured is written into your contract.</p>
+        <p>The calculator uses only the numbers you enter. The example values show the math used across this site: 20 requests a week with 30 minutes saved on each. Results are estimates. In a real project, the way hours saved are measured is written into your contract.</p>
         <Marker>source of default values</Marker>
       </div>
     </div>
