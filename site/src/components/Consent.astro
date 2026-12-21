@@ -1,0 +1,28 @@
+---
+// Cookie consent banner. The Whop Pixel (an advertising measurement tag) loads
+// only after the visitor clicks Accept; the choice is kept in localStorage.
+---
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+  <p>We use a measurement pixel from Whop to see which ads bring visitors here. It loads only if you accept. <a href="/privacy#cookies">Privacy</a></p>
+  <div class="consent-actions">
+    <button type="button" class="consent-no" data-consent="no">Decline</button>
+    <button type="button" class="btn" data-consent="yes">Accept</button>
+  </div>
+</div>
+<script is:inline>
+(function(){
+  var box=document.getElementById('consent');
+  var choice=null;try{choice=localStorage.getItem('mf-consent')}catch(e){}
+  if(choice!=='yes'&&choice!=='no')box.hidden=false;
+  box.addEventListener('click',function(e){
+    var v=e.target.getAttribute&&e.target.getAttribute('data-consent');
+    if(!v)return;
+    try{localStorage.setItem('mf-consent',v)}catch(e){}
+    box.hidden=true;
+    if(v==='yes')window.mfLoadWhop();
+  });
+  document.querySelectorAll('[data-cookie-settings]').forEach(function(b){
+    b.addEventListener('click',function(){box.hidden=false;box.querySelector('.btn').focus()});
+  });
+})();
+</script>

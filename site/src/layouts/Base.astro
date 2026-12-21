@@ -5,6 +5,7 @@ import '../styles/motion.css';
 import '../styles/theme.css';
 import Header from '../components/Header.astro';
 import ReviewButton from '../components/ReviewButton.astro';
+import Consent from '../components/Consent.astro';
 import { CONTACT, LAUNCHED } from '../config';
 import { entityGraph } from '../lib/entity';
 
@@ -68,6 +69,8 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Whop Pixel: loads only after cookie consent (see Consent.astro) -->
+    <script is:inline>window.mfLoadWhop=function(){!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_w7RlAo7oPwJQVz");whop.track("page");};try{if(localStorage.getItem('mf-consent')==='yes')window.mfLoadWhop()}catch(e){}</script>
     <script type="application/ld+json" is:inline set:html={jsonLd} />
   </head>
   <body>
@@ -88,10 +91,12 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
           <a href="/about">Meet our team</a>
           <a href="/#enquiry">Contact</a>
           <a href="/privacy">Privacy</a>
+          <button type="button" class="footer-link" data-cookie-settings>Cookie settings</button>
           <ReviewButton />
         </nav>
       </div>
     </footer>
+    <Consent />
     <script>import '../scripts/motion';</script>
   </body>
 </html>
