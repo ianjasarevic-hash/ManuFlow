@@ -205,6 +205,7 @@ body { background: var(--page); }
 .ls-back:hover { color: var(--accent-dark); }
 
 #enquiry { scroll-margin-top: 110px; }
+#compare { scroll-margin-top: 138px; } /* 28px more: the heading slides up by that much as it fades in */
 .band-actions { justify-content: center; margin-top: 8px; }
 .ls-note a, .form-note a { color: inherit; }
 .prose { max-width: 760px; }

@@ -4,6 +4,8 @@ import Hero from '../../components/Hero.astro';
 import Guarantee from '../../components/Guarantee.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
+import Table from '../../components/Table.astro';
+import PostLink from '../../components/PostLink.astro';
 import { CTA } from '../../config';
 import { faqSchema, type QA } from '../../lib/faq';
 
@@ -71,7 +73,7 @@ const needs = [
 
   <section class="section soft">
     <div class="wrap">
-      <h2 id="compare">Why custom</h2>
+      <h2>Why custom</h2>
       <ul class="ap-grid">
         {reasons.map((r) => (
           <li class="card ap-card">
@@ -82,6 +84,21 @@ const needs = [
         ))}
       </ul>
       <p class="ap-more">See what the agents do on the <a href="/solutions/travel-booking-automation">Workflows</a> page.</p>
+
+      <h2 id="compare" class="ap-compare">Custom AI agents vs. off-the-shelf software</h2>
+      <Table
+        caption="Custom AI agent compared with off-the-shelf travel software"
+        head={['', 'Custom AI agent (Manuflow)', 'Off-the-shelf travel software']}
+        rows={[
+          ['Fit to your workflow', 'Built around your current process and rules', 'Your team adapts to the product\'s process'],
+          ['Setup time', '2-4 weeks from approved spec to launch', 'Days to configure; longer to migrate data'],
+          ['Cost model', 'Profit share agreed in your contract; all money back if the agent hasn\'t paid for itself in 3 months', 'Per-seat or per-booking subscription, paid whether it helps or not'],
+          ['Ownership', 'You own 100% of the code and configuration once the final invoice is paid, and keep them even if the guarantee refunds you', 'Rented access; ends when you stop paying'],
+          ['Flight, price and group handling', 'Your exact sourcing, budget and group rules', 'Built-in features; custom rules limited'],
+          ['Hours saved per week', 'Scoped per build; target 10+', 'Depends on adoption and features used'],
+        ]}
+      />
+      <p>Buying software is often the right call. Read <PostLink slug="best-travel-agency-software">custom AI agents vs. off-the-shelf travel agency software</PostLink> for an honest comparison.</p>
     </div>
   </section>
 
@@ -116,6 +133,7 @@ const needs = [
   .ap-tag { display: inline-block; margin-bottom: 10px; font-size: .85rem; font-weight: 700; color: var(--accent-dark); }
   .ap-step p, .ap-card p { margin: 0; color: var(--muted); }
   .ap-more { margin: 24px 0 0; }
+  .ap-compare { margin-top: 72px; }
   .ap-box { display: flex; flex-direction: row; text-align: left; align-items: center; justify-content: space-between; gap: 32px; padding: 40px; border-radius: 24px; background: linear-gradient(110deg, #fff 45%, #e6edff); }
   .ap-box h2 { margin: 0 0 14px; font-size: 1.8rem; }
   .ap-needs { display: grid; gap: 8px; color: var(--muted); }
