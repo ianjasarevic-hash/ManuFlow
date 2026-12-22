@@ -244,6 +244,15 @@ body { background: var(--page); }
 .lead-steps:not(.is-done) .ls-cal-wait { display: none; }
 .has-cal .ls-book { display: none; }
 @media (max-width: 640px) { .ls-cal iframe { height: 1000px; } }
+/* the same calendar, opened by the short consultation form */
+.lead[hidden] { display: none; }
+.lead-cal { scroll-margin-top: 110px; }
+.lead-cal:focus { outline: none; }
+.lead-cal .ls-q { color: var(--ink); }
+.hero .split:has(.lead-cal:not([hidden])) { align-items: start; }
+.lead-cal .form-note { margin-top: 12px; text-align: center; }
+.band-box .lead-cal { max-width: 640px; margin: 28px auto 0; }
+.band-box .ls-cal { background: #fff; border-radius: 14px; }
 .path-time { display: table; margin-top: 10px; padding: 4px 12px; border-radius: 999px; background: var(--soft); color: var(--accent); font-weight: 700; font-size: .9rem; }
 /* blog page: posts start right under the intro text */
 .hero.compact:has(+ .posts-first) { padding-bottom: 12px; }

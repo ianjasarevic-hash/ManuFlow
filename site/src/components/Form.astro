@@ -1,5 +1,9 @@
 ---
-import { CTA, FORM_ENDPOINT } from '../config';
+/**
+ * Short consultation form: work email and one task. Sending it opens the booking calendar in the
+ * same place. The message is sent either way, so the enquiry is kept if no time is picked.
+ */
+import { CTA, FORM_ENDPOINT, CALENDLY_URL } from '../config';
 const { idPrefix = 'cta' } = Astro.props;
 ---
 <form class="lead" method="post" action={FORM_ENDPOINT || undefined} data-connected={FORM_ENDPOINT ? 'yes' : 'no'}>
@@ -11,11 +15,38 @@ const { idPrefix = 'cta' } = Astro.props;
     <textarea id={`${idPrefix}-task`} name="task" rows="1" required></textarea>
   </label>
   <button class="btn" type="submit">{CTA}</button>
-  <p class="form-note">We reply by email to set up the call. No mailing list. <a href="/privacy">Privacy policy</a></p>
+  <p class="form-note">{CALENDLY_URL ? 'Next, pick a time in our calendar.' : 'We reply by email to set up the call.'} No mailing list. <a href="/privacy">Privacy policy</a></p>
   <p class="form-status" role="status"></p>
 </form>
+{CALENDLY_URL && (
+  <div class="lead-cal" tabindex="-1" hidden>
+    <p class="ls-q">Thanks. Now pick a time for your free call.</p>
+    <p class="lead-sent" role="status"></p>
+    <div class="ls-cal" data-src={CALENDLY_URL}><p class="ls-cal-wait">Loading the calendar…</p></div>
+    <p class="form-note">Calendar not showing? <a href={CALENDLY_URL} target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+  </div>
+)}
 
 <script>
-  import { sendInPlace } from '../lib/send-form';
-  document.querySelectorAll<HTMLFormElement>('form.lead').forEach((form) => sendInPlace(form, "Thanks, we've got your message. We'll reply by email."));
+  import { mountCalendar } from '../lib/calendar';
+  import { postForm, sendInPlace } from '../lib/send-form';
+
+  document.querySelectorAll<HTMLFormElement>('form.lead').forEach((form) => {
+    const next = form.parentElement!.querySelector<HTMLElement>('.lead-cal');
+    if (!next) { sendInPlace(form, "Thanks, we've got your message. We'll reply by email."); return; }
+
+    // Show the calendar at once and send in the background. Only say we got the message when we did.
+    // A booking made here is reported to the Whop Pixel without the visitor's email.
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const sending = postForm(form);
+      form.hidden = true;
+      next.hidden = false;
+      mountCalendar(next.querySelector<HTMLElement>('.ls-cal')!, { email: form.querySelector<HTMLInputElement>('input[type=email]')!.value.trim() });
+      next.focus();
+      next.querySelector('.lead-sent')!.textContent = (await sending)
+        ? "We've also got your message, so we'll come prepared."
+        : "Your message didn't reach us, but you can still book your call here.";
+    });
+  });
 </script>

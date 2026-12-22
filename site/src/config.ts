@@ -66,7 +66,7 @@ export const REVIEWS: Review[] = [];
  */
 export const REVIEW_URL = 'https://g.page/r/CXKTJNQwwPMJECE/review';
 
-/** Calendly page for booking the free call. Shown once the enquiry box is finished. Empty = no booking button. */
+/** Calendly page for booking the free call. Shown once the enquiry box is finished or the consultation form is sent. Empty = no booking calendar. */
 export const CALENDLY_URL = 'https://calendly.com/manu-flow/manuflow-free-call';
 
 /**
@@ -79,7 +79,7 @@ export const PRIVACY = {
   legalName: '',
   formProvider: 'Formspree, Inc. (USA)',
   retentionMonths: 12,
-  updated: '2026-12-14',
+  updated: '2026-12-22',
 };
 
 export interface Post {

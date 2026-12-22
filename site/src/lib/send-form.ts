@@ -1,3 +1,10 @@
+/** Posts a form to its action URL in the background. True when the form provider accepted it. */
+export function postForm(form: HTMLFormElement): Promise<boolean> {
+  if (form.dataset.connected !== 'yes') return Promise.resolve(false);
+  return fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+    .then((r) => r.ok).catch(() => false);
+}
+
 /**
  * Sends a form to its action URL in the background and shows the result in its
  * .form-status line, so visitors stay on the site. Without JavaScript the form
@@ -11,8 +18,7 @@ export function sendInPlace(form: HTMLFormElement, success: string) {
     const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     button.disabled = true;
     status.textContent = 'Sending…';
-    const ok = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-      .then((r) => r.ok).catch(() => false);
+    const ok = await postForm(form);
     button.disabled = false;
     status.textContent = ok ? success : 'Something went wrong and this was not sent. Please try again.';
     if (ok) form.reset();

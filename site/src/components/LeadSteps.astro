@@ -80,6 +80,8 @@ const steps = [
 </div>
 
 <script>
+  import { mountCalendar } from '../lib/calendar';
+
   type Data = Record<string, string>;
   const KEY = 'manuflow-lead';
 
@@ -117,40 +119,11 @@ const steps = [
     const loadCalendar = () => {
       const slot = box.querySelector<HTMLElement>('.ls-cal');
       if (!slot) return;
-      const url = new URL(slot.dataset.src!);
-      url.searchParams.set('embed_domain', location.hostname);
-      url.searchParams.set('embed_type', 'Inline');
-      url.searchParams.set('hide_event_type_details', '1'); // straight to the days
-      if (state.data.first_name) url.searchParams.set('name', state.data.first_name);
-      if (state.data.email) url.searchParams.set('email', state.data.email);
-      const src = url.toString();
-      const old = slot.querySelector('iframe');
-      if (old?.src === src) return;
-      old?.remove(); // name or email was changed
-      const frame = document.createElement('iframe');
-      frame.title = 'Pick a time for your free call';
-      // Calendly reports when the days are on screen; the timer is a safety net for the "Loading" line.
-      const ready = () => slot.classList.add('loaded');
-      window.addEventListener('message', (e) => {
-        if (e.source !== frame.contentWindow) return;
-        if (e.data?.event === 'calendly.event_type_viewed') ready();
-        // A call was booked: tell the Whop Pixel (only loaded after cookie consent).
-        // The Calendly invitee link is unique per booking, so it doubles as the event_id.
-        if (e.data?.event === 'calendly.event_scheduled') {
-          const whop = (window as any).whop;
-          if (!whop) return;
-          const invitee: string = e.data.payload?.invitee?.uri || '';
-          const info: Record<string, string> = {};
-          if (invitee) info.event_id = 'schedule_' + invitee.split('/').pop();
-          if (state.data.email) info.email = state.data.email;
-          if (state.data.first_name) info.first_name = state.data.first_name;
-          whop.track('schedule', info);
-        }
-      });
-      setTimeout(ready, 12000);
-      slot.classList.remove('loaded');
-      frame.src = src;
-      slot.appendChild(frame);
+      const { first_name, email } = state.data;
+      const whopInfo: Data = {};
+      if (email) whopInfo.email = email;
+      if (first_name) whopInfo.first_name = first_name;
+      mountCalendar(slot, { name: first_name, email }, whopInfo);
       box.classList.add('has-cal');
     };
     const show = (i: number, focus = true) => {
