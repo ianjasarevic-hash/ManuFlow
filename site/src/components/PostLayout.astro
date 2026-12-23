@@ -1,7 +1,7 @@
 ---
 /**
  * Shared frame for a blog post: hero, photo, table of contents, byline,
- * the article body (default slot), FAQ, BlogPosting + FAQ schema and the closing band.
+ * the article body (default slot), FAQ, related posts, BlogPosting + FAQ schema and the closing band.
  * The post's entry in POSTS (config.ts) supplies the photo, alt text and dates.
  */
 import Base from '../layouts/Base.astro';
@@ -10,9 +10,11 @@ import Photo from './Photo.astro';
 import Faq from './Faq.astro';
 import Marker from './Marker.astro';
 import Band from './Band.astro';
+import PostCards from './PostCards.astro';
 import { POSTS } from '../config';
 import { authorRef, blogAuthor } from '../lib/entity';
 import { faqSchema, type QA } from '../lib/faq';
+import { relatedPosts } from '../lib/related';
 
 interface Props {
   slug: string;
@@ -80,6 +82,8 @@ const schema = [
       </article>
     </div>
   </div>
+
+  <PostCards title="Keep reading" posts={relatedPosts(slug)} />
 
   <Band title="Find your first 10 hours." />
 </Base>

@@ -5,9 +5,11 @@ import Photo from '../../components/Photo.astro';
 import Faq from '../../components/Faq.astro';
 import Marker from '../../components/Marker.astro';
 import Band from '../../components/Band.astro';
+import PostCards from '../../components/PostCards.astro';
 import { POSTS } from '../../config';
 import { authorRef, blogAuthor } from '../../lib/entity';
 import { faqSchema, type QA } from '../../lib/faq';
+import { relatedPosts } from '../../lib/related';
 
 const slug = 'choose-ai-automation-agency-travel';
 const post = POSTS.find((p) => p.slug === slug)!;
@@ -116,6 +118,8 @@ const schema = [
       </article>
     </div>
   </div>
+
+  <PostCards title="Keep reading" posts={relatedPosts('choose-ai-automation-agency-travel')} />
 
   <Band title="Find your first 10 hours." />
 </Base>

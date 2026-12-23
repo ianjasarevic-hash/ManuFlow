@@ -4,8 +4,10 @@ import Hero from '../../components/Hero.astro';
 import Guarantee from '../../components/Guarantee.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
+import PostCards from '../../components/PostCards.astro';
 import { CTA } from '../../config';
 import { faqSchema, type QA } from '../../lib/faq';
+import { livePosts } from '../../lib/related';
 
 const path = '/solutions/travel-booking-automation';
 const title = 'Travel Booking Software, Custom-Built as AI Agents';
@@ -66,6 +68,13 @@ const workflows = [
     steps: ['The client picks an option.', 'The agent prepares the booking with passenger details.', 'It drafts the confirmation for review.', 'A person on your team approves before payment and ticketing.'],
   },
 ];
+
+const guides = livePosts([
+  'automate-travel-enquiries',
+  'travel-agency-invoice-check-automation',
+  'travel-agency-crm-vs-booking-software',
+  'choose-ai-automation-agency-travel',
+]);
 ---
 <Base title={title} description={description} path={path} schema={schema} crumbs={[{ name: 'Workflows', path }]}>
   <Hero h1="Custom travel booking software" display="Workflows" center compact cta={false} guarantee="#guarantee">
@@ -109,6 +118,8 @@ const workflows = [
       <Faq items={faq} />
     </div>
   </section>
+
+  <PostCards title="Guides for travel agencies" posts={guides} />
 </Base>
 
 <style>
