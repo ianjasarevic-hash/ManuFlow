@@ -1,0 +1,35 @@
+---
+import PostLayout from '../../components/PostLayout.astro';
+import type { QA } from '../../lib/faq';
+
+const faq: QA[] = [
+  { q: 'Should revenue count?', a: 'It can, if you can measure a change in conversion or capacity without claiming causation too early.' },
+  { q: 'Do software subscriptions belong in ROI?', a: 'Yes, along with support and maintenance.' },
+  { q: 'Is a three-month payback universal?', a: 'No; it depends on workflow volume, cost and measured results.' },
+];
+---
+<PostLayout
+  slug="travel-agency-ai-automation-roi"
+  title="How to Calculate AI Automation ROI for a Travel Agency"
+  h1="How to Calculate AI Automation ROI for a Travel Agency"
+  description="A simple way to estimate time saved, setup costs, software fees and quote quality before buying an AI agent for a travel agency."
+  crumb="AI Automation ROI"
+  sections={[
+    ['short-answer', 'The short answer'],
+    ['dashboard', 'What should the dashboard show?'],
+  ]}
+  faq={faq}
+  faqTitle="Common questions"
+>
+  <h2 id="short-answer">The short answer</h2>
+  <p class="answer">Calculate the value of a specific workflow, not “AI for the whole agency.” Count current volume and time per case, estimate realistic time saved, and subtract setup, software, support and review costs. Track quote quality and response time alongside hours.</p>
+  <p>Take a hypothetical agency handling 50 enquiries each week. An advisor spends 20 minutes gathering missing details and preparing a first brief. If an assistant cuts that to eight minutes, the gross saving is 12 minutes per enquiry, or 10 hours weekly. That is a starting estimate, not guaranteed cash savings. Some of that time may shift to checking AI output; some may let advisors handle more customers.</p>
+  <p>Start with a two-week baseline. Record the number of cases, minutes spent, error corrections, response delay and how many offers lead to bookings. Separate simple enquiries from complex groups. Averages can hide the exceptions that consume most time. Time five representative cases rather than asking staff to guess.</p>
+  <p>For the proposed workflow, calculate net hours saved per week = cases multiplied by minutes saved per case, divided by 60, minus time spent reviewing and correcting the assistant. Multiply net hours by your actual loaded hourly cost for a labour-value estimate. Then compare that estimate with one-time setup, monthly model or hosting fees, support and maintenance. Include the agency’s own onboarding time.</p>
+  <p>A useful payback calculation is setup cost divided by monthly net value after recurring costs. But do not treat an estimate as a promise. Run a small test using the same enquiry mix as the baseline. If the agent is faster but produces inaccurate rooms or prices, it has not succeeded. Define a minimum acceptable correction rate and decide who checks high-risk outputs.</p>
+
+  <h2 id="dashboard">What should the dashboard show?</h2>
+  <p>Cases handled, minutes of human work, exceptions, corrected errors, time to first useful reply and offers sent. A simple spreadsheet is enough at first. Review results monthly; if the saving is lower than expected, inspect which cases still need manual work before changing the model or the team’s process.</p>
+
+  <p slot="after">Manuflow starts with one travel-agency bottleneck and maps the numbers before building. Bring your enquiry volume and one sample workflow to a <a href="/#enquiry">free consultation</a> to get a grounded estimate.</p>
+</PostLayout>

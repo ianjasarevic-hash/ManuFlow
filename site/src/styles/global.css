@@ -108,11 +108,12 @@ img { max-width: 100%; height: auto; display: block; }
 .photo img { width: 100%; object-fit: cover; border-radius: var(--radius); }
 .photo figcaption { position: absolute; inset: auto 0 0 0; color: #fff; font-weight: 800; font-size: 1.3rem; padding: 40px 20px 16px; background: linear-gradient(transparent, rgb(6 18 66 / .85)); border-radius: 0 0 var(--radius) var(--radius); }
 .wide img { aspect-ratio: 21 / 9; }
+.wide.square img { aspect-ratio: 16 / 9; object-position: 50% 20%; }
 .mosaic { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; }
 .mosaic .photo:first-child { grid-row: span 2; }
 .mosaic img { height: 100%; aspect-ratio: 16 / 9; }
 .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 28px 0; }
-@media (max-width: 760px) { .mosaic, .trio { grid-template-columns: 1fr; grid-template-rows: none; } .mosaic .photo:first-child { grid-row: auto; } .wide img { aspect-ratio: 3 / 2; } }
+@media (max-width: 760px) { .mosaic, .trio { grid-template-columns: 1fr; grid-template-rows: none; } .mosaic .photo:first-child { grid-row: auto; } .wide img, .wide.square img { aspect-ratio: 3 / 2; } }
 
 /* flight path */
 .path { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: relative; counter-reset: step; }
@@ -199,6 +200,7 @@ td { color: var(--muted); }
 .toc { position: sticky; top: 24px; background: var(--soft); border-radius: var(--radius); padding: 20px; font-size: .93rem; }
 .toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .article h2 { font-size: 1.8rem; margin-top: 1.4em; }
+.article .faq + p { margin-top: 24px; }
 .todo { font-style: italic; border-left: 3px solid var(--line); padding-left: 14px; }
 @media (max-width: 860px) { .article-grid { grid-template-columns: minmax(0, 1fr); } .toc { position: static; } }
 

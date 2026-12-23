@@ -1,0 +1,31 @@
+---
+import PostLayout from '../../components/PostLayout.astro';
+import type { QA } from '../../lib/faq';
+
+const faq: QA[] = [
+  { q: 'Can an agent promise a price?', a: 'Only if a supplier has actually held or confirmed it under known terms.' },
+  { q: 'How often should prices be checked?', a: 'Before sending and again before booking.' },
+  { q: 'What if a portal has no API?', a: 'A browser-based check may be possible, but it needs monitoring and a fallback when a login or page changes.' },
+];
+---
+<PostLayout
+  slug="prevent-stale-travel-quote-prices"
+  title="How to Prevent Stale Prices in Travel Agency Quotes"
+  h1="How to Prevent Stale Prices in Travel Agency Quotes"
+  description="A practical quote quality check for travel agencies: recheck live fares, hotel rates and availability before a customer sees an offer."
+  crumb="Preventing Stale Prices"
+  sections={[
+    ['short-answer', 'The short answer'],
+  ]}
+  faq={faq}
+  faqTitle="Common questions"
+>
+  <h2 id="short-answer">The short answer</h2>
+  <p class="answer">A quote should name when its prices were checked and whether the itinerary is held. Before sending, recheck every variable component against the supplier source. A draft price copied from yesterday’s search is not a live fare.</p>
+  <p>Imagine a hypothetical advisor who finds a flight, adds a hotel and writes a careful email. By the time the email is ready, the airline fare has changed. If the advisor sends the old total, the customer may accept a trip that cannot be bought at that price. The fix is a final verification step, not a longer disclaimer.</p>
+  <p>Make a simple source table for each quote. Record the supplier, product or fare identifier, travel dates, party size, baggage or meal basis, price, currency, timestamp and availability status. For a package, record whether the rate includes the same room and occupancy you plan to offer. If an item changes, recalculate the total and update the wording before the offer leaves the agency.</p>
+  <p>Decide the difference between “priced”, “held” and “booked”. A priced option can change. A held option may have an expiry. A booked service is confirmed under supplier terms. The customer should see the correct status in plain language. An AI agent can assemble the draft and run a recheck, but it should flag a failed source check instead of inventing a stable price.</p>
+  <p>Test the process with a fare increase, a sold-out room, a currency change and a child rate that differs from the adult rate. Measure how often the check finds a material change, how long it takes, and whether advisors trust the alert. The goal is fewer incorrect quotes, not just faster email writing.</p>
+
+  <p slot="after">Manuflow builds AI workflows for travel agencies around the systems they already use. Bring one anonymised quote to a <a href="/#enquiry">free consultation</a> and map which values need live verification.</p>
+</PostLayout>

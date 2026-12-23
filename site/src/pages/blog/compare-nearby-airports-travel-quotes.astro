@@ -1,0 +1,31 @@
+---
+import PostLayout from '../../components/PostLayout.astro';
+import type { QA } from '../../lib/faq';
+
+const faq: QA[] = [
+  { q: 'Should every nearby airport be searched?', a: 'No; use a practical radius and transport availability.' },
+  { q: 'Should the cheapest route always be shown?', a: 'Only if it is realistically usable and the full cost is clear.' },
+  { q: 'How often should the comparison be refreshed?', a: 'Before sending an offer and again before booking, because fares can change.' },
+];
+---
+<PostLayout
+  slug="compare-nearby-airports-travel-quotes"
+  title="Nearby Airport Comparison for Travel Agency Quotes"
+  h1="How Travel Agencies Should Compare Nearby Departure Airports"
+  description="A practical method for comparing departure airports, fares, baggage, ground travel and disruption risk before recommending a flight."
+  crumb="Comparing Nearby Airports"
+  sections={[
+    ['short-answer', 'The short answer'],
+  ]}
+  faq={faq}
+  faqTitle="Common questions"
+>
+  <h2 id="short-answer">The short answer</h2>
+  <p class="answer">The lowest airfare is not necessarily the lowest-cost trip. Compare the total door-to-door cost and travel time before recommending an airport. Keep the client’s preferences visible; some people will pay more for a shorter journey or a better departure time.</p>
+  <p>Consider a hypothetical enquiry from a family near Ljubljana. A flight from a farther airport appears €180 cheaper than one from a closer airport. The advisor still needs to check fuel or rail fares, parking, tolls, baggage, transfer time and the return journey. If the farther flight leaves at dawn, an overnight stay may erase the saving. The family’s willingness to drive also matters.</p>
+  <p>Build a comparison table with five columns: airport, total flight price for the whole party, ground transport cost, travel time and relevant constraints. Check baggage and seat fees at the same time as the base fare. Compare arrival times too: a late landing can add a hotel night or make the first transfer impossible. For each option, note when its price was checked.</p>
+  <p>A useful decision rule is: show the farther airport only when the net saving is meaningful to this customer after extra costs and time. “Meaningful” should come from the agency’s own experience and the customer’s stated priorities, not a universal threshold. If the client values convenience, present the closer option first and explain the alternative. If budget is the main constraint, show both with a transparent total.</p>
+  <p>AI can collect candidate flights and calculate the comparison, but supplier prices and availability must be checked live before a quote is sent. Give the assistant clear rules about maximum driving time, acceptable departure hours, baggage assumptions and transfer buffers. Have it explain why an option was rejected. This explanation is useful to advisors and customers alike.</p>
+
+  <p slot="after">Manuflow helps travel agencies turn these repeated comparison steps into an assistant that drafts a shortlist for advisor review. Bring one anonymised enquiry to a <a href="/#enquiry">free consultation</a> and map your actual airport rules.</p>
+</PostLayout>

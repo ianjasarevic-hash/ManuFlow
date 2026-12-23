@@ -1,0 +1,31 @@
+---
+import PostLayout from '../../components/PostLayout.astro';
+import type { QA } from '../../lib/faq';
+
+const faq: QA[] = [
+  { q: 'Should the form require a phone number?', a: 'Only if your process needs it; explain how you will use it.' },
+  { q: 'Should every field be mandatory?', a: 'No; require what is essential to reply, then use conditional questions.' },
+  { q: 'Can the agent send questions automatically?', a: 'Yes, after testing its logic and ensuring the customer is asked only relevant questions.' },
+];
+---
+<PostLayout
+  slug="travel-agency-enquiry-form-questions"
+  title="Travel Agency Enquiry Form: Ask the Right Questions First"
+  h1="Travel Agency Enquiry Forms: Ask the Right Questions First"
+  description="A practical intake checklist for travel agencies that reduces back-and-forth without overwhelming customers."
+  crumb="Travel Enquiry Forms"
+  sections={[
+    ['short-answer', 'The short answer'],
+  ]}
+  faq={faq}
+  faqTitle="Common questions"
+>
+  <h2 id="short-answer">The short answer</h2>
+  <p class="answer">Ask for the few facts that change whether a trip can be priced, then ask follow-up questions only when needed. A long form can discourage enquiries; an empty message box pushes the whole interview into email. The best intake flow sits between those extremes.</p>
+  <p>Consider a hypothetical customer who writes, “Two adults and a child, somewhere warm in October, under €3,000.” This is a useful start, but the advisor needs departure region, approximate dates, length of stay and the child’s age before comparing options. Instead of asking ten unrelated questions, reply with the three or four that unlock the next step. If the budget excludes the whole party, clarify that too.</p>
+  <p>Keep the first form short: contact details, traveller count and ages, departure city or acceptable airports, date window, number of nights, total budget and a free-text preferences box. Make the budget basis explicit: total trip or per person. Do not force a destination when the customer wants ideas. For accessibility needs or special room layouts, provide a clear optional field and handle the answer carefully.</p>
+  <p>After submission, turn the answers into a structured brief. The system should flag missing essentials and contradictions: four travellers but a room for two, travel dates outside a listed package, or a requested budget lower than the available options. Each follow-up should explain why the question matters. Save both the original wording and the structured interpretation so an advisor can check it.</p>
+  <p>AI is useful for understanding free text such as “a quiet hotel, not too far from the beach, with separate rooms for the kids.” It can suggest clarification questions and draft the reply. It should not silently convert “separate rooms” into a family room or assume a child’s age. Measure whether intake reduces follow-up rounds and whether advisors still need to correct the brief.</p>
+
+  <p slot="after">Manuflow builds enquiry assistants for travel agencies around the forms and inboxes they already use. A <a href="/#enquiry">free consultation</a> can identify the few questions that most often delay your first useful reply.</p>
+</PostLayout>

@@ -1,0 +1,33 @@
+---
+import PostLayout from '../../components/PostLayout.astro';
+import type { QA } from '../../lib/faq';
+
+const faq: QA[] = [
+  { q: 'Can an infant stay without counting toward occupancy?', a: 'Policies vary; verify the property rule and cot availability.' },
+  { q: 'Are connecting rooms guaranteed?', a: 'Only when the supplier confirms that exact arrangement.' },
+  { q: 'Can AI email the quote automatically?', a: 'Only once source data and exception handling have been tested; unresolved conditions should trigger clarification or review.' },
+];
+---
+<PostLayout
+  slug="family-room-occupancy-travel-agency-quotes"
+  title="Family Room Occupancy Rules for Travel Agency Quotes"
+  h1="How to Quote Family Trips When Children Need Separate Rooms"
+  description="A practical process for quoting families who need separate rooms."
+  crumb="Quoting Family Rooms"
+  sections={[
+    ['short-answer', 'The short answer'],
+    ['checklist', 'Quote checklist'],
+  ]}
+  faq={faq}
+  faqTitle="Common questions"
+>
+  <h2 id="short-answer">The short answer</h2>
+  <p class="answer">Collect every child’s age on the travel dates and ask whether the family needs separate, connecting, adjacent or shared rooms. Then verify occupancy and child rules for the exact room and rate. A search result that says “sleeps four” is not a confirmed fit.</p>
+  <p>Consider a hypothetical enquiry: two adults, a 13-year-old and an infant want nine nights in October. The parents ask for a room for the children. A family room, two double rooms and connecting rooms are different products. The infant may need a cot; the teenager may be charged as an adult. A hotel may accept a connecting-room request without guaranteeing it. A useful first question is: “Do you need a guaranteed separate room for the children, or would one family room with separate beds work?”</p>
+
+  <h2 id="checklist">Quote checklist</h2>
+  <p>Record travellers and ages; capture the desired layout; check maximum occupancy for the exact room; confirm cot, extra-bed and child-meal charges; distinguish guaranteed connecting rooms from requests; and calculate the total for the actual arrangement. Recheck availability and the live rate before sending. If the requested nine nights conflict with a five-night package, find a matching date or explain the gap instead of silently shortening the trip.</p>
+  <p>An AI assistant can turn a free-text enquiry into structured fields and flag conflicts against supplier rules. Its output should show verified occupancy, total price and every unresolved condition. It should never invent a room or turn a request into a guarantee. Start testing with five anonymised enquiries: include an infant, a teenager, connecting rooms, a sold-out room type and a date mismatch. Have an advisor score whether each option could actually house the party.</p>
+
+  <p slot="after">Manuflow builds travel-agency agents around existing enquiry and quote workflows. If room allocation slows your team down, bring a real anonymised example to a <a href="/#enquiry">free consultation</a> and map the checks before automating them.</p>
+</PostLayout>

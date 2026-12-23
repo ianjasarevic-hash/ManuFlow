@@ -14,8 +14,10 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.p
 const wide = cls === 'wide';
 const file = files[`../assets/photos/${name}.png`];
 if (!file) throw new Error(`Missing photo: ${name}`);
+// Square pictures lose too much in the 21:9 banner, so they get a taller crop.
+const square = wide && file.default.width / file.default.height < 1.3;
 ---
-<figure class:list={['photo', cls]}>
+<figure class:list={['photo', cls, { square }]}>
   <Image
     src={file.default}
     alt={alt}
